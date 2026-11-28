@@ -493,6 +493,33 @@ body[data-v20-physics="on"] #ambient {opacity:.35;}
 @media(max-width:480px){.outside-actions{gap:12px}#presenceChip{max-width:185px;}}
 @media(prefers-reduced-motion:reduce){#v20Light,#v20Glass,#v20Physics{display:none;}#v20Still{transition:none;}}
 
+
+/* V24: Prism entrance */
+#entryGate[hidden]{display:none!important}
+#entryGate{position:fixed;inset:0;z-index:8;width:100%;height:100%;margin:0;padding:24px;border:0;display:grid;place-items:center;color:#fff1e8;background:radial-gradient(ellipse at 50% 49%,#25182250 0%,#1e1425bd 73%,#120e1ae8 100%);opacity:1;transition:opacity .68s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#entryGate:focus-visible{outline:none}
+#entryGate:focus-visible .entry-action{outline:1px solid #ffe5d9;outline-offset:10px}
+#entryGate.leaving{opacity:0;pointer-events:none}
+.entry-center{display:grid;justify-items:center;gap:19px;transform:translateY(-6px);transition:transform .68s cubic-bezier(.2,.8,.2,1),filter .68s}
+#entryGate.leaving .entry-center{transform:scale(1.18);filter:blur(12px)}
+.entry-emblem{position:relative;width:65px;height:65px;display:grid;place-items:center;color:#ffc4d8}
+.entry-emblem::before,.entry-emblem::after{content:"";position:absolute;inset:5px;border:1px solid #ffc4d840;border-radius:50%;border-top-color:#fff1dbb8;border-bottom-color:#e993c77a;animation:entryOrbit 11s linear infinite}
+.entry-emblem::after{inset:0;border-color:transparent;border-left-color:#ffd8a66b;border-right-color:#e4a8e185;animation-direction:reverse;animation-duration:16s}
+.entry-emblem svg{width:36px;height:36px;overflow:visible;filter:drop-shadow(0 0 12px #ffb5d17d);animation:entryBreath 4.2s ease-in-out infinite}
+.entry-word{font-size:clamp(64px,12vw,108px);font-weight:850;line-height:.96;letter-spacing:-.095em;padding-right:.09em;background:linear-gradient(105deg,#fff1e8 10%,#ffd8b8 35%,#ffc1df 52%,#fff1e8 71%);background-size:240% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:entryShimmer 7s ease-in-out infinite;filter:drop-shadow(0 4px 24px #f9a6c02c)}
+.entry-action{display:flex;align-items:center;gap:11px;color:#f5d8d7;font-size:12px;letter-spacing:.26em;text-transform:uppercase;border-radius:4px;transition:color .25s,letter-spacing .35s}
+.entry-action::before,.entry-action::after{content:"";width:21px;height:1px;background:linear-gradient(90deg,transparent,#eac2c4a0)}
+.entry-action::after{transform:rotate(180deg)}
+#entryGate:hover .entry-action{color:#fff3e8;letter-spacing:.32em}
+.entry-audio{color:#d5b3bc;font-size:10px;letter-spacing:.06em;margin-top:-10px}
+body.entry-pending :is(.layout,#soundDock,#soundCredit){opacity:0;pointer-events:none}
+body.entry-reveal :is(.layout,#soundDock,#soundCredit){animation:entryReveal .84s cubic-bezier(.2,.8,.2,1) both}
+body.entry-reveal :is(#soundDock,#soundCredit){animation-delay:.1s}
+@keyframes entryOrbit{to{transform:rotate(360deg)}}
+@keyframes entryBreath{50%{transform:scale(1.13);filter:drop-shadow(0 0 16px #ffb5d1b0)}}
+@keyframes entryShimmer{0%,100%{background-position:100% 50%}50%{background-position:0 50%}}
+@keyframes entryReveal{from{opacity:0;filter:blur(9px)}to{opacity:1;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){#entryGate,.entry-center,.entry-action{transition:none}#entryGate .entry-emblem::before,#entryGate .entry-emblem::after,#entryGate svg,.entry-word,body.entry-reveal :is(.layout,#soundDock,#soundCredit){animation:none}}
 </style>
 </head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs><filter id="glassRefraction" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".014 .026" numOctaves="1" seed="17" result="optical"/><feDisplacementMap in="SourceGraphic" in2="optical" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
@@ -566,7 +593,8 @@ body[data-v20-physics="on"] #ambient {opacity:.35;}
 <div class="track-info"><div class="track-title"><span id="trackName">Floki × Lost Soul Down</span><svg class="track-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg><select id="trackSelect" aria-label="Choose soundtrack" title="Choose soundtrack"><option value="floki-underwater" selected>Floki × Lost Soul Down — Underwater</option><option value="floki">Floki × Lost Soul Down — Original</option><option value="underwater">Kawaii Kaiwai — Underwater</option><option value="original">Kawaii Kaiwai — Original</option><option value="local" hidden disabled>Local audio</option></select></div><span class="track-detail" id="trackArtist">Ultra Slowed · underwater</span><div class="wave-wrap"><canvas id="livewave" width="300" height="48" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="1000" value="0" disabled aria-label="Seek music"><span id="waveHint" class="wave-hint" hidden></span></div><div class="seek-line"><output id="songTime">0:00</output><output id="songDuration">0:00</output></div><div id="soundStatus" role="status"></div></div>
 <div class="sound-tools"><button class="sound-extra" id="diveMode" aria-label="Underwater visual mode" aria-pressed="false" title="Underwater mode (U)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 8c3 0 3-3 6-3s3 3 6 3 3-3 6-3h2M2 13c3 0 3-3 6-3s3 3 6 3 3-3 6-3h2M2 18c3 0 3-3 6-3s3 3 6 3 3-3 6-3h2"/></svg></button><button class="sound-extra" id="muteMusic" aria-label="Mute music" title="Mute / unmute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9v6h4l5 4V5L7 9H3m13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><input id="volume" type="range" min="0" max="1" step=".01" value=".28" aria-label="Music volume"><button class="sound-extra" id="loadMusic" aria-label="Choose local audio file" title="Use an audio file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></button><input id="localMusic" type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a" hidden></div></section>
 <div class="sound-credit" id="soundCredit">Floki × Lost Soul Down · XAM</div>
-<audio id="music" preload="auto" autoplay loop playsinline></audio>
+<button id="entryGate" type="button" aria-label="Enter XAM with music" hidden><span class="entry-center"><span class="entry-emblem" aria-hidden="true"><svg viewBox="0 0 46 46" fill="none"><path d="M23 3Q25.6 20.4 43 23Q25.6 25.6 23 43Q20.4 25.6 3 23Q20.4 20.4 23 3Z" fill="currentColor" stroke="#fff1df" stroke-width=".8"/><path d="m23 16 7 7-7 7-7-7Z" fill="#fff7ef"/></svg></span><span class="entry-word" aria-hidden="true">xam</span><span class="entry-action">click to enter</span><span class="entry-audio">sound on</span></span></button>
+<audio id="music" preload="auto" loop playsinline></audio>
 
 <script>
 // Edit these values to customize the page. The background is a separate episode 12 still. No avatar fallback.
@@ -789,13 +817,13 @@ const ctxClass=window.AudioContext||window.webkitAudioContext;
 function connectGraph(gesture=false){if(!audioSafe||!ctxClass)return;try{if(!graph)graph=new ctxClass();if(gesture&&graph.state==='suspended')graph.resume().catch(()=>{});const attach=()=>{if(sourceNode||graph.state!=='running')return;analyser=graph.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.78;bins=new Uint8Array(analyser.frequencyBinCount);sourceNode=graph.createMediaElementSource(music);sourceNode.connect(analyser);analyser.connect(graph.destination);};attach();if(gesture&&graph.state!=='running')graph.resume().then(attach).catch(()=>{});}catch{analyser=null;}}
 function setMusicStatus(msg){$('soundStatus').textContent=msg;}
 function updateMusicUI(){const on=!music.paused&&!music.ended;$('playMusic').textContent=on?'Ⅱ':'▶';$('playMusic').setAttribute('aria-label',on?'Pause music':'Play music');$('muteMusic').style.opacity=music.muted?.5:1;$('muteMusic').setAttribute('aria-label',music.muted?'Unmute music':'Mute music');if('mediaSession' in navigator)try{navigator.mediaSession.playbackState=on?'playing':'paused';}catch{}}
-let autoPending=true,autoInFlight=false;
+let autoPending=false,autoInFlight=false;
 const gestureEvents=['pointerdown','pointerup','click','keydown'];
 function cancelAuto(){autoPending=false;for(const ev of gestureEvents)document.removeEventListener(ev,firstInteraction,true);}
 async function playMusic(automatic=false){if(!automatic){cancelAuto();music.muted=false;connectGraph(true);}const req=++soundRequest;try{await music.play();if(req===soundRequest){cancelAuto();connectGraph(!automatic);setMusicStatus('');}}catch(e){if(req!==soundRequest)return;setMusicStatus(e.name==='NotAllowedError'?'Autoplay blocked by browser · click to play':'Audio unavailable · choose an audio file');}updateMusicUI();}
 function stopMusic(){cancelAuto();soundRequest++;music.autoplay=false;music.pause();setMusicStatus('');updateMusicUI();}
 function firstInteraction(e){if(!e.isTrusted||e.target.closest?.('#soundDock')||(e.type==='keydown'&&(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.key.toLowerCase()==='m')))return;if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;if(!autoPending){if(!music.paused)connectGraph(true);return;}if(autoInFlight)return;autoInFlight=true;connectGraph(true);const req=++soundRequest;music.play().then(()=>{if(req===soundRequest){cancelAuto();setMusicStatus('');}}).catch(err=>{if(req===soundRequest)setMusicStatus(err.name==='NotAllowedError'?'Autoplay blocked by browser · click to play':'Audio unavailable');}).finally(()=>{autoInFlight=false;updateMusicUI();});}
-for(const ev of gestureEvents)document.addEventListener(ev,firstInteraction,true);
+// Entrance handles initial playback.
 // An allowed autoplay can play directly even if the analyser is suspended; activate it on the next gesture.
 document.addEventListener('pointerup',()=>{if(!music.paused&&!sourceNode)connectGraph(true);},{passive:true});
 document.addEventListener('keydown',()=>{if(!music.paused&&!sourceNode)connectGraph(true);});
@@ -950,19 +978,32 @@ function switchMix(next){
 }
 $('trackSelect').addEventListener('change',e=>switchMix(e.target.value));updateMixLabel();syncPlaying();
 
-// Attempt audible playback on arrival, independently of pointer/keyboard events.
- // Retry once media is ready and when the page becomes visible; never restart a manually paused track.
- let startupInFlight=false;
- async function attemptStartup(){
-  if(!autoPending||startupInFlight||autoInFlight||document.hidden)return;
-  if(!music.paused){cancelAuto();updateMusicUI();return;}
-  startupInFlight=true;
-  try{await playMusic(true);}finally{startupInFlight=false;}
+// Music begins on the intentional entrance gesture, not on arbitrary clicks.
+ const entryGate=$('entryGate');
+ let entryPending=true;
+ const entryTargets=[document.querySelector('.layout'),$('soundDock')];
+ document.body.classList.add('entry-pending');
+ for(const el of entryTargets)el.inert=true;
+ entryGate.hidden=false;
+ entryGate.focus({preventScroll:true});
+ function enterProfile(e){
+  if(!entryPending)return;
+  entryPending=false;
+  if(mixMode==='floki-underwater'&&music.currentTime<flokiStart-.1)music.currentTime=flokiStart;
+  playMusic();
+  for(const el of entryTargets)el.inert=false;
+  document.body.classList.remove('entry-pending');
+  document.body.classList.add('entry-reveal');
+  entryGate.classList.add('leaving');
+  if(e.detail===0){$('name').tabIndex=-1;$('name').focus({preventScroll:true});}else entryGate.blur();
+  setTimeout(()=>{entryGate.hidden=true;document.body.classList.remove('entry-reveal');},reduced?0:1000);
  }
- music.addEventListener('canplay',attemptStartup,{once:true});
- addEventListener('pageshow',attemptStartup);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)attemptStartup();});
- attemptStartup();
+ entryGate.addEventListener('click',enterProfile);
+ window.addEventListener('keydown',e=>{
+  if(!entryPending)return;
+  if(e.key==='Tab'){e.preventDefault();entryGate.focus({preventScroll:true});}
+  e.stopImmediatePropagation();
+ },true);
 
 
 const prismCursor=$('prismCursor');
