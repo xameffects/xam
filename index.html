@@ -781,7 +781,10 @@ let mixMode='floki-underwater';
 const flokiStart=20;
 let graph=null, analyser=null, bins=null, sourceNode=null, localURL=null, audioSafe=true, soundRequest=0;
 let savedVolume=.28;try{const v=localStorage.getItem('xam-v13-volume');if(v!==null&&Number.isFinite(+v))savedVolume=Math.max(0,Math.min(1,+v));}catch{}
-music.volume=savedVolume;$('volume').value=savedVolume;music.src=flokiUnderwaterURL;music.currentTime=flokiStart;
+music.volume=savedVolume;$('volume').value=savedVolume;music.defaultMuted=false;music.muted=false;
+ // Set the requested starting position as soon as metadata is available, before audible playback.
+ music.addEventListener('loadedmetadata',()=>{if(mixMode==='floki-underwater'&&Number.isFinite(music.duration)&&music.currentTime<flokiStart-.1)music.currentTime=Math.min(flokiStart,Math.max(0,music.duration-.05));},{once:true});
+ music.src=flokiUnderwaterURL;music.currentTime=flokiStart;
 const ctxClass=window.AudioContext||window.webkitAudioContext;
 function connectGraph(gesture=false){if(!audioSafe||!ctxClass)return;try{if(!graph)graph=new ctxClass();if(gesture&&graph.state==='suspended')graph.resume().catch(()=>{});const attach=()=>{if(sourceNode||graph.state!=='running')return;analyser=graph.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.78;bins=new Uint8Array(analyser.frequencyBinCount);sourceNode=graph.createMediaElementSource(music);sourceNode.connect(analyser);analyser.connect(graph.destination);};attach();if(gesture&&graph.state!=='running')graph.resume().then(attach).catch(()=>{});}catch{analyser=null;}}
 function setMusicStatus(msg){$('soundStatus').textContent=msg;}
@@ -789,9 +792,9 @@ function updateMusicUI(){const on=!music.paused&&!music.ended;$('playMusic').tex
 let autoPending=true,autoInFlight=false;
 const gestureEvents=['pointerdown','pointerup','click','keydown'];
 function cancelAuto(){autoPending=false;for(const ev of gestureEvents)document.removeEventListener(ev,firstInteraction,true);}
-async function playMusic(automatic=false){if(!automatic){cancelAuto();music.muted=false;connectGraph(true);}const req=++soundRequest;try{await music.play();if(req===soundRequest){cancelAuto();connectGraph(!automatic);setMusicStatus('');}}catch(e){if(req!==soundRequest)return;setMusicStatus(e.name==='NotAllowedError'?'Music starts on first interaction':'Audio unavailable · choose an audio file');}updateMusicUI();}
+async function playMusic(automatic=false){if(!automatic){cancelAuto();music.muted=false;connectGraph(true);}const req=++soundRequest;try{await music.play();if(req===soundRequest){cancelAuto();connectGraph(!automatic);setMusicStatus('');}}catch(e){if(req!==soundRequest)return;setMusicStatus(e.name==='NotAllowedError'?'Autoplay blocked by browser · click to play':'Audio unavailable · choose an audio file');}updateMusicUI();}
 function stopMusic(){cancelAuto();soundRequest++;music.autoplay=false;music.pause();setMusicStatus('');updateMusicUI();}
-function firstInteraction(e){if(!e.isTrusted||e.target.closest?.('#soundDock')||(e.type==='keydown'&&(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.key.toLowerCase()==='m')))return;if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;if(!autoPending){if(!music.paused)connectGraph(true);return;}if(autoInFlight)return;autoInFlight=true;connectGraph(true);const req=++soundRequest;music.play().then(()=>{if(req===soundRequest){cancelAuto();setMusicStatus('');}}).catch(err=>{if(req===soundRequest)setMusicStatus(err.name==='NotAllowedError'?'Music starts on first interaction':'Audio unavailable');}).finally(()=>{autoInFlight=false;updateMusicUI();});}
+function firstInteraction(e){if(!e.isTrusted||e.target.closest?.('#soundDock')||(e.type==='keydown'&&(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.key.toLowerCase()==='m')))return;if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;if(!autoPending){if(!music.paused)connectGraph(true);return;}if(autoInFlight)return;autoInFlight=true;connectGraph(true);const req=++soundRequest;music.play().then(()=>{if(req===soundRequest){cancelAuto();setMusicStatus('');}}).catch(err=>{if(req===soundRequest)setMusicStatus(err.name==='NotAllowedError'?'Autoplay blocked by browser · click to play':'Audio unavailable');}).finally(()=>{autoInFlight=false;updateMusicUI();});}
 for(const ev of gestureEvents)document.addEventListener(ev,firstInteraction,true);
 // An allowed autoplay can play directly even if the analyser is suspended; activate it on the next gesture.
 document.addEventListener('pointerup',()=>{if(!music.paused&&!sourceNode)connectGraph(true);},{passive:true});
@@ -947,8 +950,19 @@ function switchMix(next){
 }
 $('trackSelect').addEventListener('change',e=>switchMix(e.target.value));updateMixLabel();syncPlaying();
 
-music.addEventListener('loadedmetadata',()=>{if(mixMode==='floki-underwater'&&music.currentTime<flokiStart-.1)music.currentTime=flokiStart;},{once:true});
-playMusic(true);
+// Attempt audible playback on arrival, independently of pointer/keyboard events.
+ // Retry once media is ready and when the page becomes visible; never restart a manually paused track.
+ let startupInFlight=false;
+ async function attemptStartup(){
+  if(!autoPending||startupInFlight||autoInFlight||document.hidden)return;
+  if(!music.paused){cancelAuto();updateMusicUI();return;}
+  startupInFlight=true;
+  try{await playMusic(true);}finally{startupInFlight=false;}
+ }
+ music.addEventListener('canplay',attemptStartup,{once:true});
+ addEventListener('pageshow',attemptStartup);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)attemptStartup();});
+ attemptStartup();
 
 
 const prismCursor=$('prismCursor');
