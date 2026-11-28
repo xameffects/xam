@@ -583,37 +583,7 @@ html.mobile-lite .scene::before{z-index:0}
 html.mobile-lite body[data-dive=true] .scene::before,html.mobile-lite body[data-grade=moon] .scene::before{background:radial-gradient(ellipse at 19% 23%,#f18fbb28,transparent 47%),radial-gradient(ellipse at 82% 74%,#d6a26d25,transparent 48%),repeating-linear-gradient(124deg,transparent 0 36px,#ffcfef07 37px,transparent 39px 64px)}
 @media(prefers-reduced-motion:reduce){.scene-palette>i{transition:none}}
 
-/* V28 — soundtrack library and visual scene selection. */
-.track-picker{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;border-radius:4px;z-index:2}
-#trackSelect[hidden]{display:none!important}
-#trackPicker:focus-visible{outline:1px solid var(--rose);outline-offset:4px}
-#trackPicker[hidden]{display:none!important}
-#soundRoom{width:min(440px,calc(100vw - 28px))}
-.sound-room-note{font-size:11px;color:var(--muted);margin:0 0 16px;line-height:1.55}
-.sound-room-now{display:flex;align-items:center;gap:12px;padding:13px;margin:0 0 19px;border:1px solid #fbd4df32;border-radius:14px;background:linear-gradient(130deg,#fbc9cc14,#fff3de05)}
-.sound-room-cover{width:42px;height:42px;flex:none;border-radius:11px;display:grid;place-items:center;color:#ffe7d7;background:radial-gradient(ellipse at 20% 10%,#b75d8a,#533d68 75%);border:1px solid #f9d5df4d;font-size:24px}
-.sound-room-info{flex:1;min-width:0;display:grid;gap:4px}
-.sound-room-info strong{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sound-room-info span{font-size:10px;color:var(--muted)}
-.sound-room-toggle{width:36px;height:36px;border-radius:10px;background:#fff1e515;border:1px solid #fbd5df33;color:var(--ink);font-size:13px;flex:none}
-.sound-room-group{display:grid;gap:7px;margin:0 0 15px}
-.sound-room-group-title{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 3px;font-weight:600}
-.sound-room-choice{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px;border:1px solid #fbe8e01c;border-radius:12px;background:#fff2ed07;color:var(--ink);transition:background .2s,border-color .2s}
-.sound-room-choice:hover{background:#fff2ed12}
-.sound-room-choice[aria-pressed=true]{background:#ffc0da14;border-color:#ffc0da72}
-.sound-room-choice:disabled{opacity:.55;cursor:wait}
-.sound-room-symbol{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid #fff2e02b;border-radius:9px;color:#fff4e9;background:linear-gradient(140deg,#5e668c,#385168);font-size:19px}
-.sound-room-choice[data-mix=floki] .sound-room-symbol{background:linear-gradient(140deg,#9f625f,#4e344b)}
-.sound-room-choice[data-mix=underwater] .sound-room-symbol{background:linear-gradient(140deg,#87769d,#435c83)}
-.sound-room-choice[data-mix=original] .sound-room-symbol{background:linear-gradient(140deg,#bb7896,#62445f)}
-.sound-room-text{display:grid;gap:4px;flex:1;min-width:0}
-.sound-room-text strong{font-size:12px;font-weight:650}
-.sound-room-text small{font-size:10px;color:var(--muted);line-height:1.35}
-.sound-room-mark{font-size:11px;color:#ffd2e3;min-width:14px;text-align:center;opacity:0}
-.sound-room-choice[aria-pressed=true] .sound-room-mark{opacity:1}
-.sound-room-listen{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:11px;background:#fff5ef0b;border:1px solid #fff2e025;color:var(--ink);font-size:11px;text-align:left}
-.sound-room-listen:hover{background:#fff5ef18}
-.sound-room-listen span{color:var(--muted);font-size:10px}
+/* V29 — visual scene selection. */
 #sceneChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #sceneChoices button{display:grid;gap:7px;text-align:left;min-width:0;padding:7px 8px 9px;transition:border-color .2s,background .2s}
 #sceneChoices button::before{content:"";height:36px;display:block;border-radius:6px;border:1px solid #fff3e421;background:linear-gradient(118deg,#6d4c72,#b28a75,#515d86)}
@@ -621,7 +591,6 @@ html.mobile-lite body[data-dive=true] .scene::before,html.mobile-lite body[data-
 #sceneChoices button[data-scene=coast]::before{background:radial-gradient(ellipse at 15% 20%,#627e96,transparent 70%),radial-gradient(ellipse at 85% 20%,#bc8e70,transparent 70%),#343344}
 #sceneChoices button[data-scene=midnight]::before{background:radial-gradient(ellipse at 20% 20%,#80536e,transparent 70%),radial-gradient(ellipse at 85% 20%,#6d78ab,transparent 70%),#28213c}
 #sceneChoices button[aria-pressed=true]{border-color:#ffc3d8a0;background:#ffc3d816}
-@media(max-width:480px){#soundRoom{padding:18px}.sound-room-choice{padding:9px}.sound-room-now{margin-bottom:14px}.sound-room-group{margin-bottom:12px}}
 
 </style>
 </head>
@@ -688,24 +657,12 @@ html.mobile-lite body[data-dive=true] .scene::before,html.mobile-lite body[data-
 
 
 
-<dialog class="panel" id="soundRoom" aria-labelledby="soundRoomTitle">
- <div class="panel-head"><h2 id="soundRoomTitle">Sound room</h2><button class="close" data-close="soundRoom" aria-label="Close sound room">×</button></div>
- <p class="sound-room-note">Choose the soundtrack that fits your mood.</p>
- <div class="sound-room-now"><div class="sound-room-cover" aria-hidden="true">♫</div><div class="sound-room-info"><strong id="roomNowTitle">Floki × Lost Soul Down</strong><span id="roomNowState">Underwater · paused</span></div><button class="sound-room-toggle" id="roomPlay" aria-label="Play music">▶</button></div>
- <div class="sound-room-group"><h3 class="sound-room-group-title">Floki × Lost Soul Down</h3>
- <button type="button" class="sound-room-choice" data-mix="floki-underwater" aria-pressed="true"><span class="sound-room-symbol" aria-hidden="true">≈</span><span class="sound-room-text"><strong>Underwater</strong><small>Dreamy · deep · ultra slowed</small></span><span class="sound-room-mark" aria-hidden="true">✓</span></button>
- <button type="button" class="sound-room-choice" data-mix="floki" aria-pressed="false"><span class="sound-room-symbol" aria-hidden="true">✦</span><span class="sound-room-text"><strong>Original</strong><small>Clear · atmospheric · ultra slowed</small></span><span class="sound-room-mark" aria-hidden="true">✓</span></button></div>
- <div class="sound-room-group"><h3 class="sound-room-group-title">Kawaii Kaiwai · PiKi</h3>
- <button type="button" class="sound-room-choice" data-mix="underwater" aria-pressed="false"><span class="sound-room-symbol" aria-hidden="true">≈</span><span class="sound-room-text"><strong>Underwater</strong><small>Soft · pastel · submerged</small></span><span class="sound-room-mark" aria-hidden="true">✓</span></button>
- <button type="button" class="sound-room-choice" data-mix="original" aria-pressed="false"><span class="sound-room-symbol" aria-hidden="true">✧</span><span class="sound-room-text"><strong>Original</strong><small>Bright · playful · clear</small></span><span class="sound-room-mark" aria-hidden="true">✓</span></button></div>
- <button type="button" class="sound-room-listen" id="roomListen"><strong>Enter listening mode</strong><span>Full-screen visualizer ↗</span></button>
-</dialog>
 <dialog class="panel" id="presenceDialog" aria-labelledby="presenceTitle"><div class="panel-head"><h2 id="presenceTitle">Discord activity</h2><button class="close" data-close="presenceDialog" aria-label="Close activity">×</button></div><p id="presenceResult" class="v20-note" role="status">Connecting…</p><p class="v20-note">Live status and activity from Discord via <a href="https://discord.com/invite/lanyard" target="_blank" rel="noopener">Lanyard</a>.</p><div class="panel-foot"><span>Refreshes every 30 seconds</span><button id="retryPresence">Refresh now</button></div></dialog>
 <canvas id="ripplefield" aria-hidden="true"></canvas>
 <div class="impact-layer" id="impact" aria-hidden="true"></div>
 <section class="sound-dock" id="soundDock" aria-label="Background music">
 <button class="play-control" id="playMusic" aria-label="Play music">▶</button>
-<div class="track-info"><div class="track-title"><span id="trackName">Floki × Lost Soul Down</span><svg class="track-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg><button type="button" class="track-picker" id="trackPicker" aria-label="Open soundtrack library" aria-haspopup="dialog" hidden></button><select id="trackSelect" aria-label="Choose soundtrack" title="Choose soundtrack"><option value="floki-underwater" selected>Floki × Lost Soul Down — Underwater</option><option value="floki">Floki × Lost Soul Down — Original</option><option value="underwater">Kawaii Kaiwai — Underwater</option><option value="original">Kawaii Kaiwai — Original</option><option value="local" hidden disabled>Local audio</option></select></div><span class="track-detail" id="trackArtist">Ultra Slowed · underwater</span><div class="wave-wrap"><canvas id="livewave" width="300" height="48" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="1000" value="0" disabled aria-label="Seek music"><span id="waveHint" class="wave-hint" hidden></span></div><div class="seek-line"><output id="songTime">0:00</output><output id="songDuration">0:00</output></div><div id="soundStatus" role="status"></div></div>
+<div class="track-info"><div class="track-title"><span id="trackName">Floki × Lost Soul Down</span><svg class="track-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg><select id="trackSelect" aria-label="Choose soundtrack" title="Choose soundtrack"><option value="floki-underwater" selected>Floki × Lost Soul Down — Underwater</option><option value="floki">Floki × Lost Soul Down — Original</option><option value="underwater">Kawaii Kaiwai — Underwater</option><option value="original">Kawaii Kaiwai — Original</option><option value="local" hidden disabled>Local audio</option></select></div><span class="track-detail" id="trackArtist">Ultra Slowed · underwater</span><div class="wave-wrap"><canvas id="livewave" width="300" height="48" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="1000" value="0" disabled aria-label="Seek music"><span id="waveHint" class="wave-hint" hidden></span></div><div class="seek-line"><output id="songTime">0:00</output><output id="songDuration">0:00</output></div><div id="soundStatus" role="status"></div></div>
 <div class="sound-tools"><button class="sound-extra" id="diveMode" aria-label="Underwater visual mode" aria-pressed="false" title="Underwater mode (U)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 8c3 0 3-3 6-3s3 3 6 3 3-3 6-3h2M2 13c3 0 3-3 6-3s3 3 6 3 3-3 6-3h2M2 18c3 0 3-3 6-3s3 3 6 3 3-3 6-3h2"/></svg></button><button class="sound-extra" id="muteMusic" aria-label="Mute music" title="Mute / unmute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9v6h4l5 4V5L7 9H3m13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><input id="volume" type="range" min="0" max="1" step=".01" value=".28" aria-label="Music volume"><button class="sound-extra" id="loadMusic" aria-label="Choose local audio file" title="Use an audio file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></button><input id="localMusic" type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a" hidden></div></section>
 <div class="sound-credit" id="soundCredit">Floki × Lost Soul Down · XAM</div>
 <button id="entryGate" type="button" aria-label="Enter XAM with music" hidden><span class="entry-center"><span class="entry-emblem" aria-hidden="true"><svg viewBox="0 0 46 46" fill="none"><path d="M23 3Q25.6 20.4 43 23Q25.6 25.6 23 43Q20.4 25.6 3 23Q20.4 20.4 23 3Z" fill="currentColor" stroke="#fff1df" stroke-width=".8"/><path d="m23 16 7 7-7 7-7-7Z" fill="#fff7ef"/></svg></span><span class="entry-word" aria-hidden="true">xam</span><span class="entry-action">click to enter</span><span class="entry-audio">sound on</span></span></button>
@@ -905,7 +862,7 @@ for(const w of document.querySelectorAll('.widget'))w.addEventListener('pointerm
 function openPanel(id){if(document.querySelector('dialog[open]'))return; $('frame').style.transform='';$(id).showModal();if(id==='linksDialog'){$('linkSearch').value='';filterLinks();$('linkSearch').focus();}}
 $('openFX').onclick=()=>openPanel('fxDialog');$('openLinks').onclick=()=>openPanel('linksDialog');
 for(const el of document.querySelectorAll('[data-close]'))el.onclick=()=>$(el.dataset.close).close();
-for(const dialog of document.querySelectorAll('.panel'))dialog.addEventListener('close',()=>$(dialog.id==='fxDialog'?'openFX':dialog.id==='presenceDialog'?'presenceChip':dialog.id==='soundRoom'?'trackPicker':'openLinks').focus());
+for(const dialog of document.querySelectorAll('.panel'))dialog.addEventListener('close',()=>$(dialog.id==='fxDialog'?'openFX':dialog.id==='presenceDialog'?'presenceChip':'openLinks').focus());
 for(const dialog of document.querySelectorAll('.panel'))dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
 const links=[{name:'Main TikTok',icon:'tiktok',url:PROFILE.mainAccount,extra:'xam_edits_'},{name:'Anime TikTok',icon:'tiktok',url:PROFILE.animeAccount,extra:'xam.fxx'},...PROFILE.socials];
 function svgIcon(id){const node=document.createElementNS('http://www.w3.org/2000/svg','svg'),use=document.createElementNS(node.namespaceURI,'use');use.setAttribute('href','#'+id);node.append(use);node.setAttribute('aria-hidden','true');return node;}
@@ -1089,7 +1046,7 @@ function switchMix(next){
  const position=sameSong?music.currentTime:(isFloki(next)?flokiStart:0),resume=!music.paused||autoPending;
  cancelAuto();soundRequest++;music.autoplay=false;mixMode=next;const track=trackCatalog[next];
  envelopeVersion++;songEnvelope=track.envelope;updateMixLabel();paintEnvelope(true);syncPlaying();setMusicStatus('');
- let done=false;function finish(){if(done)return;done=true;clearTimeout(timer);music.removeEventListener('loadedmetadata',ready);music.removeEventListener('error',finish);selector.disabled=false;mixSwitching=false;if(typeof syncSoundRoom==='function')syncSoundRoom();}
+ let done=false;function finish(){if(done)return;done=true;clearTimeout(timer);music.removeEventListener('loadedmetadata',ready);music.removeEventListener('error',finish);selector.disabled=false;mixSwitching=false;}
  function ready(){if(Number.isFinite(music.duration))music.currentTime=Math.min(Math.max(0,position),Math.max(0,music.duration-.05));updateSeek();paintEnvelope(true);finish();}
  const timer=setTimeout(finish,8000);music.addEventListener('loadedmetadata',ready,{once:true});music.addEventListener('error',finish,{once:true});
  music.src=track.url;music.load();music.currentTime=position;if(resume){connectGraph(true);music.play().catch(err=>setMusicStatus(err.name==='NotAllowedError'?'Press play to resume':'Audio unavailable'));}
@@ -1240,25 +1197,6 @@ if(mobileLite){
  syncMobileViz();
 }
 
-// V28: the native selector is retained as a fallback and for the existing audio engine.
-const room=$('soundRoom'),roomChoices=[...room.querySelectorAll('[data-mix]')],trackPicker=$('trackPicker');
-function syncSoundRoom(){
- const on=!music.paused&&!music.ended;
- $('roomNowTitle').textContent=$('trackName').textContent;
- $('roomNowState').textContent=$('trackArtist').textContent+' · '+(on?(music.muted||!music.volume?'Muted':'Playing'):'Paused');
- $('roomPlay').textContent=on?'Ⅱ':'▶';
- $('roomPlay').setAttribute('aria-label',on?'Pause music':'Play music');
- trackPicker.setAttribute('aria-label','Open soundtrack library: '+$('trackName').textContent);
- for(const b of roomChoices){b.setAttribute('aria-pressed',String(b.dataset.mix===mixMode));b.disabled=mixSwitching;}
-}
-$('trackSelect').hidden=true;trackPicker.hidden=false;
-trackPicker.onclick=()=>{syncSoundRoom();openPanel('soundRoom');};
-for(const b of roomChoices)b.onclick=()=>{if(!mixSwitching)switchMix(b.dataset.mix);syncSoundRoom();};
-$('roomPlay').onclick=()=>{if(music.paused)playMusic();else stopMusic();syncSoundRoom();};
-$('roomListen').onclick=()=>{room.close();$('listenMode').click();};
-for(const ev of ['play','playing','pause','ended','volumechange','loadstart','loadedmetadata','error','emptied'])music.addEventListener(ev,()=>queueMicrotask(syncSoundRoom));
-$('localMusic').addEventListener('change',()=>queueMicrotask(syncSoundRoom));
-syncSoundRoom();
 </script>
 </body>
 </html>
