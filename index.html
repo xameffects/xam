@@ -1072,7 +1072,7 @@ $('trackSelect').addEventListener('change',e=>switchMix(e.target.value));updateM
   document.body.classList.add('entry-reveal');
   entryGate.classList.add('leaving');
   if(e.detail===0){$('name').tabIndex=-1;$('name').focus({preventScroll:true});}else entryGate.blur();
-  setTimeout(()=>{entryGate.hidden=true;document.body.classList.remove('entry-reveal');},reduced?0:1000);
+  setTimeout(()=>{entryGate.hidden=true;document.body.classList.remove('entry-reveal');},reduced?0:1650);
  }
  entryGate.addEventListener('click',enterProfile);
  window.addEventListener('keydown',e=>{
@@ -1165,7 +1165,7 @@ const v20Phys=$('v20Physics'),v20Ctx=v20Phys.getContext('2d');let v20Particles=[
 function v20Resize(){v20W=innerWidth;v20H=innerHeight;v20Phys.width=mobileLite?1:v20W;v20Phys.height=mobileLite?1:v20H;v20Particles=Array.from({length:mobileLite?0:v20W<600?30:65},()=>({x:Math.random()*v20W,y:Math.random()*v20H,vx:(Math.random()-.5)*12,vy:(Math.random()-.5)*12,z:.25+Math.random()*.75}));}v20Resize();addEventListener('resize',v20Resize);
 function v20Physics(dt){const c=v20Ctx;c.clearRect(0,0,v20W,v20H);if(!prefs.ambient)return;const px=v20PX*v20W,py=v20PY*v20H,rr=livingLayout.getBoundingClientRect(),cx=rr.left+rr.width/2,cy=rr.top+livingCard.offsetHeight/2,[col,alt]=palette14();for(const p of v20Particles){let dx=px-p.x,dy=py-p.y,d=Math.hypot(dx,dy)||1;let influence=v20PointerActive&&d<210?Math.pow(1-d/210,2):0;let pull=v20Hold?-180:95;p.vx+=(dx/d*pull-dy/d*48)*influence*dt;p.vy+=(dy/d*pull+dx/d*48)*influence*dt;let ex=cx-p.x,ey=cy-p.y,ed=Math.hypot(ex,ey)||1;const f=ed>300?4:-12;p.vx+=ex/ed*f*dt+Math.sin(v20Time+p.y*.009)*3*dt;p.vy+=ey/ed*f*dt+Math.cos(v20Time+p.x*.008)*3*dt;p.vx*=Math.pow(.86,dt*5);p.vy*=Math.pow(.86,dt*5);p.x+=p.vx*dt*(1+v20Beat*.7);p.y+=p.vy*dt*(1+v20Beat*.7);if(p.x< -8)p.x=v20W+8;if(p.x>v20W+8)p.x=-8;if(p.y< -8)p.y=v20H+8;if(p.y>v20H+8)p.y=-8;c.fillStyle=rgba(p.z>.7?alt:col,.22+p.z*.42);c.beginPath();c.arc(p.x,p.y,.7+p.z*1.1+v20Beat*.45,0,Math.PI*2);c.fill();}
  for(let i=0;i<v20Particles.length;i++){const p=v20Particles[i];for(let j=i+1;j<v20Particles.length;j++){const q=v20Particles[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<75){c.strokeStyle=rgba(col,(1-d/75)*.16);c.lineWidth=.65;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x,q.y);c.stroke();}}if(v20PointerActive&&Math.hypot(p.x-px,p.y-py)<100){c.strokeStyle=rgba(alt,.13);c.beginPath();c.moveTo(p.x,p.y);c.lineTo(px,py);c.stroke();}}}
-function v20Tick(now){requestAnimationFrame(v20Tick);if(document.hidden||now-v20Last<(mobileLite?50:42))return;const dt=Math.min(.08,(now-v20Last)/1000||.04);v20Last=now;const active=enabled&&!reduced;document.body.classList.toggle('v20-fx-off',!active);document.body.dataset.v20Physics=active&&prefs.ambient?'on':'off';if(!active)return;v20Time+=dt;v20AutoScene();const t=music.currentTime||0,playing=!music.paused&&!music.muted&&music.volume>0;v20Beat*=Math.pow(.05,dt);if(mixMode!==v20LastTrack||Math.abs(t-v20LastAudio)>.6){v20CueIndex=V20_CUES.findIndex(x=>x[0]>=t);if(v20CueIndex<0)v20CueIndex=V20_CUES.length;}if(playing&&mixMode.startsWith('floki')){while(v20CueIndex<V20_CUES.length&&V20_CUES[v20CueIndex][0]<=t){if(t-V20_CUES[v20CueIndex][0]<.22)v20Beat=Math.max(v20Beat,V20_CUES[v20CueIndex][1]*.75);v20CueIndex++;}}else if(playing)v20Beat=Math.max(v20Beat,fieldBeat*.55);v20LastAudio=t;v20LastTrack=mixMode;document.body.style.setProperty('--v20-beat',v20Beat.toFixed(3));document.body.classList.toggle('v20-beat',playing);if(!mobileLite){v27Blend(dt);v20DrawGL(v20BG,false);if(!document.body.classList.contains('scene-mode'))v20DrawGL(v20Lens,true);v20Physics(dt);}}
+function v20Tick(now){requestAnimationFrame(v20Tick);if(document.hidden||now-v20Last<(mobileLite?50:42))return;const dt=Math.min(.08,(now-v20Last)/1000||.04);v20Last=now;const active=enabled&&!reduced;document.body.classList.toggle('v20-fx-off',!active);document.body.dataset.v20Physics=active&&prefs.ambient?'on':'off';if(!active)return;v20Time+=dt;v20AutoScene();const t=music.currentTime||0,playing=!music.paused&&!music.muted&&music.volume>0;v20Beat*=Math.pow(.05,dt);if(mixMode!==v20LastTrack||Math.abs(t-v20LastAudio)>.6){v20CueIndex=V20_CUES.findIndex(x=>x[0]>=t);if(v20CueIndex<0)v20CueIndex=V20_CUES.length;}if(playing&&mixMode.startsWith('floki')){while(v20CueIndex<V20_CUES.length&&V20_CUES[v20CueIndex][0]<=t){if(t-V20_CUES[v20CueIndex][0]<.22)v20Beat=Math.max(v20Beat,V20_CUES[v20CueIndex][1]*.75);v20CueIndex++;}}else if(playing)v20Beat=Math.max(v20Beat,fieldBeat*.55);v20LastAudio=t;v20LastTrack=mixMode;document.body.style.setProperty('--v20-beat',v20Beat.toFixed(3));document.body.classList.toggle('v20-beat',playing);if(!mobileLite){v27Blend(dt);if(!document.body.dataset.world||document.body.dataset.world==='marin'){v20DrawGL(v20BG,false);if(!document.body.classList.contains('scene-mode'))v20DrawGL(v20Lens,true);}v20Physics(dt);}}
 if(!mobileLite)requestAnimationFrame(v20Tick);
 
 
@@ -1196,6 +1196,95 @@ if(mobileLite){
  addEventListener('pageshow',syncMobileViz);
  syncMobileViz();
 }
+
+
+// V30: five character-inspired worlds; all atmosphere layers are procedural, not anime backgrounds.
+(()=>{
+ const worlds=[
+ ['marin','Marin Kitagawa','Radiant','My Dress-Up Darling','その着せ替え人形は恋をする','#f4a5cc','#ffdbac','#532b49','#9d674a','#18121f','✦',PROFILE.avatar,''],
+ ['kaoruko','Kaoruko Waguri','In Bloom','The Fragrant Flower Blooms with Dignity','薫る花は凛と咲く','#dfb9fa','#f9b8d1','#514075','#93688e','#21172e','❀','https://media.thepopverse.com/media/the-fragrant-flower-blooms-with-dignity-smiling-girl-knmfdiemlimfbfdcadifpv5z3e.jpg','https://www.thepopverse.com/tv-the-fragrant-flower-blooms-with-dignity-netflix-anime-romance-non-toxic-masculinity-popverse-jump'],
+ ['hori','Kyoko Hori','Afterglow','Horimiya','ホリミヤ','#ffbc87','#ffe5bd','#714134','#a77848','#27191e','◈','https://horimiya-anime.com/1st/assets/img/chara/img/img_chara01-1.jpg','https://horimiya-anime.com/1st/character/'],
+ ['ichika','Ichika Nakano','Limelight','The Quintessential Quintuplets','五等分の花嫁','#ffd98e','#f6add2','#76504a','#775779','#241a2a','✧','https://www.tbs.co.jp/anime/5hanayome/character/img/chara_nav_01%402x.png','https://www.tbs.co.jp/anime/5hanayome/character/chara01.html'],
+ ['yotsuba','Yotsuba Nakano','Cloverlight','The Quintessential Quintuplets','五等分の花嫁','#b9e7a6','#ffd4a0','#3f6c53','#9b9560','#17291f','♣','https://www.tbs.co.jp/anime/5hanayome/character/img/chara_nav_04%402x.png','https://www.tbs.co.jp/anime/5hanayome/character/chara04.html']
+ ];
+ const style=document.createElement('style');style.textContent=String.raw`
+ .world-atmosphere{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+ .world-back{position:absolute;inset:0;opacity:0;transition:opacity 3.6s ease-in-out;background:var(--world-bg)}
+ .world-back.active{opacity:1}
+ .world-float{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+ .world-float i{position:absolute;left:var(--x);top:var(--y);font-style:normal;font-size:var(--sz);color:var(--wp);opacity:0;animation:worldFloat var(--dur) linear infinite;animation-delay:var(--delay);text-shadow:0 0 13px currentColor}
+ @keyframes worldFloat{0%{opacity:0;transform:translate3d(0,24px,0) rotate(0)}20%{opacity:.5}78%{opacity:.32}100%{opacity:0;transform:translate3d(25px,-95px,0) rotate(65deg)}}
+ body[data-world]:not([data-world=marin]){--rose:var(--wp);--gold:var(--wg);--field-pink:var(--wp);--field-gold:var(--wg)}
+ body[data-world]:not([data-world=marin]) #v20Light,body[data-world]:not([data-world=marin]) #v20Glass{opacity:0}
+ body[data-world]:not([data-world=marin]) .glass{background:linear-gradient(140deg,color-mix(in srgb,var(--wp) 18%,transparent),#24172855 60%,#17122099);border-color:color-mix(in srgb,var(--wp) 52%,transparent)}
+ body[data-world]:not([data-world=marin]) #name{background:linear-gradient(115deg,#fff5ea,var(--wp),var(--wg),#fff5ea);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+ body[data-world=kaoruko] .card-etch{border:1px solid #efc7fa36;border-radius:22px;background:radial-gradient(ellipse at 0 0,#e6b7ff25,transparent 28%),radial-gradient(ellipse at 100% 100%,#f9bbd72e,transparent 28%)}
+ body[data-world=hori] .card-etch{border-top:1px solid #ffd5a255;border-bottom:1px solid #ffd5a255;background:repeating-linear-gradient(90deg,#ffcf9420 0 2px,transparent 2px 20px) bottom/100% 3px no-repeat}
+ body[data-world=ichika] .card-etch{border:1px solid #ffda8d50;box-shadow:inset 0 0 24px #ffd98e11;background:none}
+ body[data-world=yotsuba] .card-etch{border:1px dashed #b9e7a64d;background:none}
+ .world-mark{position:absolute;bottom:9%;right:7%;font-size:clamp(100px,24vw,320px);color:var(--wp);opacity:.055;line-height:1;pointer-events:none;transform:rotate(-12deg);transition:opacity 2s}
+ body[data-world=marin] .world-mark,.effects-off .world-float,.effects-off .world-mark,body[data-ambient=off] .world-float{display:none}
+ .world-label{display:flex;align-items:center;gap:7px;min-width:0;background:none;color:inherit;padding:0;text-align:left;max-width:76%}
+ .world-label .world-words{min-width:0;display:grid;gap:3px}
+ .world-label strong{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+ .world-label small{font-size:9px;opacity:.68;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .world-label .world-icon{font-size:17px;color:var(--wp,#ff94b5)}
+ .world-label .world-arrow{font-size:13px;opacity:.65}
+ #worldDialog{width:min(450px,calc(100vw - 28px))}
+ .world-caption{font-size:11px;color:var(--muted);margin:0 0 16px;line-height:1.5}
+ .world-list{display:grid;gap:7px}
+ .world-choice{position:relative;overflow:hidden;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px;text-align:left;border:1px solid #ffe6da25;border-radius:12px;color:var(--ink);background:linear-gradient(115deg,color-mix(in srgb,var(--tile) 15%,#261b2c),#241b29)}
+ .world-choice[aria-pressed=true]{border-color:var(--tile);box-shadow:inset 0 0 18px color-mix(in srgb,var(--tile) 13%,transparent)}
+ .world-choice img{width:44px;height:44px;border-radius:9px;object-fit:cover;object-position:50% 25%;background:#3c2b45}
+ .world-choice strong,.world-choice small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .world-choice strong{font-size:12px}.world-choice small{font-size:10px;color:#d4c0cc;margin-top:4px}
+ .world-choice b{font-size:20px;color:var(--tile);padding-right:6px;font-weight:400}
+ #worldCredit{display:inline-block;color:var(--muted);font-size:10px;margin-top:11px}
+ .world-note{font-size:10px;color:var(--muted);margin:8px 0 0}
+ #entryGate .entry-center{gap:19px}
+ #entryGate .entry-world{font-size:10px;letter-spacing:.19em;color:var(--wp,#e4a6c4);text-transform:uppercase}
+ #entryGate.leaving{animation:portalVeil 1.45s ease both;transition:none}
+ #entryGate.leaving .entry-center{animation:portalTitle 1.25s cubic-bezier(.2,.65,.3,1) both;filter:none}
+ #entryGate::after{content:'';position:absolute;left:50%;top:50%;width:76vmax;height:76vmax;border:1px solid #ffedda70;border-radius:50%;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.12)}
+ #entryGate.leaving::after{animation:portalRing 1.15s ease-out both}
+ body.entry-reveal :is(.layout,#soundDock,#soundCredit){animation:portalProfile 1.4s cubic-bezier(.2,.8,.25,1) both}
+ body.entry-reveal :is(#soundDock,#soundCredit){animation-delay:.15s}
+ @keyframes portalVeil{0%,22%{opacity:1}100%{opacity:0}}
+ @keyframes portalTitle{0%{transform:scale(1);opacity:1}22%{transform:scale(.92);opacity:1}70%{transform:scale(1.35);opacity:0}100%{transform:scale(1.5);opacity:0}}
+ @keyframes portalRing{0%{opacity:0;transform:translate(-50%,-50%) scale(.09)}26%{opacity:.38}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+ @keyframes portalProfile{0%,24%{opacity:0;translate:0 13px;scale:.96}100%{opacity:1;translate:0 0;scale:1}}
+ html.mobile-lite .world-float i{text-shadow:none}
+ html.mobile-lite body.entry-reveal :is(.layout,#soundDock,#soundCredit){animation-name:portalProfile}
+ html.mobile-lite .world-mark{font-size:140px}
+ @media(max-width:480px){.world-label{max-width:66%}.world-label strong{font-size:9px}.world-label small{font-size:8px}.bottom .jp{max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+ @media(prefers-reduced-motion:reduce){.world-float{display:none}.world-back{transition:none}#entryGate.leaving,#entryGate.leaving .entry-center,#entryGate.leaving::after,body.entry-reveal :is(.layout,#soundDock,#soundCredit){animation:none!important}}
+ `;document.head.append(style);
+ const backdrop=document.createElement('div');backdrop.className='world-atmosphere';const scene=document.querySelector('.scene');scene.append(backdrop);
+ const float=document.createElement('div');float.className='world-float';scene.append(float);
+ const mark=document.createElement('span');mark.className='world-mark';mark.setAttribute('aria-hidden','true');scene.append(mark);
+ const backgrounds=worlds.map(w=>{const el=document.createElement('div');el.className='world-back';if(w[0]!=='marin'){let motif=w[0]==='hori'?'linear-gradient(152deg,transparent 38%,#ffc99118 39%,transparent 65%),':w[0]==='ichika'?'conic-gradient(from 158deg at 15% -12%,transparent 0deg,#ffe6a32c 20deg,transparent 42deg),conic-gradient(from 158deg at 84% -10%,transparent 0deg,#ffc2e526 20deg,transparent 43deg),':w[0]==='kaoruko'?'radial-gradient(ellipse at 46% 85%,#d2a5dc22,transparent 46%),':'radial-gradient(ellipse at 50% 95%,#9ed58b35,transparent 40%),';el.style.setProperty('--world-bg',motif+'radial-gradient(ellipse at 17% 12%,'+w[7]+',transparent 64%),radial-gradient(ellipse at 86% 16%,'+w[8]+',transparent 66%),'+w[9]);}else el.style.setProperty('--world-bg','transparent');backdrop.append(el);return el;});
+ const fallback=w=>w[0]==='marin'?marinFallback:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><rect width="180" height="180" rx="28" fill="'+w[7]+'"/><circle cx="90" cy="90" r="66" fill="none" stroke="'+w[5]+'" stroke-opacity=".6"/><text x="90" y="106" fill="'+w[5]+'" font-size="52" text-anchor="middle" font-family="serif">'+w[10]+'</text><text x="90" y="145" fill="'+w[6]+'" font-size="13" text-anchor="middle" font-family="sans-serif">'+w[1].split(' ')[0]+'</text></svg>');
+ const marinFallback=PROFILE.avatarFallback;
+ const label=document.createElement('button');label.type='button';label.className='world-label';label.id='worldPicker';label.setAttribute('aria-haspopup','dialog');label.innerHTML='<span class="world-icon">✦</span><span class="world-words"><strong></strong><small></small></span><span class="world-arrow">›</span>';document.querySelector('.anime-label').replaceWith(label);
+ const gateWorld=document.createElement('span');gateWorld.className='entry-world';document.querySelector('#entryGate .entry-center').insertBefore(gateWorld,document.querySelector('.entry-action'));
+ const dialog=document.createElement('dialog');dialog.className='panel';dialog.id='worldDialog';dialog.setAttribute('aria-labelledby','worldTitle');dialog.innerHTML='<div class="panel-head"><h2 id="worldTitle">Anime worlds</h2><button class="close" type="button" aria-label="Close worlds">×</button></div><p class="world-caption">Five characters. Five atmospheres. One profile.</p><div class="world-list"></div><a id="worldCredit" target="_blank" rel="noopener noreferrer" hidden>Character artwork source ↗</a><p class="world-note">Music stays uninterrupted. Your world is remembered on this device.</p>';document.body.append(dialog);
+ const list=dialog.querySelector('.world-list');
+ const buttons=worlds.map((w,i)=>{const b=document.createElement('button');b.type='button';b.className='world-choice';b.style.setProperty('--tile',w[5]);b.setAttribute('aria-pressed','false');const img=document.createElement('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.onerror=null;img.src=fallback(w);};img.dataset.src=w[11];const details=document.createElement('span');const title=document.createElement('strong');title.textContent=w[1];const sub=document.createElement('small');sub.textContent=w[2]+' · '+w[3];details.append(title,sub);const symbol=document.createElement('b');symbol.textContent=w[10];b.append(img,details,symbol);b.onclick=()=>{selectWorld(i);dialog.close();};list.append(b);return b;});
+ let current=0;const oldColors=colors,oldPalette=palette14,oldPrism=prismPalette;const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));colors=()=>current===0?oldColors():[worlds[current][5],worlds[current][6]];palette14=()=>current===0?oldPalette():colors().map(rgb);prismPalette=()=>current===0?oldPrism():[...colors(),'#fff5ed'];
+ function updateAvatar(img,w){img.alt=w[1];img.referrerPolicy='no-referrer';img.onerror=()=>{img.onerror=null;img.src=fallback(w);};img.src=w[11];}
+ function selectWorld(i){
+  current=i;const w=worlds[i];document.body.dataset.world=w[0];document.body.style.setProperty('--wp',w[5]);document.body.style.setProperty('--wg',w[6]);document.body.style.setProperty('--rose',i?w[5]:'');document.body.style.setProperty('--gold',i?w[6]:'');
+  backgrounds.forEach((el,n)=>el.classList.toggle('active',n===i));mark.textContent=w[10];float.replaceChildren();
+  if(i&&!reduced){const count=mobileLite?6:17;for(let j=0;j<count;j++){const el=document.createElement('i');el.textContent=w[10];el.style.cssText='--x:'+((j*37+11)%97)+'%;--y:'+((j*29+17)%92)+'%;--sz:'+(10+j%4*4)+'px;--dur:'+(11+j%5*3)+'s;--delay:-'+(j*2.7)+'s';float.append(el);}}
+  PROFILE.avatar=w[11];PROFILE.avatarFallback=fallback(w);updateAvatar($('avatar'),w);if(!mobileLite||$('imageDialog').open)updateAvatar($('largeAvatar'),w);if(!mobileLite||listening)updateAvatar($('listenAvatar'),w);
+  label.querySelector('strong').textContent=w[2]+' · '+w[1];label.querySelector('small').textContent=w[3];label.querySelector('.world-icon').textContent=w[10];label.setAttribute('aria-label','Change anime world: '+w[1]);document.querySelector('.bottom .jp').textContent=w[4];gateWorld.textContent=w[2]+' / '+w[1];
+  buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));const credit=$('worldCredit');credit.hidden=!w[12];if(w[12])credit.href=w[12];else credit.removeAttribute('href');
+  try{localStorage.setItem('xam-v30-world',w[0]);}catch{}paintEnvelope(true);
+ }
+ label.onclick=()=>{for(const b of buttons){const img=b.querySelector('img');if(!img.hasAttribute('src'))img.src=img.dataset.src;}dialog.showModal();};
+ dialog.querySelector('.close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>label.focus());dialog.addEventListener('click',e=>{if(e.target===dialog){const q=dialog.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)dialog.close();}});
+ let start=0;try{start=Math.max(0,worlds.findIndex(w=>w[0]===localStorage.getItem('xam-v30-world')));}catch{}selectWorld(start);
+})();
 
 </script>
 </body>
