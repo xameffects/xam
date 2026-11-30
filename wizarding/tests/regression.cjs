@@ -72,10 +72,12 @@ async function mobile(browser,base,viewport,name,reduce=false){
  try{
   await screenshot(page,name+'-entrance');await page.locator('#xiiFloo').click();await wait(page,'gate',false);await screenshot(page,name+'-profile');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'No document overflow');
+  if(viewport.height<500){const card=await page.locator('#card').boundingBox(),dock=await page.locator('#dock').boundingBox();assert.ok(card&&dock&&card.y+card.height<=dock.y+2,'Short profile clears the fixed audio dock')}
   await openAtlas(page,true);await screenshot(page,name+'-atlas');
   await tab(page,'wand');await spell(page,'Glacius');assert.equal(await page.locator('#weather').inputValue(),'snow');await page.locator('#xiiUndo').click();
   await tab(page,'director');await page.locator('#xiiPrints button').nth(2).click();assert.equal(await page.locator('body').getAttribute('data-world'),'patina');
-  assert.equal(await page.locator('#xiiAtlas').evaluate(e=>e.scrollWidth<=e.clientWidth+2),true,'No modal overflow');await screenshot(page,name+'-director');
+  assert.equal(await page.locator('#xiiAtlas').evaluate(e=>e.scrollWidth<=e.clientWidth+2),true,'No modal overflow');
+  const closeBox=await page.locator('#xiiClose').boundingBox();assert.ok(closeBox&&closeBox.y>=0&&closeBox.y+closeBox.height<=viewport.height,'Close button remains visible');await screenshot(page,name+'-director');
   await page.locator('#xiiClose').click();await page.locator('#xiiLamp').click();assert.equal(await page.locator('#xiiLamp').getAttribute('aria-pressed'),'true');
   assert.deepEqual(errors,[],'No uncaught mobile errors');console.log('PASS '+name+' Floo entrance, mobile navigation, responsive layout and reduced-motion behavior');
  }finally{await context.close()}
