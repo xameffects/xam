@@ -68,7 +68,7 @@ async function run(){
   await show('penalty');for(let i=0;i<5;i++){await click('shot-assist');await click('shoot')}
   check(await page.locator('#im-shot-goals').innerText()==='5',name+' shootout result');
   await show('records');await page.locator('#im-measures button').nth(1).click();await page.locator('#im-measures button').nth(2).click();
-  await show('final');check(await page.locator('#im-final-play').isEnabled(),name+' finale unlocked');await click('final-play');await click('final-pause');check(await page.locator('#im-final-pause').innerText()==='Resume',name+' finale pause');await click('final-pause');await click('final-skip');check(await page.locator('#im-final-export').isVisible(),name+' finale reward');
+  await show('final');check(await page.locator('#im-final-play').isEnabled(),name+' finale unlocked');await click('final-play');await click('final-pause');check(await page.locator('#im-final-pause').textContent()==='Resume',name+' finale pause');await click('final-pause');await click('final-skip');check(await page.locator('#im-final-export').isVisible(),name+' finale reward');
   await page.screenshot({path:path.join(out,name+'-archive.png'),fullPage:true});
   check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),name+' archive width');
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('#im-nav-final').waitFor();await click('nav-final');check(await page.locator('#im-final-export').isVisible(),name+' persisted progress');
