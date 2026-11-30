@@ -123,3 +123,17 @@ body.xii-wide .portraitWrap{width:154px;height:154px}
 @media(max-height:520px){.xii-title{display:none}.xii-entry-door{padding:4px;margin:2px auto}.xii-head p{display:none}#xiiAtlas{max-height:95svh}}
 @media(prefers-reduced-motion:reduce){.xii-world,.xii-world svg,.xii-panel,#xiiAtlas,.xii-map .xii-route,.xii-flash,.xii-floo *{animation:none!important;transition:none!important;transform:none!important}.xii-flash{display:none}}
 body.off .xii-map .xii-route,body.off #xiiAtlas,body.off .xii-panel,body.xii-still .xii-map .xii-route,body.xii-still #xiiAtlas,body.xii-still .xii-panel{animation:none!important;transition:none!important}
+
+/* XII.1: independent grades, mobile trim, and layer visibility. */
+.xii-world svg{visibility:hidden;transition:opacity 1.25s ease,visibility 0s linear 1.25s;filter:brightness(var(--xii-light))}
+body[data-world=gold] .xii-world [data-scene=gold],body[data-world=moon] .xii-world [data-scene=moon],body[data-world=patina] .xii-world [data-scene=patina],body[data-world=ember] .xii-world [data-scene=ember]{visibility:visible;transition:opacity 1.25s ease,visibility 0s}
+body[data-xii-grade=silver] .xii-world svg{filter:brightness(var(--xii-light)) saturate(.58) contrast(1.09)}
+body[data-xii-grade=warm] .xii-world svg{filter:brightness(var(--xii-light)) sepia(.17) saturate(.86)}
+.xii-still .xii-world svg{transition:none!important}
+.xii-world svg{will-change:auto}
+.xii-rail .archiveSeal{white-space:nowrap;min-width:0}
+.xii-map-trigger:focus-visible,.xii-lamp:focus-visible{outline-offset:3px}
+.xii-floo-out{pointer-events:none}
+@media(max-width:420px){.xii-rail{gap:4px}.xii-lamp{width:26px;height:26px}.cardTop{gap:5px}.cardTop>span:first-child{max-width:48%;line-height:1.35}.xii-rail .archiveSeal{font-size:8px;letter-spacing:.025em;padding-left:4px;padding-right:4px}.xii-map-trigger span{font-size:10px}.outsideActions{gap:5px}}
+@media(max-height:460px){.gateInner .xii-entry-door{font-size:8px;margin:2px auto}.gateInner .entrySub{margin:4px 0}.gateInner .entrySkip{margin-top:5px}.gateInner .xi-fast{font-size:9px;padding:2px}}
+@media(prefers-reduced-motion:reduce){.xii-world svg{transition:none!important}}
