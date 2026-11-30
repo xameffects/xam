@@ -74,7 +74,7 @@ async function silentHour(browser,base){
  const {context,page,errors}=await fresh(browser,base,{width:1366,height:768});
  try{
   assert.equal(await page.locator('#xiiiHub').count(),1,'XIII initialized');
-  await page.locator('#enter').click();await page.locator('.xiii-dissolve').waitFor({state:'visible'});await screenshot(page,'xiii-veil');await wait(page,'gate',false);
+  await page.locator('#enter').click();await page.locator('#gate.opening').waitFor({state:'visible'});assert.equal(await page.locator('.xiii-dissolve').count(),0,'Original entrance restored');await screenshot(page,'xiii-original-letter');await wait(page,'gate',false);
   await screenshot(page,'xiii-profile');assert.equal(await page.locator('.xii-world svg').count(),0);
   await page.locator('#xiiiQuickTop').click();await wait(page,'xiiiHub');await page.locator('#xiiiSearch').fill('Hermione');
   assert.equal(await page.locator('#xiiiIndex button').count(),1);
@@ -93,7 +93,7 @@ async function silentHour(browser,base){
   for(const name of ['otter','stag','hare']){await page.locator('#xiiiGuardian').selectOption(name);for(let i=0;i<4;i++)await page.locator('#xiiiPulse').click();assert.match(await page.locator('#xiiiSpiritStatus').innerText(),/conjured/)}
   await wait(page,'xiiiMemento');await screenshot(page,'xiii-patronus');await page.locator('#xiiiSilver').click();await wait(page,'xiiiHub',false);assert.equal(await page.locator('body').getAttribute('data-world'),'moon');
   await page.reload({waitUntil:'domcontentloaded'});await enterQuiet(page);await page.locator('#xiiiQuickTop').click();await page.locator('#xiiiTab-spirit').click();await wait(page,'xiiiMemento');
-  assert.deepEqual(errors,[],'No uncaught XIII errors');console.log('PASS XIII Veil, index, optics, cue engine, guardian reward and persistence');
+  assert.deepEqual(errors,[],'No uncaught XIII errors');console.log('PASS XIII original letter, index, optics, cue engine, guardian reward and persistence');
  }finally{await context.close()}
 }
 async function mobile(browser,base,viewport,name,reduce=false){
