@@ -181,3 +181,9 @@ body[data-xii-grade=warm] .xii-world svg{filter:brightness(var(--xii-light)) sep
  .cardTop{margin-bottom:6px}.socials{margin:5px 0}.outside{margin-top:4px}
  .cardFoot{padding-top:5px}.dock{padding:5px 8px}
 }
+
+/* XII.4 — clean atmospheric backgrounds, without illustrated castle geometry. */
+body .xi-arch,body .chamberArchitect{display:none!important}
+.xii-world{background:radial-gradient(ellipse at 29% 27%,rgba(var(--rgb),.085),transparent 58%),radial-gradient(ellipse at 72% 68%,rgba(var(--tone2),.2),transparent 55%);opacity:calc(.68 * var(--xii-lens));filter:brightness(var(--xii-light));}
+body[data-xii-grade=silver] .xii-world{filter:brightness(var(--xii-light)) saturate(.58)}
+body[data-xii-grade=warm] .xii-world{filter:brightness(var(--xii-light)) sepia(.17)}
