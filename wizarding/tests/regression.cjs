@@ -70,13 +70,39 @@ async function desktop(browser,base){
   assert.deepEqual(errors,[],'No uncaught desktop errors');console.log('PASS desktop interactions, state, export/import, audio, discovery persistence');
  }finally{await context.close()}
 }
+async function silentHour(browser,base){
+ const {context,page,errors}=await fresh(browser,base,{width:1366,height:768});
+ try{
+  assert.equal(await page.locator('#xiiiHub').count(),1,'XIII initialized');
+  await page.locator('#enter').click();await page.locator('.xiii-dissolve').waitFor({state:'visible'});await screenshot(page,'xiii-veil');await wait(page,'gate',false);
+  await screenshot(page,'xiii-profile');assert.equal(await page.locator('.xii-world svg').count(),0);
+  await page.locator('#xiiiQuickTop').click();await wait(page,'xiiiHub');await page.locator('#xiiiSearch').fill('Hermione');
+  assert.equal(await page.locator('#xiiiIndex button').count(),1);
+  await page.locator('#xiiiSearch').fill('no matching passage');assert.equal(await page.locator('#xiiiIndex button').count(),0);
+  await page.locator('#xiiiSearch').fill('optics');await page.locator('#xiiiSearch').fill('optical');await page.locator('#xiiiSearch').press('Enter');await wait(page,'xiiiPanel-lens');
+  await page.locator('[data-xiii-lens=quiet]').click();assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('xiii-lens-flat')),true);
+  await page.locator('#xiiiLensReset').click();assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('xiii-lens-flat')),false);
+  await screenshot(page,'xiii-optics');
+  await page.locator('#xiiiTab-cut').click();await wait(page,'xiiiPanel-cut');
+  await page.locator('#xiiiDefaultCut').click();assert.equal(await page.locator('#xiiiCues .xiii-cue').count(),4);
+  await page.locator('#xiiiAddCue').click();assert.equal(await page.locator('#xiiiCues .xiii-cue').count(),5);
+  await page.locator('#xiiiCutToggle').click();assert.equal(await page.locator('#xiiiCutToggle').getAttribute('aria-pressed'),'true');
+  await page.locator('#xiiiCutPreview').click();await page.waitForFunction(()=>Number(document.documentElement.style.getPropertyValue('--xiii-cue-fog'))>0||Number(document.documentElement.style.getPropertyValue('--xiii-cue-light'))>0,null,{timeout:8000});
+  await screenshot(page,'xiii-cut');await page.locator('#xiiiCutToggle').click();assert.equal(await page.locator('#xiiiCutToggle').getAttribute('aria-pressed'),'false');
+  await page.locator('#xiiiTab-spirit').click();await wait(page,'xiiiPanel-spirit');
+  for(const name of ['otter','stag','hare']){await page.locator('#xiiiGuardian').selectOption(name);for(let i=0;i<4;i++)await page.locator('#xiiiPulse').click();assert.match(await page.locator('#xiiiSpiritStatus').innerText(),/conjured/)}
+  await wait(page,'xiiiMemento');await screenshot(page,'xiii-patronus');await page.locator('#xiiiSilver').click();await wait(page,'xiiiHub',false);assert.equal(await page.locator('body').getAttribute('data-world'),'moon');
+  await page.reload({waitUntil:'domcontentloaded'});await enterQuiet(page);await page.locator('#xiiiQuickTop').click();await page.locator('#xiiiTab-spirit').click();await wait(page,'xiiiMemento');
+  assert.deepEqual(errors,[],'No uncaught XIII errors');console.log('PASS XIII Veil, index, optics, cue engine, guardian reward and persistence');
+ }finally{await context.close()}
+}
 async function mobile(browser,base,viewport,name,reduce=false){
  const {context,page,errors}=await fresh(browser,base,viewport,{isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:reduce?'reduce':'no-preference'});
  try{
   await screenshot(page,name+'-entrance');await page.locator('#xiiFloo').click();await wait(page,'gate',false);await screenshot(page,name+'-profile');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'No document overflow');
   if(viewport.height<500){const card=await page.locator('#card').boundingBox(),dock=await page.locator('#dock').boundingBox();assert.ok(card&&dock&&card.y+card.height<=dock.y+2,'Short profile clears the fixed audio dock')}
-  await openAtlas(page,true);await screenshot(page,name+'-atlas');
+  await page.locator('#xiiiQuick').click();await wait(page,'xiiiHub');await page.locator('#xiiiTab-spirit').click();await wait(page,'xiiiPanel-spirit');await page.locator('#xiiiPulse').click();await screenshot(page,name+'-xiii');await page.locator('#xiiiClose').click();await openAtlas(page,true);await screenshot(page,name+'-atlas');
   await tab(page,'wand');await spell(page,'Glacius');assert.equal(await page.locator('#weather').inputValue(),'snow');await page.locator('#xiiUndo').click();
   await tab(page,'director');await page.locator('#xiiPrints button').nth(2).click();assert.equal(await page.locator('body').getAttribute('data-world'),'patina');
   assert.equal(await page.locator('#xiiAtlas').evaluate(e=>e.scrollWidth<=e.clientWidth+2),true,'No modal overflow');
@@ -87,6 +113,6 @@ async function mobile(browser,base,viewport,name,reduce=false){
 }
 (async()=>{
  await fs.mkdir(artifacts,{recursive:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/wizarding/';
- let browser;try{browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required']});await desktop(browser,base);await mobile(browser,base,{width:375,height:812},'mobile');await mobile(browser,base,{width:667,height:375},'landscape',true)}
+ let browser;try{browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required']});await desktop(browser,base);await silentHour(browser,base);await mobile(browser,base,{width:375,height:812},'mobile');await mobile(browser,base,{width:667,height:375},'landscape',true)}
  finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});
