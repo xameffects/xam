@@ -98,7 +98,7 @@ function remember(){history.push(capture());if(history.length>12)history.shift()
 function undo(){if(!history.length)return false;restoreLook(history.pop());q('xiiUndo').disabled=!history.length;return true}
 function commitLook(s={},p={}){remember();restoreLook({s,p})}
 function applyPrefs(){
- body.classList.toggle('xii-lumos',prefs.lamp);body.classList.toggle('xii-wide',prefs.framing==='wide');body.classList.toggle('xii-portrait',prefs.framing==='portrait');body.classList.toggle('xii-still',!prefs.motion||reduced.matches);
+ body.dataset.xiiGrade=prefs.grade;body.classList.toggle('xii-lumos',prefs.lamp);body.classList.toggle('xii-wide',prefs.framing==='wide');body.classList.toggle('xii-portrait',prefs.framing==='portrait');body.classList.toggle('xii-still',!prefs.motion||reduced.matches);
  root.style.setProperty('--xii-lens',String(prefs.lens/100));root.style.setProperty('--xii-light',String(.5+prefs.light/100*.75));root.style.setProperty('--xii-grade',prefs.grade==='silver'?'.88':prefs.grade==='cinema'?'.45':'.18');root.style.setProperty('--xii-warm',prefs.grade==='warm'?'1':'0');root.style.setProperty('--xii-framing',prefs.framing==='portrait'?'1.8':prefs.framing==='wide'?'.05':'1');
  lamp.setAttribute('aria-pressed',String(prefs.lamp));lamp.title=prefs.lamp?'Nox · extinguish':'Lumos · illuminate';
  for(const [k,id] of [['lens','xiiLens'],['light','xiiLight'],['grade','xiiGrade'],['framing','xiiFraming'],['entry','xiiEntry'],['mix','xiiMix']]){if(document.activeElement!==q(id))q(id).value=prefs[k]}
@@ -128,7 +128,7 @@ function mapDraw(){
 }
 function selectDestination(id){if(!available().some(p=>p.id===id))return;destination=id;mapDraw()}
 function navigate(id){
- if(!available().some(p=>p.id===id))return;current=id;if(id!=='profile'){visited.add(id);put(visitKey,[...visited])}
+ if(!available().some(p=>p.id===id))return;current=id;if(id!=='profile'){visited.add(id);put(visitKey,[...visited])}set('xiiExplored',[...visited].filter(x=>x!=='restricted').length+' / 7 chambers visited');
  if(id==='director'||id==='sound'){tab(id);return}
  if(id==='restricted'){tab('director');applyPrint('restricted');set('xiiDirectorStatus','The Restricted Print is yours. A hidden chamber has been recorded.');return}
  if(dialog.open)dialog.close();
@@ -224,6 +224,7 @@ addEventListener('hashchange',hashPreview);
 // Alternate entrance: bounded CSS animation, independent of the legacy Dark Mark cinematic.
 const gate=q('gate'),film=E('div','xii-film');film.setAttribute('aria-hidden','true');gate.prepend(film);
 const flooButton=E('button','xii-entry-door');flooButton.type='button';flooButton.id='xiiFloo';flooButton.append(smallIcon('floo'),E('span','','Floo passage · with music'));q('silentEnter').before(flooButton);
+const originalEntryRender=startEntryRender;startEntryRender=function(){if(!entryOverlay)originalEntryRender()};
 const originalFinish=finishEntrance;finishEntrance=function(){if(entryOverlay){entryOverlay.remove();entryOverlay=null}if(entrySkip){entrySkip.remove();entrySkip=null}flooButton.disabled=false;originalFinish()};
 function floo(sound){
  if(entryBusy||gate.hidden)return;entryBusy=true;flooButton.disabled=true;q('enter').disabled=true;q('silentEnter').disabled=true;setPlaying(sound);stopEntryRender();
@@ -233,10 +234,10 @@ function floo(sound){
  for(let i=0;i<(quality==='lite'?22:52);i++){const a=i*2.399963,r=60+(i*37)%360,p=shape(s,'circle',{cx:600+Math.cos(a)*r,cy:400+Math.sin(a)*r,r:1+(i%3)*.65,class:'xii-spark',fill:i%3?'#a7d6b7':'#eff3c9'});p.style.setProperty('--d',(i%9)*.055+'s')}
  entryOverlay.append(s,E('strong','','Through the Floo network'));gate.append(entryOverlay);
  entrySkip=E('button','xii-btn','Skip passage ↗');entrySkip.type='button';entrySkip.style.cssText='position:absolute;z-index:14;bottom:24px;left:50%;transform:translateX(-50%);background:#101a1d;color:#d9e7ce';entrySkip.onclick=()=>finishEntrance();gate.append(entrySkip);entrySkip.focus();
- entryTimers.push(setTimeout(()=>entryOverlay?.classList.add('xii-floo-out'),1250),setTimeout(()=>finishEntrance(),1740))
+ entryTimers.push(setTimeout(()=>{if(entryOverlay){body.classList.add('gate-reveal');entryOverlay.classList.add('xii-floo-out')}},1250),setTimeout(()=>finishEntrance(),1740))
 }
 flooButton.onclick=()=>floo(true);const originalEnter=q('enter').onclick;q('enter').onclick=function(e){if(prefs.entry==='floo')floo(true);else originalEnter.call(this,e)};
-addEventListener('keydown',e=>{if(entryOverlay&&e.key==='Escape'){e.preventDefault();finishEntrance();return}if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.repeat||!gate.hidden||mirrorActive||document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA|BUTTON|A/.test(e.target.tagName)||e.target.isContentEditable)return;const k=e.key.toLowerCase();if(k==='a')openAtlas('map');if(k==='w')openAtlas('wand');if(k==='l')lamp.click()});
+addEventListener('keydown',e=>{if(entryOverlay){if(e.key==='Escape'){e.preventDefault();finishEntrance()}else if(e.key==='Tab'){e.preventDefault();entrySkip?.focus()}return}if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.repeat||!gate.hidden||mirrorActive||document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA|BUTTON|A/.test(e.target.tagName)||e.target.isContentEditable)return;const k=e.key.toLowerCase();if(k==='a')openAtlas('map');if(k==='w')openAtlas('wand');if(k==='l')lamp.click()});
 const oldReset=q('reset').onclick;q('reset').onclick=function(e){oldReset.call(this,e);prefs={...initial};history=[];q('xiiUndo').disabled=true;put(configKey,prefs);applyPrefs();resetCamera();set('xiiDirectorStatus','Original film settings restored. Discoveries are preserved.')};
 const oldApply=apply;apply=function(){oldApply();if(quality!=='full'||!canMove())resetCamera()};
 if(ctx)ensureBus();applyPrefs();mapDraw();hashPreview();
