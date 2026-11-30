@@ -225,7 +225,7 @@ addEventListener('hashchange',hashPreview);
 const gate=q('gate'),film=E('div','xii-film');film.setAttribute('aria-hidden','true');gate.prepend(film);
 const flooButton=E('button','xii-entry-door');flooButton.type='button';flooButton.id='xiiFloo';flooButton.append(smallIcon('floo'),E('span','','Floo passage · with music'));q('silentEnter').before(flooButton);
 const originalEntryRender=startEntryRender;startEntryRender=function(){if(!entryOverlay)originalEntryRender()};
-const originalFinish=finishEntrance;finishEntrance=function(){if(entryOverlay){entryOverlay.remove();entryOverlay=null}if(entrySkip){entrySkip.remove();entrySkip=null}flooButton.disabled=false;originalFinish()};
+const originalFinish=finishEntrance;finishEntrance=function(){if(entryOverlay){entryOverlay.remove();entryOverlay=null}if(entrySkip){entrySkip.remove();entrySkip=null}flooButton.disabled=false;gate.classList.remove('xii-floo-fading');originalFinish()};
 function floo(sound){
  if(entryBusy||gate.hidden)return;entryBusy=true;flooButton.disabled=true;q('enter').disabled=true;q('silentEnter').disabled=true;setPlaying(sound);stopEntryRender();
  if(!canMove()){finishEntrance();return}
@@ -234,7 +234,7 @@ function floo(sound){
  for(let i=0;i<(quality==='lite'?22:52);i++){const a=i*2.399963,r=60+(i*37)%360,p=shape(s,'circle',{cx:600+Math.cos(a)*r,cy:400+Math.sin(a)*r,r:1+(i%3)*.65,class:'xii-spark',fill:i%3?'#a7d6b7':'#eff3c9'});p.style.setProperty('--d',(i%9)*.055+'s')}
  entryOverlay.append(s,E('strong','','Through the Floo network'));gate.append(entryOverlay);
  entrySkip=E('button','xii-btn','Skip passage ↗');entrySkip.type='button';entrySkip.style.cssText='position:absolute;z-index:14;bottom:24px;left:50%;transform:translateX(-50%);background:#101a1d;color:#d9e7ce';entrySkip.onclick=()=>finishEntrance();gate.append(entrySkip);entrySkip.focus();
- entryTimers.push(setTimeout(()=>{if(entryOverlay){body.classList.add('gate-reveal');entryOverlay.classList.add('xii-floo-out')}},1250),setTimeout(()=>finishEntrance(),1740))
+ entryTimers.push(setTimeout(()=>{if(entryOverlay){body.classList.add('gate-reveal');gate.classList.add('xii-floo-fading')}},1250),setTimeout(()=>finishEntrance(),1740))
 }
 flooButton.onclick=()=>floo(true);const originalEnter=q('enter').onclick;q('enter').onclick=function(e){if(prefs.entry==='floo')floo(true);else originalEnter.call(this,e)};
 addEventListener('keydown',e=>{if(entryOverlay){if(e.key==='Escape'){e.preventDefault();finishEntrance()}else if(e.key==='Tab'){e.preventDefault();entrySkip?.focus()}return}if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.repeat||!gate.hidden||mirrorActive||document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA|BUTTON|A/.test(e.target.tagName)||e.target.isContentEditable)return;const k=e.key.toLowerCase();if(k==='a')openAtlas('map');if(k==='w')openAtlas('wand');if(k==='l')lamp.click()});
