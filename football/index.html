@@ -212,9 +212,9 @@ function complete(animate=false){if(intro.hidden){stop();return}intro.hidden=tru
 function play(el,frames,options){const a=el.animate(frames,{fill:'both',...options});animations.push(a);return a}
 function begin(withSound){if(intro.hidden)return;if(active){complete(false);return}wanted=!!withSound;active=true;guard=setTimeout(()=>complete(false),1250);
 if(wanted)try{document.dispatchEvent(new CustomEvent('xam:entryaudio',{detail:{sound:true}}))}catch{}
-if(reduce.matches||!card.animate||document.body.classList.contains('low')){complete(false);return}
+if(reduce.matches||!card.animate){complete(false);return}
 try{
-const from=card.getBoundingClientRect(),to=get('vault').getBoundingClientRect();
+const from=card.getBoundingClientRect(),to=get('stage').getBoundingClientRect();
 if(from.width<10||from.height<10||to.width<10||to.height<10){complete(false);return}
 const compact=innerWidth<=760;const targetH=compact?Math.min(to.height,innerHeight*.86):to.height;
 const x=to.left-from.left,y=Math.max(compact?12:0,to.top)-from.top,sx=to.width/from.width,sy=targetH/from.height;
