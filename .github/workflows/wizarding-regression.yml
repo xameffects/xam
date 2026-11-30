@@ -1,13 +1,14 @@
 name: Wizarding browser regression
 on:
   push:
-    branches: [main]
+    branches: [main, eternal-magic]
     paths:
       - 'wizarding/index.html'
       - 'wizarding/castle-xii.js'
       - 'wizarding/castle-xii.css'
       - 'wizarding/silent-xiii.js'
       - 'wizarding/silent-xiii.css'
+      - 'wizarding/eternal*'
       - 'wizarding/tests/**'
   workflow_dispatch:
 permissions:
