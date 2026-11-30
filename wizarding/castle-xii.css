@@ -137,3 +137,5 @@ body[data-xii-grade=warm] .xii-world svg{filter:brightness(var(--xii-light)) sep
 @media(max-width:420px){.xii-rail{gap:4px}.xii-lamp{width:26px;height:26px}.cardTop{gap:5px}.cardTop>span:first-child{max-width:48%;line-height:1.35}.xii-rail .archiveSeal{font-size:8px;letter-spacing:.025em;padding-left:4px;padding-right:4px}.xii-map-trigger span{font-size:10px}.outsideActions{gap:5px}}
 @media(max-height:460px){.gateInner .xii-entry-door{font-size:8px;margin:2px auto}.gateInner .entrySub{margin:4px 0}.gateInner .entrySkip{margin-top:5px}.gateInner .xi-fast{font-size:9px;padding:2px}}
 @media(prefers-reduced-motion:reduce){.xii-world svg{transition:none!important}}
+
+.gate.xii-floo-fading{opacity:0!important;transition:opacity .46s cubic-bezier(.33,.04,.3,1)!important}
