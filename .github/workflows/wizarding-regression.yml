@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -31,4 +31,5 @@ jobs:
         with:
           name: wizarding-regression-screenshots
           path: .wizarding-test-output/
+          include-hidden-files: true
           if-no-files-found: ignore
