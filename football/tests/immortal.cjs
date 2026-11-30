@@ -8,7 +8,9 @@ function modelTests(){
  check(M.chapters.length===7,'seven career chapters');
  check(M.chapters.every(c=>c.source.startsWith('https://')),'career sources');
  check(M.questions.length===12&&M.questions.every(q=>q[2].length===4&&q[2][q[3]]&&q[5].startsWith('https://')),'quiz answer integrity');
- check(M.discoveries.length===new Set(M.discoveries.map(d=>d[0])).size,'unique discovery IDs');
+ check(M.discoveries.length===25&&M.discoveries.length===new Set(M.discoveries.map(d=>d[0])).size,'25 unique discovery IDs');
+ check(M.chapters.filter(c=>c.photo).length>=5,'career photographs');
+ check(M.derived({photos:M.chapters.filter(c=>c.photo).map(c=>c.id)}).found.includes('contact-sheet'),'contact sheet progression');
  check(M.requirements.every(k=>M.discoveries.some(d=>d[0]===k)),'requirements exist');
  check(!M.ready({})&&M.ready({found:M.requirements}),'final lock gating');
  check(M.sanitize({best:99,quizBest:-1,found:['bad','prime','prime']}).best===5,'sanitization and bounds');
@@ -41,7 +43,9 @@ async function run(){
   await page.waitForTimeout(300);
   check(await page.locator('#xName').getAttribute('href')==='07/',name+' archive route');
   const pref=await page.evaluate(()=>JSON.parse(localStorage.getItem('xam-ftb-prime-v5')||'{}'));
-  check(pref.volume===4,name+' 4% default');
+  check(pref.volume===4&&pref.underwater===true&&pref.world===2,name+' 4% underwater Blackout default');
+  check(await page.locator('#worlds [data-world-choice]').evaluateAll(els=>els.map(e=>Number(e.dataset.worldChoice))).then(v=>v.join(',')==='2,0,1,3'),name+' Blackout then Prime order');
+  await page.waitForFunction(()=>document.querySelector('#portraitStack [data-layer-state="current"] img')?.naturalWidth>0);check(await page.evaluate(()=>document.documentElement.dataset.world==='2'&&document.querySelector('#portraitStack [data-layer-state="current"] img').getAttribute('src')==='assets/immortal-blackout.webp'),name+' local Blackout image');
   check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),name+' profile width');
   await page.screenshot({path:path.join(out,name+'-profile.png'),fullPage:true});
   await page.locator('#xName').click();await page.waitForURL('**/07/');
@@ -51,6 +55,7 @@ async function run(){
   const show=async id=>{await click('nav-'+id);check(await page.locator('#im-panel-'+id).isVisible(),name+' room '+id)};
   await show('legacy');for(let i=0;i<7;i++)await page.locator('#im-eras button').nth(i).click();
   check(await page.locator('#im-era-progress').innerText()==='7 / 7',name+' timeline complete');
+  await page.locator('#im-eras button').nth(1).click();await click('era-inspect');check(await page.locator('#im-photo-dialog').evaluate(e=>e.open),name+' photo inspector');await page.locator('#im-photo-zoom').fill('2');await click('photo-grade');await click('photo-grid');check(await page.locator('#im-photo-stage').getAttribute('data-mono')==='true'&&await page.locator('#im-photo-stage').getAttribute('data-guide')==='true',name+' photo grade and guide');for(let i=1;i<M.chapters.filter(c=>c.photo).length;i++)await click('photo-next');if(name==='desktop')await page.screenshot({path:path.join(out,'photo-inspector.png')});await click('photo-reset');check(await page.locator('#im-photo-zoom').inputValue()==='1',name+' photo reset');await click('photo-close');
   await show('trophy');for(let i=0;i<5;i++)await page.locator('#im-trophies button').nth(i).click();
   check(await page.locator('#im-trophy-progress').innerText()==='5 / 5',name+' vault inspected');
   await show('stadium');for(let i=0;i<3;i++)await page.locator('#im-cameras button').nth(i).click();await click('lights-all');await click('blackout');await click('lights-all');
@@ -63,14 +68,23 @@ async function run(){
   await show('penalty');for(let i=0;i<5;i++){await click('shot-assist');await click('shoot')}
   check(await page.locator('#im-shot-goals').innerText()==='5',name+' shootout result');
   await show('records');await page.locator('#im-measures button').nth(1).click();await page.locator('#im-measures button').nth(2).click();
-  await show('final');check(await page.locator('#im-final-play').isEnabled(),name+' finale unlocked');await click('final-play');await click('final-skip');check(await page.locator('#im-final-export').isVisible(),name+' finale reward');
+  await show('final');check(await page.locator('#im-final-play').isEnabled(),name+' finale unlocked');await click('final-play');await click('final-pause');check(await page.locator('#im-final-pause').innerText()==='Resume',name+' finale pause');await click('final-pause');await click('final-skip');check(await page.locator('#im-final-export').isVisible(),name+' finale reward');
   await page.screenshot({path:path.join(out,name+'-archive.png'),fullPage:true});
   check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),name+' archive width');
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('#im-nav-final').waitFor();await click('nav-final');check(await page.locator('#im-final-export').isVisible(),name+' persisted progress');
+  const discoveries=await page.evaluate(()=>JSON.parse(localStorage.getItem('xam-immortal-v1')||'{}').found);check(['photographer','monochrome','framer','contact-sheet','reveal'].every(x=>discoveries.includes(x)),name+' photography and finale discoveries persisted');
+  if(name==='desktop'||name==='phone'){await page.locator('#sound').click();await page.waitForFunction(()=>!document.getElementById('audio').paused&&document.getElementById('audio').currentTime>=9.15);check(true,name+' archive audio start near drop');await page.locator('#sound').click();await page.waitForFunction(()=>document.getElementById('audio').paused);check(true,name+' archive audio pause');await page.goto(base+'?return=07',{waitUntil:'domcontentloaded'});await page.locator('#controlOpen').click();const finish=page.locator('#immortalFinish');await finish.waitFor();await finish.click();check(await page.evaluate(()=>document.documentElement.dataset.immortalFinish==='true'),name+' earned profile material');await finish.click();check(await page.evaluate(()=>document.documentElement.dataset.immortalFinish==='false'),name+' material opt-out');await page.locator('#controlRoom [data-close]').click()}
   check(errors.length===0,name+' no page exceptions: '+errors.join('; '));await ctx.close();
  }
  // Normal-motion entrance and interruptions, separate from reduced-motion accessibility run.
- const ctx=await browser.newContext({viewport:{width:1440,height:900}}),p=await ctx.newPage(),err=[];p.on('pageerror',e=>err.push(String(e)));await p.route('https://**/*',r=>r.abort());await p.goto(base,{waitUntil:'domcontentloaded'});await p.locator('#enterSilent').waitFor();await p.screenshot({path:path.join(out,'entrance.png')});await p.locator('#enterSilent').click();await p.locator('#intro').waitFor({state:'hidden',timeout:12000});check(await p.locator('#site').isVisible(),'normal motion entrance completion');await p.locator('#xName').click();await p.waitForURL('**/07/');await p.locator('#im-nav-legacy').waitFor();check(err.length===0,'normal motion no page exceptions: '+err.join('; '));await ctx.close();
+ const ctx=await browser.newContext({viewport:{width:1440,height:900}}),p=await ctx.newPage(),err=[];p.on('pageerror',e=>err.push(String(e)));await p.route('https://**/*',r=>r.abort());await p.goto(base,{waitUntil:'domcontentloaded'});await p.locator('#enterSilent').waitFor();await p.screenshot({path:path.join(out,'entrance.png')});
+ await p.locator('#enterSilent').click();await p.locator('#immortalPrologue').waitFor({state:'visible'});await p.screenshot({path:path.join(out,'entrance-tunnel.png')});await p.waitForFunction(()=>document.getElementById('immortalPrologue').dataset.phase==='2');await p.screenshot({path:path.join(out,'entrance-portrait.png')});await p.locator('#intro').waitFor({state:'hidden',timeout:12000});check(await p.locator('#site').isVisible(),'normal motion entrance completion');check(await p.evaluate(()=>document.getElementById('audio').paused),'silent entry does not play audio');
+ await p.locator('#play').click();await p.waitForFunction(()=>!document.getElementById('audio').paused&&document.getElementById('audio').currentTime>=9.15);check(true,'main soundtrack starts at drop');await p.locator('#mix').click();check(await p.locator('#mix').innerText()==='OR','audio original mix toggle');await p.locator('#mix').click();check(await p.locator('#mix').innerText()==='UW','underwater mix restored');await p.locator('#play').click();await p.waitForFunction(()=>document.getElementById('audio').paused);check(true,'soundtrack pauses');
+ await p.locator('#settingsOpen').click();await p.locator('#replay').click();await p.locator('#enterSound').click();await p.locator('#immortalPrologue').waitFor({state:'visible'});await p.setViewportSize({width:1280,height:720});if(await p.locator('#skipStrike').isVisible())await p.locator('#skipStrike').click();await p.locator('#intro').waitFor({state:'hidden',timeout:12000});check(await p.evaluate(()=>!document.getElementById('site').inert),'resize/skip restores interaction');await p.waitForFunction(()=>!document.getElementById('audio').paused&&document.getElementById('audio').currentTime>=9.15);check(true,'sound entrance skip resumes at drop');await p.locator('#play').click();
+ await p.evaluate(()=>{const buttons=[...document.querySelectorAll('#worlds [data-world-choice]')];for(let i=0;i<24;i++)buttons[i%4].click();buttons[0].click()});await p.waitForFunction(()=>document.documentElement.dataset.world==='2'&&!document.body.classList.contains('edition-changing'));check(await p.evaluate(()=>document.querySelectorAll('#portraitStack [data-layer-state="current"]').length===1),'rapid edition switching settles one current image');
+ await p.locator('#posterExpand').click();await p.locator('#artImage').waitFor();await p.waitForFunction(()=>document.getElementById('artImage').naturalWidth>0);check(await p.locator('#artImage').getAttribute('src').then(v=>v.includes('immortal-blackout.webp')),'artwork uses actual bundled Blackout image');await p.locator('#artwork [data-close]').click();
+ const intervals=await p.evaluate(()=>new Promise(resolve=>{let last=performance.now(),a=[];const frame=t=>{a.push(t-last);last=t;if(a.length<60)requestAnimationFrame(frame);else resolve(a.slice(1).sort((a,b)=>a-b))};requestAnimationFrame(frame)}));console.log('METRIC headless RAF median ms',intervals[Math.floor(intervals.length*.5)].toFixed(2),'p95',intervals[Math.floor(intervals.length*.95)].toFixed(2));
+ await p.locator('#xName').click();await p.waitForURL('**/07/');await p.locator('#im-nav-legacy').waitFor();check(err.length===0,'normal motion no page exceptions: '+err.join('; '));await ctx.close();
  }finally{await browser.close();srv.close()}console.log('TOTAL',tests,'assertions');
 }
 run().catch(e=>{console.error(e);process.exitCode=1});
