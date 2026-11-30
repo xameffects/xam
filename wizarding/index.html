@@ -141,7 +141,7 @@ markPaths=[skull,oval(-.26,-.39,.16,.12,.17),oval(.26,-.39,.16,.12,-.17),curvePa
 markSamples=[];for(let k=0;k<markPaths.length;k++){const path=markPaths[k];for(let j=1;j<path.length;j++){const p=path[j-1],q=path[j],len=Math.hypot(q[0]-p[0],q[1]-p[1]),count=Math.max(1,Math.ceil(len*85));for(let l=0;l<count;l++)markSamples.push([eMix(p[0],q[0],l/count),eMix(p[1],q[1],l/count)])}}
 const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');if(g){const d=g.createRadialGradient(32,32,0,32,32,32);d.addColorStop(0,'rgba(239,255,231,1)');d.addColorStop(.13,'rgba(140,255,163,.98)');d.addColorStop(.38,'rgba(43,190,101,.35)');d.addColorStop(1,'rgba(20,120,59,0)');g.fillStyle=d;g.fillRect(0,0,64,64)}greenSprite=c}
 function markPoint(i,cx,cy,R){const p=markSamples[(i*137)%markSamples.length];return{x:cx+p[0]*R*.82,y:cy+(p[1]-.12)*R*.82}}
-function colorDot(x,y,r,alpha,green=0,glow=false){if(!Number.isFinite(x+y+r+alpha)||alpha<=0||r<=0)return;eg.globalAlpha=eClamp(alpha);if(glow){const d=r*6;eg.drawImage(green>.5?greenSprite:eSprite,x-d/2,y-d/2,d,d)}else{eg.fillStyle='rgb('+Math.round(eMix(248,150,green))+','+Math.round(eMix(222,255,green))+','+Math.round(eMix(176,178,green))+')';eg.beginPath();eg.arc(x,y,r,0,Math.PI*2);eg.fill()}}
+function colorDot(x,y,r,alpha,green=0,glow=false){if(!Number.isFinite(x+y+r+alpha)||alpha<=0||r<=0)return;eg.globalAlpha=eClamp(alpha);if(glow){const d=r*6;if(green<1){eg.globalAlpha=eClamp(alpha*(1-green));eg.drawImage(eSprite,x-d/2,y-d/2,d,d)}if(green>0){eg.globalAlpha=eClamp(alpha*green);eg.drawImage(greenSprite,x-d/2,y-d/2,d,d)}}else{eg.fillStyle='rgb('+Math.round(eMix(248,150,green))+','+Math.round(eMix(222,255,green))+','+Math.round(eMix(176,178,green))+')';eg.beginPath();eg.arc(x,y,r,0,Math.PI*2);eg.fill()}}
 function coloredLine(x,y,xx,yy,opacity,width,green){eg.globalAlpha=eClamp(opacity);eg.strokeStyle=green?'#a1f6b6':'#f3d9a6';eg.lineWidth=width;eg.beginPath();eg.moveTo(x,y);eg.lineTo(xx,yy);eg.stroke()}
 function spellCurve(u,tip,cx,cy,R){const v=1-u;return{x:v*v*v*tip.x+3*v*v*u*(tip.x-R*.85)+3*v*u*u*(cx-R*.72)+u*u*u*cx,y:v*v*v*tip.y+3*v*v*u*(tip.y-R*.65)+3*v*u*u*(cy-R*.55)+u*u*u*cy}}
 function wandAt(ms,cx,cy,R){const u=eEase((ms-1000)/630),v=eEase((ms-1920)/560),x=eMix(ePaper.x*eW,cx+R*1.04,u)+v*R*.32,y=eMix(ePaper.y*eH,cy+R*.86,u)+v*R*.24,angle=eMix(-1.6,-2.36,u)+Math.sin(ms*.007)*.045,ell=R*.78;return{x,y,angle,ell,tip:{x:x+Math.cos(angle)*ell,y:y+Math.sin(angle)*ell}}}
@@ -158,7 +158,7 @@ if(eStart&&ms>=900&&ms<2580){const w=wandAt(ms,cx,cy,R),vis=eEase((ms-900)/280)*
 // One particle population travels from the physical parchment to the wand stream, then the skull and serpent, then the Hallows.
 if(eStart&&ms>=1050){const assemble=eEase((ms-1700)/950),morph=eEase((ms-3020)/1050),flight=eEase((ms-4470)/(revealAt-4470)),release=eEase((ms-revealAt)/820),wand=wandAt(ms,cx,cy,R);
 const radius=R*(1+.025*Math.sin(ms*.004));
-for(let i=0;i<n;i++){const q=eSeeds[i],sx=ePaper.x*eW+(q.x-.5)*ePaper.w*eW,sy=ePaper.y*eH+(q.y-.5)*ePaper.h*eH,launch=eEase((ms-1050-q.a*300)/700),u=eEase((ms-1510-q.b*160)/650),path=spellCurve(u,wand.tip,cx,cy,R),dark=markPoint(i,cx,cy,radius),hall=hallowsPoint(i,n,cx,cy,radius*.92);
+for(let i=0;i<n;i++){const q=eSeeds[i],sx=ePaper.x*eW+(q.x-.5)*ePaper.w*eW,sy=(ePaper.y-ePaper.h*.63*eEase((ms-650)/650))*eH+(q.y-.5)*ePaper.h*eH,launch=eEase((ms-1050-q.a*300)/700),u=eEase((ms-1510-q.b*160)/650),path=spellCurve(u,wand.tip,cx,cy,R),dark=markPoint(i,cx,cy,radius),hall=hallowsPoint(i,n,cx,cy,radius*.92);
 const swirl=Math.sin(Math.PI*assemble)*R*q.z*.37,twist=Math.sin(Math.PI*morph)*R*(.15+.34*q.z);
 let x=eMix(sx,path.x,launch),y=eMix(sy,path.y,launch);x=eMix(x,dark.x,assemble)+Math.cos(q.p+assemble*5)*swirl;y=eMix(y,dark.y,assemble)+Math.sin(q.p+assemble*5)*swirl;
 x=eMix(x,hall.x,morph)+Math.cos(q.p+morph*7)*twist;y=eMix(y,hall.y,morph)+Math.sin(q.p+morph*7)*twist;
@@ -174,7 +174,7 @@ const hallAlpha=eEase((ms-3810)/260)*(1-eEase((ms-4480)/480));
 if(hallAlpha>.001){const rr=radius*.92,top=cy-rr*.78,base=cy+rr*.68,left=cx-rr*.84,right=cx+rr*.84,ir=rr*(.84*1.46)/(Math.hypot(.84,1.46)+.84);eLine(cx,top,right,base,hallAlpha*.72,1.4);eLine(right,base,left,base,hallAlpha*.72,1.4);eLine(left,base,cx,top,hallAlpha*.72,1.4);eLine(cx,top,cx,base,hallAlpha*.75,1.4);eHalo(cx,base-ir,ir,hallAlpha*.73)}
 if(flight>0){for(let i=0;i<4;i++){const q=eClamp(flight*1.5-i*.15);if(q>0)eHalo(cx,cy,R*(.25+q*q*3.1),Math.sin(q*Math.PI)*.17*(1-release))}colorDot(cx,cy,14+flight*R*.35,Math.sin(flight*Math.PI*.85)*.45*(1-release),0,true)}
 }
-eg.globalAlpha=1;eg.globalCompositeOperation='source-over'}
+if(ms>=revealAt){const u=eEase((ms-revealAt)/820),r=18+u*Math.hypot(eW,eH)*.72;for(let i=0;i<(lite?65:160);i++){const q=eSeeds[i],a=q.p+t*.12,rr=r+(q.z-.5)*38;colorDot(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,2+q.size,(1-u*.75)*.68,0,i%3===0)}}eg.globalAlpha=1;eg.globalCompositeOperation='source-over'}
 }catch(err){console.warn('Entrance effects unavailable',err)}finally{if(!$('gate').hidden&&!document.hidden)eFrame=requestAnimationFrame(paintEntrance)}}
 function startEntryRender(){if(!eFrame&&!document.hidden&&!$('gate').hidden&&!reduced.matches&&quality!=='off')eFrame=requestAnimationFrame(paintEntrance)}
 function stopEntryRender(){if(eFrame)cancelAnimationFrame(eFrame);eFrame=0}
