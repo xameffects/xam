@@ -139,3 +139,45 @@ body[data-xii-grade=warm] .xii-world svg{filter:brightness(var(--xii-light)) sep
 @media(prefers-reduced-motion:reduce){.xii-world svg{transition:none!important}}
 
 .gate.xii-floo-fading{opacity:0!important;transition:opacity .46s cubic-bezier(.33,.04,.3,1)!important}
+
+/* XII.3: keep navigation available while panels scroll; compact short displays. */
+#xiiAtlas[open]{display:flex;flex-direction:column;overflow:hidden}
+#xiiAtlas .xii-head,#xiiAtlas .xii-tabs,#xiiAtlas .xii-footer{flex:none}
+#xiiAtlas .xii-body{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#555 #111}
+@media(min-width:701px){.xii-map{aspect-ratio:2.17}}
+@media(max-height:500px){
+ #xiiAtlas .xii-head{padding-top:12px;padding-bottom:10px}
+ #xiiAtlas .xii-head h2{font-size:27px}
+ #xiiAtlas .xii-head .xii-kicker{font-size:9px;margin-bottom:5px}
+ #xiiAtlas .xii-close{width:35px;height:35px;font-size:21px}
+ #xiiAtlas .xii-tab{min-height:39px}
+ #xiiAtlas .xii-footer{padding-top:7px;padding-bottom:7px}
+ #xiiAtlas .xii-body{padding-top:12px;padding-bottom:12px}
+ #xiiAtlas .xii-map{aspect-ratio:2.6}
+}
+@media(max-height:500px) and (min-width:520px){
+ .top{padding:9px 16px}.top .iconButton{width:34px;height:34px}
+ .layout{padding:51px 14px 66px;min-height:100svh}
+ .stage,body.xii-wide .stage{width:min(100%,560px)}
+ .card{padding:12px 19px 10px}
+ .cardTop{margin:0 0 8px;line-height:1.2}
+ .profile,body.xii-wide .profile{gap:15px;margin-bottom:9px}
+ .portraitWrap,body.xii-wide .portraitWrap{width:69px;height:69px}
+ #name{font-size:calc(var(--name-scale,1)*46px);margin-bottom:3px}
+ .bio{font-size:12px;margin:0 0 5px}
+ .presence{font-size:9px;padding:3px 6px}
+ .widget{min-height:42px;padding:6px 9px;gap:7px}.tile{width:28px;height:28px}.tile svg{width:16px;height:16px}
+ .widgetText strong{font-size:12px}.widgetText small{font-size:8px;margin-bottom:2px}
+ .socials{margin:7px 0;gap:9px}.social{width:32px;height:32px}.social svg{width:17px;height:17px}
+ .cardFoot{padding-top:7px}.house small{font-size:8px}.house strong{font-size:11px}.film{font-size:10px}
+ .outside{margin:5px 3px 0}.dock{bottom:max(7px,env(safe-area-inset-bottom));padding:6px 9px}
+ .play{width:32px;height:32px}.dock .trackTop{line-height:1.1}.xii-lamp{width:26px;height:26px}
+ .xii-title{display:none}
+}
+@media(max-height:390px) and (min-width:520px){
+ .layout{padding:46px 12px 56px}
+ .card{padding:10px 16px 8px}.profile{margin-bottom:6px}
+ .portraitWrap,body.xii-wide .portraitWrap{width:62px;height:62px}
+ .cardTop{margin-bottom:6px}.socials{margin:5px 0}.outside{margin-top:4px}
+ .cardFoot{padding-top:5px}.dock{padding:5px 8px}
+}
