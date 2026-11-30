@@ -1,0 +1,87 @@
+/* Browser regression for the wizarding profile. Run from repository root with:
+   npm install --no-save --no-package-lock playwright@1.51.1
+   npx playwright install chromium
+   node wizarding/tests/regression.cjs
+*/
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const http=require('node:http');
+const path=require('node:path');
+const {chromium}=require('playwright');
+const root=path.resolve(__dirname,'../..');
+const artifacts=process.env.WIZARDING_ARTIFACTS||path.join(root,'.wizarding-test-output');
+const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.mp3':'audio/mpeg'};
+const server=http.createServer(async(req,res)=>{
+ try{const u=new URL(req.url,'http://127.0.0.1'),pathname=decodeURIComponent(u.pathname);let p=path.resolve(root,'.'+pathname);if(p!==root&&!p.startsWith(root+path.sep)){res.writeHead(403);return res.end()}if(pathname.endsWith('/'))p=path.join(p,'index.html');const buf=await fs.readFile(p);res.writeHead(200,{'Content-Type':types[path.extname(p)]||'application/octet-stream','Cache-Control':'no-store'});res.end(buf)}
+ catch{res.writeHead(404);res.end('Not found')}
+});
+const wait=(page,id,visible=true)=>page.locator('#'+id).waitFor({state:visible?'visible':'hidden',timeout:12000});
+async function enterQuiet(page){await page.locator('.xi-fast').click();await wait(page,'gate',false)}
+async function openAtlas(page,mobile=false){await page.locator(mobile?'#xiiMapSmall':'#xiiMapTop').click();await wait(page,'xiiAtlas')}
+async function tab(page,id){await page.locator('#xiiTab-'+id).click();await wait(page,'xiiPanel-'+id)}
+async function spell(page,name){await page.locator('#xiiSpell').fill(name);await page.locator('#xiiCommand button[type=submit]').click()}
+async function route(page,id){await tab(page,'map');await page.locator('#xiiList-'+id).click();await page.locator('#xiiTravel').click()}
+async function screenshot(page,name){await page.screenshot({path:path.join(artifacts,name+'.png'),animations:'disabled'})}
+async function fresh(browser,base,viewport,extra={}){
+ const context=await browser.newContext({viewport,...extra});const page=await context.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(String(e)));
+ await page.route('https://api.lanyard.rest/**',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({success:true,data:{discord_status:'offline',activities:[],listening_to_spotify:false}})}));
+ // Real quote playback is a separate external service and is not assumed to be reachable in CI.
+ await page.route('https://www.myinstants.com/**',r=>r.abort());
+ await page.goto(base,{waitUntil:'domcontentloaded'});await wait(page,'enter');assert.equal(await page.locator('#xiiAtlas').count(),1,'XII module initializes');
+ return {context,page,errors}
+}
+async function desktop(browser,base){
+ const {context,page,errors}=await fresh(browser,base,{width:1440,height:900});
+ try{
+  await screenshot(page,'desktop-entrance');await enterQuiet(page);await screenshot(page,'desktop-profile');
+  assert.equal(await page.locator('#avatar').count(),1);assert.equal(await page.locator('#portraitVoice').count(),1);
+  assert.equal(await page.locator('.socials a').count(),4,'Social links preserved');
+  await openAtlas(page);await screenshot(page,'desktop-atlas');await page.locator('#xiiList-wing').click();assert.match(await page.locator('#xiiRouteText').innerText(),/Room of Requirement/);
+  await page.locator('#xiiTravel').click();await wait(page,'xiRoom');await page.locator('#xiClose').click();
+  await openAtlas(page);await tab(page,'wand');await spell(page,'Aguamenti');assert.equal(await page.locator('#weather').inputValue(),'rain');
+  await page.locator('#xiiUndo').click();assert.equal(await page.locator('#weather').inputValue(),'none');
+  await spell(page,'Lumos');assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('xii-lumos')),true);
+  await spell(page,'Nox');assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('xii-lumos')),false);
+  await spell(page,'not a charm');assert.match(await page.locator('#xiiSpellStatus').innerText(),/Unknown/);
+  await tab(page,'director');await page.locator('#xiiPrints button').nth(1).click();assert.equal(await page.locator('body').getAttribute('data-world'),'moon');
+  await page.locator('#xiiExport').click();const print=await page.locator('#xiiCode').inputValue();assert.match(print,/#xii=/);
+  await page.locator('#xiiPrints button').first().click();assert.equal(await page.locator('body').getAttribute('data-world'),'gold');
+  await page.locator('#xiiCode').fill(print);await page.locator('#xiiImport').click();await wait(page,'xiiPreview');assert.equal(await page.locator('body').getAttribute('data-world'),'gold');
+  await page.locator('#xiiApplyPrint').click();assert.equal(await page.locator('body').getAttribute('data-world'),'moon');
+  await page.locator('#xiiCode').fill('bad!');await page.locator('#xiiImport').click();await wait(page,'xiiPreview',false);
+  await screenshot(page,'desktop-director');await route(page,'director');await wait(page,'xiiPanel-director');
+  await route(page,'sound');await wait(page,'xiiPanel-sound');await page.locator('#xiiAcoustics button').nth(1).click();
+  await page.locator('#xiiSoundPlay').click();await page.waitForFunction(()=>!document.getElementById('audio').paused,{timeout:12000});
+  assert.match(await page.locator('#xiiSoundStatus').innerText(),/9% wet mix/);
+  await page.locator('#xiiSoundDry').click();assert.match(await page.locator('#xiiSoundStatus').innerText(),/0% wet mix/);
+  await page.locator('#xiiSoundPlay').click();await route(page,'worlds');await wait(page,'styleChooser');await page.locator('[data-close=styleChooser]').click();
+  await openAtlas(page);await wait(page,'xiiNode-restricted');await route(page,'restricted');await wait(page,'xiiPanel-director');assert.match(await page.locator('#xiiDirectorStatus').innerText(),/Restricted Print/);
+  await page.locator('#xiiClose').click();await screenshot(page,'desktop-restricted');
+  await page.locator('#portraitButton').click();await wait(page,'portraitDialog');await page.locator('[data-close=portraitDialog]').click();
+  await page.locator('#settingsButton').click();await wait(page,'settings');await page.locator('#reset').click();await page.locator('[data-close=settings]').click();
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('wizard-xii-director-1')).acoustic),'dry');
+  assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('wizard-xii-atlas-1')).length>=4));
+  await page.reload({waitUntil:'domcontentloaded'});await enterQuiet(page);await openAtlas(page);await wait(page,'xiiNode-restricted');
+  assert.deepEqual(errors,[],'No uncaught desktop errors');console.log('PASS desktop interactions, state, export/import, audio, discovery persistence');
+ }finally{await context.close()}
+}
+async function mobile(browser,base,viewport,name,reduce=false){
+ const {context,page,errors}=await fresh(browser,base,viewport,{isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:reduce?'reduce':'no-preference'});
+ try{
+  await screenshot(page,name+'-entrance');await page.locator('#xiiFloo').click();await wait(page,'gate',false);await screenshot(page,name+'-profile');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'No document overflow');
+  await openAtlas(page,true);await screenshot(page,name+'-atlas');
+  await tab(page,'wand');await spell(page,'Glacius');assert.equal(await page.locator('#weather').inputValue(),'snow');await page.locator('#xiiUndo').click();
+  await tab(page,'director');await page.locator('#xiiPrints button').nth(2).click();assert.equal(await page.locator('body').getAttribute('data-world'),'patina');
+  assert.equal(await page.locator('#xiiAtlas').evaluate(e=>e.scrollWidth<=e.clientWidth+2),true,'No modal overflow');await screenshot(page,name+'-director');
+  await page.locator('#xiiClose').click();await page.locator('#xiiLamp').click();assert.equal(await page.locator('#xiiLamp').getAttribute('aria-pressed'),'true');
+  assert.deepEqual(errors,[],'No uncaught mobile errors');console.log('PASS '+name+' Floo entrance, mobile navigation, responsive layout and reduced-motion behavior');
+ }finally{await context.close()}
+}
+(async()=>{
+ await fs.mkdir(artifacts,{recursive:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/wizarding/';
+ let browser;try{browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required']});await desktop(browser,base);await mobile(browser,base,{width:375,height:812},'mobile');await mobile(browser,base,{width:667,height:375},'landscape',true)}
+ finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
+})().catch(e=>{console.error(e);process.exitCode=1});
