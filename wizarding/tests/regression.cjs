@@ -36,6 +36,9 @@ async function desktop(browser,base){
  const {context,page,errors}=await fresh(browser,base,{width:1440,height:900});
  try{
   await screenshot(page,'desktop-entrance');await enterQuiet(page);await screenshot(page,'desktop-profile');
+  assert.equal(await page.locator('.xii-world svg').count(),0,'Illustrated background scenes removed');
+  assert.equal(await page.locator('.xi-arch').isVisible(),false,'Legacy arch art hidden');
+  assert.equal(await page.locator('.chamberArchitect').isVisible(),false,'Legacy geometric overlay hidden');
   assert.equal(await page.locator('#avatar').count(),1);assert.equal(await page.locator('#portraitVoice').count(),1);
   assert.equal(await page.locator('.socials a').count(),4,'Social links preserved');
   await openAtlas(page);await screenshot(page,'desktop-atlas');await page.locator('#xiiList-wing').click();assert.match(await page.locator('#xiiRouteText').innerText(),/Room of Requirement/);
