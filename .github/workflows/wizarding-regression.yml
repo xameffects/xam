@@ -6,6 +6,8 @@ on:
       - 'wizarding/index.html'
       - 'wizarding/castle-xii.js'
       - 'wizarding/castle-xii.css'
+      - 'wizarding/silent-xiii.js'
+      - 'wizarding/silent-xiii.css'
       - 'wizarding/tests/**'
   workflow_dispatch:
 permissions:
@@ -13,7 +15,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
