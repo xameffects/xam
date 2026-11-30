@@ -8,7 +8,7 @@ function modelTests(){
  check(M.chapters.length===7,'seven career chapters');
  check(M.chapters.every(c=>c.source.startsWith('https://')),'career sources');
  check(M.questions.length===12&&M.questions.every(q=>q[2].length===4&&q[2][q[3]]&&q[5].startsWith('https://')),'quiz answer integrity');
- check(M.discoveries.length===25&&M.discoveries.length===new Set(M.discoveries.map(d=>d[0])).size,'25 unique discovery IDs');
+ check(M.discoveries.length===28&&M.discoveries.length===new Set(M.discoveries.map(d=>d[0])).size,'28 unique discovery IDs');
  check(M.chapters.filter(c=>c.photo).length>=5,'career photographs');
  check(M.derived({photos:M.chapters.filter(c=>c.photo).map(c=>c.id)}).found.includes('contact-sheet'),'contact sheet progression');
  check(M.requirements.every(k=>M.discoveries.some(d=>d[0]===k)),'requirements exist');
@@ -21,6 +21,7 @@ function modelTests(){
  let seq=[];for(const digit of [7,2,0,0,8,7])seq=M.puzzleStep(seq,digit).sequence;
  check(seq.length===6&&M.puzzleStep([7,2],7).sequence[0]===7,'cipher and recovery');
  check(M.penalty({aim:90,power:75,lift:70,timing:50,keeper:0}).goal,'penalty corner goal');
+ check(M.penalty({aim:0,curve:60,power:75}).x>M.penalty({aim:0,curve:0,power:75}).x,'curve changes trajectory');
  check(M.penalty({aim:0,power:65,lift:30,timing:50,keeper:0}).saved,'keeper save');
  check(M.penalty({power:0}).outside&&M.penalty({aim:100,lift:100,power:100,timing:100}).outside,'penalty misses');
  check(M.rhythmScore(.079,.08)&&!M.rhythmScore(.081,.08),'rhythm tolerance');
@@ -58,7 +59,7 @@ async function run(){
   await page.locator('#im-eras button').nth(1).click();await click('era-inspect');check(await page.locator('#im-photo-dialog').evaluate(e=>e.open),name+' photo inspector');await page.locator('#im-photo-zoom').fill('2');await click('photo-grade');await click('photo-grid');check(await page.locator('#im-photo-stage').getAttribute('data-mono')==='true'&&await page.locator('#im-photo-stage').getAttribute('data-guide')==='true',name+' photo grade and guide');for(let i=1;i<M.chapters.filter(c=>c.photo).length;i++)await click('photo-next');if(name==='desktop')await page.screenshot({path:path.join(out,'photo-inspector.png')});await click('photo-reset');check(await page.locator('#im-photo-zoom').inputValue()==='1',name+' photo reset');await click('photo-close');
   await show('trophy');for(let i=0;i<5;i++)await page.locator('#im-trophies button').nth(i).click();
   check(await page.locator('#im-trophy-progress').innerText()==='5 / 5',name+' vault inspected');
-  await show('stadium');for(let i=0;i<3;i++)await page.locator('#im-cameras button').nth(i).click();await click('lights-all');await click('blackout');await click('lights-all');
+  await show('stadium');for(let i=0;i<3;i++)await page.locator('#im-cameras button').nth(i).click();await click('lights-all');await click('blackout');await click('lights-all');await click('match-start');for(let i=0;i<5;i++)await click('match-next');check((await page.locator('#im-match-description').textContent()).includes('Matchday complete'),name+' matchday director');
   await show('chamber');for(const digit of [7,2,0,0,8,7])await page.locator('#im-keypad button').filter({hasText:new RegExp('^'+digit+'$')}).click();
   check(await page.locator('#im-lock').getAttribute('data-solved')==='true',name+' cipher solved');
   await show('rhythm');await click('rhythm-start');for(let i=0;i<7;i++){await page.locator('#im-rhythm-hit').click();if(i<6)await page.waitForTimeout(250)}
@@ -66,13 +67,13 @@ async function run(){
   await show('quiz');await click('quiz-hard');for(let i=0;i<7;i++){const q=await page.locator('#im-quiz-question').innerText();const a=M.questions.find(x=>x[1]===q);assert.ok(a,q);await page.locator('#im-quiz-answers button[data-choice="'+a[3]+'"]').click();await click('quiz-next')}
   check((await page.locator('#im-quiz-question').innerText()).includes('7 / 7'),name+' expert quiz');
   await show('penalty');for(let i=0;i<5;i++){await click('shot-assist');await click('shoot')}
-  check(await page.locator('#im-shot-goals').innerText()==='5',name+' shootout result');
+  check(await page.locator('#im-shot-goals').innerText()==='5',name+' shootout result');await click('celebrate');check(await page.locator('#im-shot-celebration').isVisible(),name+' winning celebration');
   await show('records');await page.locator('#im-measures button').nth(1).click();await page.locator('#im-measures button').nth(2).click();
   await show('final');check(await page.locator('#im-final-play').isEnabled(),name+' finale unlocked');await click('final-play');await click('final-pause');check(await page.locator('#im-final-pause').textContent()==='Resume',name+' finale pause');await click('final-pause');await click('final-skip');check(await page.locator('#im-final-export').isVisible(),name+' finale reward');
   await page.screenshot({path:path.join(out,name+'-archive.png'),fullPage:true});
   check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),name+' archive width');
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('#im-nav-final').waitFor();await click('nav-final');check(await page.locator('#im-final-export').isVisible(),name+' persisted progress');
-  const discoveries=await page.evaluate(()=>JSON.parse(localStorage.getItem('xam-immortal-v1')||'{}').found);check(['photographer','monochrome','framer','contact-sheet','reveal'].every(x=>discoveries.includes(x)),name+' photography and finale discoveries persisted');
+  const discoveries=await page.evaluate(()=>JSON.parse(localStorage.getItem('xam-immortal-v1')||'{}').found);check(['photographer','monochrome','framer','contact-sheet','reveal','matchday','celebration'].every(x=>discoveries.includes(x)),name+' photography and finale discoveries persisted');
   if(name==='desktop'||name==='phone'){await page.locator('#sound').click();await page.waitForFunction(()=>!document.getElementById('audio').paused&&document.getElementById('audio').currentTime>=9.15);check(true,name+' archive audio start near drop');await page.locator('#sound').click();await page.waitForFunction(()=>document.getElementById('audio').paused);check(true,name+' archive audio pause');await page.goto(base+'?return=07',{waitUntil:'domcontentloaded'});await page.locator('#controlOpen').click();const finish=page.locator('#immortalFinish');await finish.waitFor();await finish.click();check(await page.evaluate(()=>document.documentElement.dataset.immortalFinish==='true'),name+' earned profile material');await finish.click();check(await page.evaluate(()=>document.documentElement.dataset.immortalFinish==='false'),name+' material opt-out');await page.locator('#controlRoom [data-close]').click()}
   check(errors.length===0,name+' no page exceptions: '+errors.join('; '));await ctx.close();
  }
