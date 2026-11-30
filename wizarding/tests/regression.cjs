@@ -53,7 +53,7 @@ async function desktop(browser,base){
   await page.locator('#xiiCode').fill('bad!');await page.locator('#xiiImport').click();await wait(page,'xiiPreview',false);
   await screenshot(page,'desktop-director');await route(page,'director');await wait(page,'xiiPanel-director');
   await route(page,'sound');await wait(page,'xiiPanel-sound');await page.locator('#xiiAcoustics button').nth(1).click();
-  await page.locator('#xiiSoundPlay').click();await page.waitForFunction(()=>!document.getElementById('audio').paused,{timeout:12000});
+  await page.locator('#xiiSoundPlay').click();await page.waitForFunction(()=>!document.getElementById('audio').paused,null,{timeout:12000});
   assert.match(await page.locator('#xiiSoundStatus').innerText(),/9% wet mix/);
   await page.locator('#xiiSoundDry').click();assert.match(await page.locator('#xiiSoundStatus').innerText(),/0% wet mix/);
   await page.locator('#xiiSoundPlay').click();await route(page,'worlds');await wait(page,'styleChooser');await page.locator('[data-close=styleChooser]').click();
