@@ -40,6 +40,43 @@ body.immersive .top,body.immersive .bottom,body.immersive .prelude,body.immersiv
 @media(max-width:650px){.shell{width:calc(100% - 28px);padding:18px 0 16px}.top-actions{gap:5px}.top-actions .glass-btn{min-width:38px;min-height:38px}.brand{gap:8px;font-size:10px}.brand-mark{width:32px;height:32px;font-size:24px}.brand small{font-size:8px}.main{padding:31px 0 25px;gap:16px}.prelude{font-size:8px;letter-spacing:.19em;gap:8px}.prelude:before,.prelude:after{width:24px}.card{display:flex;flex-direction:column;min-height:0;border-radius:18px;transform:none!important;will-change:auto}.profile{padding:27px 20px 21px;transform:none}.tag{font-size:9px}.identity{margin:20px 0 13px}.avatar{width:75px;height:75px;border-radius:16px}.name{font-size:62px}.handle{margin-top:8px}.bio{font-size:11px;margin-bottom:19px}.tile{min-height:65px;padding:10px;gap:8px}.tile b{font-size:12px}.tile small{font-size:9px}.socials{gap:6px}.icon-link{min-height:43px}.profile-bottom{margin-top:20px;padding-top:12px}.hero{height:220px;min-height:220px;border-radius:0 0 17px 17px;transform:none}.hero-photo{background-position:right 29%;background-size:auto 155%;background-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent 1%,black 31%)}.hero-seven{font-size:220px;top:-14px;right:3px}.hero-shade{background:linear-gradient(0deg,#09090bea,transparent 67%),linear-gradient(90deg,#141419,transparent 55%)}.hero-copy{left:20px;right:16px;bottom:18px}.hero-copy h2{font-size:52px}.hero-label{top:12px;right:13px;font-size:8px}.era-bar{gap:2px;padding:3px}.era-bar button{padding:9px 10px;font-size:9px;gap:5px}.bottom{font-size:8px;letter-spacing:.09em}.flood{width:80px;height:13px;gap:4px;top:14%}.beam,.grain{display:none}.stage:before{filter:blur(35px)}.reticle,.trail{display:none}.card:before{opacity:calc(var(--glow)*.55)}}
 @media(max-width:350px){.profile{padding:24px 13px 17px}.name{font-size:53px}.tile small{font-size:8px}.tile b{font-size:11px}.tile svg{width:16px}.era-bar button{padding:8px 7px}.hero-copy h2{font-size:44px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.card{transform:none!important}.particles,.reticle,.trail{display:none!important}}
+
+/* V2: archival edit aesthetic — early United, film contrast, white typography */
+:root{--a:#e5e5e5;--rgb:229,229,229;--b:#777;--photo:url('archive.webp'),url('https://upload.wikimedia.org/wikipedia/commons/b/bc/Cristiano_Ronaldo_Real_Madrid.jpg')}
+body[data-era=blackout]{--a:#e5e5e5;--rgb:229,229,229;--b:#6c6c6c;--photo:url('archive-alt.webp'),url('https://upload.wikimedia.org/wikipedia/commons/b/bc/Cristiano_Ronaldo_Real_Madrid.jpg')}
+body[data-era=portugal]{--a:#e1d4d4;--rgb:225,212,212;--b:#6c1b22}
+.scene{background:radial-gradient(ellipse at 50% 34%,#292929 0,#111 38%,#050505 77%)}
+.scene:before{opacity:.42;mask-image:radial-gradient(ellipse,black 0,transparent 70%)}
+.arch{opacity:.2;box-shadow:0 0 0 35px #ffffff03,0 0 0 75px #ffffff03,inset 0 0 90px #000}
+.flood{opacity:.25}.beam{opacity:.09}.floor{opacity:.19}
+.bg-number{opacity:.35;-webkit-text-stroke:1px #ffffff18;transform:translate(-50%,-50%) skewX(-5deg)}
+.grain{opacity:.23;mix-blend-mode:screen;z-index:7}
+.scene:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#00000000 0px,#00000000 3px,#00000018 4px);opacity:.38;pointer-events:none}
+.archive-lines{position:absolute;inset:7% 3%;opacity:.39;pointer-events:none}
+.archive-lines:before,.archive-lines:after{content:"";position:absolute;width:24%;height:13%;border:1px solid #fff4;clip-path:polygon(0 0,90% 0,100% 30%,100% 100%,0 100%,0 98%,98% 98%,98% 31%,89% 2%,0 2%);}
+.archive-lines:before{left:0;top:0;transform:rotate(180deg)}.archive-lines:after{right:0;bottom:0}
+.card{background:linear-gradient(138deg,#3b3b3b99,#141414ed 42%,#060606f2 83%);border-radius:16px;border-color:#ffffff69;box-shadow:0 30px 100px #000e,0 0 35px #ffffff11,inset 0 1px 0 #ffffff60}
+.card:after{border-radius:10px}.profile{transform:translateZ(56px)}.card-edge{filter:drop-shadow(0 0 4px #fff)}
+.hero{border-radius:0 15px 15px 0;background:#121212}.hero-photo{background-position:center 34%;filter:grayscale(1) contrast(1.37) brightness(.77);opacity:.93;mask-image:linear-gradient(90deg,transparent 0%,black 17%)}
+body[data-era=blackout] .hero-photo{filter:grayscale(1) contrast(1.65) brightness(.72)}
+body[data-era=portugal] .hero-photo{filter:grayscale(.83) contrast(1.27) brightness(.8)}
+.hero-shade{background:linear-gradient(0deg,#050505f5,transparent 65%),linear-gradient(90deg,#131313f0,transparent 32%)}
+.hero-copy h2{font-style:normal;font-size:clamp(45px,7vw,80px);letter-spacing:-.025em}.hero-seven{opacity:.35}.hero-label{border-radius:2px;letter-spacing:.18em;background:#000b}
+.avatar{border-radius:10px;box-shadow:0 0 28px #ffffff23,inset 0 1px 0 #fff8}.avatar img{filter:none}
+.name{font-style:normal;letter-spacing:-.035em;font-weight:900}.tag,.prelude,.bottom{letter-spacing:.23em}
+.tile,.glass-btn,.icon-link{border-radius:7px}.era-bar{border-radius:6px}.era-bar button{border-radius:3px}
+.card:before{background:radial-gradient(ellipse at var(--sx) var(--sy),rgba(var(--rgb),.24),transparent 58%),linear-gradient(118deg,#ffffff1a,transparent 31%,#ffffff06 43%,#ffffff0d 44%,transparent 54%)}
+.intro{background:#050505}.intro-num{font-style:normal;letter-spacing:-.075em;text-shadow:0 0 28px #fff3;animation:archiveIn .85s cubic-bezier(.16,1,.3,1) both}.intro-label{letter-spacing:.32em;font-weight:700}
+@keyframes archiveIn{0%{opacity:0;transform:scale(1.12) translateX(16px);filter:blur(7px)}35%{opacity:.8;transform:scale(1.02) translateX(-3px);filter:blur(1px)}100%{opacity:1;transform:scale(1);filter:none}}
+.sound-deck{width:min(440px,100%);display:flex;align-items:center;gap:12px;padding:8px 11px;background:linear-gradient(145deg,#ffffff12,#ffffff04);border:1px solid #ffffff25;border-radius:8px;box-shadow:inset 0 1px 0 #ffffff18,0 12px 30px #0005}
+.sound-deck button{min-width:36px;min-height:36px;border-radius:5px}.sound-deck button svg{width:16px;height:16px}
+.sound-info{min-width:0;flex:1}.sound-line{display:flex;justify-content:space-between;align-items:center;gap:6px}.sound-line strong{font-size:10px;letter-spacing:.13em}.sound-line span{font-size:9px;color:#a6a6a6;white-space:nowrap}.sound-deck input{accent-color:#e5e5e5;cursor:pointer;height:10px}.sound-progress{display:block;width:100%;margin:7px 0 0}.sound-vol{width:60px}.sound-mode{padding:0 7px;font-size:9px;white-space:nowrap;letter-spacing:.08em}
+.sound-mode[aria-pressed=true]{border-color:#fff8;background:#ffffff21}.sound-deck .eq{display:flex;gap:2px;align-items:center;height:19px}.eq i{display:block;width:2px;height:5px;background:#ddd;transition:height .1s}
+body.sound-playing .eq i{animation:eq 1s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.4s!important}.eq i:nth-child(3){animation-delay:-.8s!important}.eq i:nth-child(4){animation-delay:-.2s!important}
+@keyframes eq{from{height:3px}to{height:16px}}
+body.immersive .sound-deck{opacity:0;pointer-events:none}body.low .grain{display:none}
+@media(max-width:650px){.profile{transform:none}.card{border-radius:14px}.hero{border-radius:0 0 13px 13px}.hero-photo{background-position:right 35%;background-size:auto 155%,cover}.hero-copy h2{font-size:50px}.sound-deck{gap:8px}.sound-vol{width:48px}.grain{display:none}}
+@media(prefers-reduced-motion:reduce){.eq i{animation:none!important}}
 </style>
 </head>
 <body data-era="madrid">
@@ -57,20 +94,20 @@ body.immersive .top,body.immersive .bottom,body.immersive .prelude,body.immersiv
 <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4M8 16l-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 0)"/></symbol>
 </svg>
-<div class="scene" aria-hidden="true"><div class="arch"></div><div class="bg-number">7</div><div class="beam left"></div><div class="beam right"></div><div class="flood l"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="flood r"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="floor"></div><div class="ambient"></div></div>
+<div class="scene" aria-hidden="true"><div class="arch"></div><div class="archive-lines"></div><div class="bg-number">7</div><div class="beam left"></div><div class="beam right"></div><div class="flood l"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="flood r"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="floor"></div><div class="ambient"></div></div>
 <canvas class="particles" id="particles" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
-<div class="intro" id="intro" aria-hidden="true"><div><div class="intro-num">07.</div><div class="intro-label">THE STANDARD</div><div class="loading-line"></div><small>CLICK TO SKIP</small></div></div>
+<div class="intro" id="intro" aria-hidden="true"><div><div class="intro-num">07.</div><div class="intro-label">THE ARCHIVE / XAM</div><div class="loading-line"></div><small>CLICK TO SKIP</small></div></div>
 <main class="shell">
-<header class="top"><div class="brand"><div class="brand-mark">X</div><div>XAM / FTB<small>FOOTBALL DIVISION</small></div></div><div class="top-actions"><button class="glass-btn" id="focus" aria-label="Immersion mode" title="Immersion mode"><svg><use href="#i-focus"/></svg></button><button class="glass-btn" data-share aria-label="Share profile" title="Share profile"><svg><use href="#i-share"/></svg></button><button class="glass-btn" id="settingsOpen" aria-label="Visual settings" title="Visual settings"><svg><use href="#i-settings"/></svg></button></div></header>
+<header class="top"><div class="brand"><div class="brand-mark">X</div><div>XAM / FTB<small>ARCHIVE COLLECTION</small></div></div><div class="top-actions"><button class="glass-btn" id="focus" aria-label="Immersion mode" title="Immersion mode"><svg><use href="#i-focus"/></svg></button><button class="glass-btn" data-share aria-label="Share profile" title="Share profile"><svg><use href="#i-share"/></svg></button><button class="glass-btn" id="settingsOpen" aria-label="Visual settings" title="Visual settings"><svg><use href="#i-settings"/></svg></button></div></header>
 <section class="main">
-<div class="prelude">The game <b>never stops</b></div>
+<div class="prelude">THE ARCHIVE <b>/ 007</b></div>
 <div class="stage" id="stage">
 <article class="card" id="card">
 <div class="card-edge"></div>
 <div class="profile">
-<div class="tag"><i></i> FOOTBALL EDITS / 007</div>
+<div class="tag"><i></i> XAM FOOTBALL / ARCHIVE 007</div>
 <div class="identity"><div class="avatar"><span>XAM</span><img id="avatar" alt="XAM FTB profile picture" hidden></div><div><h1 class="name">XAM<span style="color:var(--a)">.</span></h1><div class="handle">@xam_ftb</div></div></div>
-<p class="bio">Just another editor. <strong>BUILT DIFFERENT.</strong></p>
+<p class="bio">Just another editor. <strong>NO SHORTCUTS.</strong></p>
 <div class="primary">
 <a class="tile featured" href="https://www.tiktok.com/@xam_ftb" target="_blank" rel="noopener noreferrer"><svg><use href="#i-tiktok"/></svg><span><b>Football account</b><small>@xam_ftb</small></span><svg class="arr"><use href="#i-arrow"/></svg></a>
 <button class="tile" id="accountsOpen"><svg><use href="#i-accounts"/></svg><span><b>Other accounts</b><small>MAIN / F1 / ANIME</small></span><svg class="arr"><use href="#i-arrow"/></svg></button>
@@ -82,12 +119,20 @@ body.immersive .top,body.immersive .bottom,body.immersive .prelude,body.immersiv
 <a class="icon-link" href="https://payhip.com/xamedits" aria-label="Payhip" title="Payhip" target="_blank" rel="noopener noreferrer"><svg><use href="#i-shop"/></svg></a>
 <button class="icon-link" id="copyHandle" aria-label="Copy TikTok username" title="Copy username"><svg><use href="#i-link"/></svg></button>
 </nav>
-<div class="profile-bottom"><span>NO SHORTCUTS.</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>EST. XAM</span></div>
+<div class="profile-bottom"><span>FROM THE ARCHIVE.</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>XAM / 07</span></div>
 </div>
-<div class="hero"><div class="hero-photo" id="heroPhoto" role="img" aria-label="Cristiano Ronaldo, Real Madrid 2018"></div><div class="hero-seven" aria-hidden="true">7</div><div class="hero-shade"></div><div class="hero-label"><i></i><span id="eraLabel">MADRID / 2018</span></div><div class="hero-copy"><p id="heroKicker">CRISTIANO RONALDO / 07</p><h2 id="heroTitle">THE<br>STANDARD.</h2><div class="hero-meta"><span id="heroSubtitle">THE WHITE ERA</span><a id="credit" class="hero-credit" href="https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Real_Madrid.jpg" target="_blank" rel="noopener noreferrer">Anton Zaitsev · CC BY-SA 3.0</a></div></div></div>
+<div class="hero"><div class="hero-photo" id="heroPhoto" role="img" aria-label="Cristiano Ronaldo archival edit"></div><div class="hero-seven" aria-hidden="true">7</div><div class="hero-shade"></div><div class="hero-label"><i></i><span id="eraLabel">UNITED / ARCHIVE</span></div><div class="hero-copy"><p id="heroKicker">CRISTIANO RONALDO / 007</p><h2 id="heroTitle">THE<br>STANDARD.</h2><div class="hero-meta"><span id="heroSubtitle">THE FIRST ERA</span><a id="credit" class="hero-credit" href="https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Real_Madrid.jpg" target="_blank" rel="noopener noreferrer">Archive / fallback photo credit</a></div></div></div>
 </article>
 </div>
-<div class="era-bar" role="group" aria-label="Visual era"><button data-era-choice="madrid" aria-pressed="true"><span class="era-dot"></span>Madrid</button><button data-era-choice="portugal" aria-pressed="false"><span class="era-dot"></span>Portugal</button><button data-era-choice="blackout" aria-pressed="false"><span class="era-dot"></span>Blackout</button></div>
+<div class="era-bar" role="group" aria-label="Visual era"><button data-era-choice="madrid" aria-pressed="true"><span class="era-dot"></span>United</button><button data-era-choice="portugal" aria-pressed="false"><span class="era-dot"></span>Portugal</button><button data-era-choice="blackout" aria-pressed="false"><span class="era-dot"></span>Blackout</button></div>
+<div class="sound-deck" aria-label="Soundtrack player">
+<audio id="sound" src="soundtrack.mp3" preload="metadata" loop></audio>
+<button class="glass-btn" id="soundPlay" aria-label="Play soundtrack" title="Play soundtrack"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></button>
+<div class="sound-info"><div class="sound-line"><strong>ARCHIVE AUDIO</strong><span id="soundTime">0:00 / 0:00</span></div><input class="sound-progress" id="soundSeek" type="range" min="0" max="100" step=".1" value="0" aria-label="Seek soundtrack"></div>
+<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<button class="glass-btn sound-mode" id="soundMode" aria-pressed="false" title="Switch underwater filter" aria-label="Toggle underwater sound">OR</button>
+<input class="sound-vol" id="soundVol" type="range" min="0" max="100" value="18" aria-label="Sound volume" title="Volume">
+</div>
 </section>
 <footer class="bottom"><span><b>07.</b> / XAM VISUALS</span><span class="line"></span><span>INSPIRED BY GREATNESS · FAN PROJECT</span></footer>
 </main>
@@ -107,7 +152,7 @@ body.immersive .top,body.immersive .bottom,body.immersive .prelude,body.immersiv
 <button class="dialog-action" id="replay">REPLAY ENTRANCE</button>
 <details style="margin-top:15px"><summary class="note">Personal avatar preview</summary><p class="note">Choose an image to preview locally in this browser. It does not update the public website.</p><div class="file-wrap"><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Choose local avatar"></div></details>
 <button class="dialog-action" id="reset">RESET ALL SETTINGS</button>
-<p class="note">Ronaldo photographs by <a href="https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Real_Madrid.jpg" target="_blank" rel="noopener noreferrer">Anton Zaitsev</a> and <a href="https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_2018.jpg" target="_blank" rel="noopener noreferrer">Anna Nessi</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Displayed with CSS crops and color grading. Unofficial fan design.</p>
+<p class="note">Ronaldo photographs by <a href="https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Real_Madrid.jpg" target="_blank" rel="noopener noreferrer">Anton Zaitsev</a> and <a href="https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_2018.jpg" target="_blank" rel="noopener noreferrer">Anna Nessi</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Displayed with CSS crops and color grading. Archive stills from the supplied edit when installed; fallback photographs retain their original credits. Unofficial fan design.</p>
 </div></dialog>
 <div class="toast" id="toast" role="status"></div><div class="reticle" id="reticle" aria-hidden="true"></div>
 <script>
@@ -119,9 +164,9 @@ const defaults={era:'madrid',tilt:21,glow:.85,cursor:true,particles:true,low:fal
 const key='xam-ftb-v1';let state={...defaults};
 try{const s=JSON.parse(localStorage.getItem(key)||'{}');if(s&&typeof s==='object')state={...defaults,...s};}catch{}
 const eras={
-madrid:{label:'MADRID / 2018',title:'THE|STANDARD.',subtitle:'THE WHITE ERA',credit:'Anton Zaitsev · CC BY-SA 3.0',source:'Cristiano_Ronaldo_Real_Madrid.jpg',alt:'Cristiano Ronaldo with Real Madrid in 2018'},
+madrid:{label:'UNITED / ARCHIVE',title:'THE|STANDARD.',subtitle:'THE FIRST ERA',credit:'Archive / fallback photo credit',source:'Cristiano_Ronaldo_Real_Madrid.jpg',alt:'Cristiano Ronaldo archival edit, with fallback portrait'},
 portugal:{label:'PORTUGAL / 2018',title:'FOR THE|COUNTRY.',subtitle:'THE NATIONAL ERA',credit:'Anna Nessi · CC BY-SA 3.0',source:'Cristiano_Ronaldo_2018.jpg',alt:'Cristiano Ronaldo with Portugal in 2018'},
-blackout:{label:'CR7 / BLACKOUT',title:'NO|LIMITS.',subtitle:'THE BLACKOUT EDITION',credit:'Anton Zaitsev · CC BY-SA 3.0',source:'Cristiano_Ronaldo_Real_Madrid.jpg',alt:'Cristiano Ronaldo with Real Madrid in monochrome'}
+blackout:{label:'CR7 / BLACKOUT',title:'NO|LIMITS.',subtitle:'THE BLACKOUT EDITION',credit:'Archive / fallback photo credit',source:'Cristiano_Ronaldo_Real_Madrid.jpg',alt:'Cristiano Ronaldo archival monochrome edit'}
 };
 if(!Object.hasOwn(eras,state.era))state.era=defaults.era;
 state.tilt=Number.isFinite(+state.tilt)?Math.max(0,Math.min(26,+state.tilt)):defaults.tilt;state.glow=Number.isFinite(+state.glow)?Math.max(0,Math.min(1.5,+state.glow)):defaults.glow;
@@ -155,6 +200,26 @@ if(active&&body.classList.contains('custom-cursor')){cx+=(px-cx)*.35;cy+=(py-cy)
 if(ctx&&now-lastPaint>32){lastPaint=now;ctx.clearRect(0,0,w,h);if(state.particles&&!state.low&&!reduce.matches){const color=state.era==='portugal'?'255,90,90':'230,230,225';for(const p of dots){p.y-=p.v;p.x+=Math.sin(now*.0003+p.y)*.14;if(p.y< -4){p.y=h+4;p.x=Math.random()*w;}ctx.beginPath();ctx.fillStyle='rgba('+color+','+p.o+')';ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}}}}
 fine.addEventListener?.('change',apply);reduce.addEventListener?.('change',()=>{apply();if(reduce.matches)skipIntro();});
 setEra(state.era,false);apply();defaultAvatar();if(state.intro)playIntro();else skipIntro();requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(()=>{'use strict';
+const a=document.getElementById('sound'),p=document.getElementById('soundPlay'),seek=document.getElementById('soundSeek'),vol=document.getElementById('soundVol'),mode=document.getElementById('soundMode'),time=document.getElementById('soundTime');
+const key='xam-ftb-audio-v2',defaults={volume:18,underwater:false};let saved={...defaults};try{saved={...defaults,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
+saved.volume=Number.isFinite(+saved.volume)?Math.max(0,Math.min(100,+saved.volume)):18;saved.underwater=saved.underwater===true;
+let ctx,filter,source;
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(saved))}catch{}};
+const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+function sync(){a.volume=saved.volume/100;vol.value=saved.volume;mode.setAttribute('aria-pressed',String(saved.underwater));mode.textContent=saved.underwater?'UW':'OR';if(filter){filter.frequency.setTargetAtTime(saved.underwater?680:20000,ctx.currentTime,.12);filter.Q.setTargetAtTime(saved.underwater?.72:.1,ctx.currentTime,.12)}save()}
+function audioGraph(){if(ctx)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();filter=ctx.createBiquadFilter();filter.type='lowpass';source=ctx.createMediaElementSource(a);source.connect(filter);filter.connect(ctx.destination);sync()}catch{ctx=null;filter=null;}}
+function paint(){p.innerHTML=a.paused?'<svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>';p.setAttribute('aria-label',a.paused?'Play soundtrack':'Pause soundtrack');document.body.classList.toggle('sound-playing',!a.paused);if(Number.isFinite(a.duration)){time.textContent=fmt(a.currentTime)+' / '+fmt(a.duration);seek.value=a.currentTime/a.duration*100||0;}}
+async function play(){if(saved.underwater){audioGraph();if(ctx&&ctx.state==='suspended')await ctx.resume().catch(()=>{});}else if(ctx&&ctx.state==='suspended')await ctx.resume().catch(()=>{});try{await a.play();paint()}catch{time.textContent=a.error?'AUDIO NOT UPLOADED':'TAP TO PLAY';}}
+p.addEventListener('click',()=>a.paused?play():a.pause());a.addEventListener('play',paint);a.addEventListener('pause',paint);a.addEventListener('timeupdate',paint);a.addEventListener('loadedmetadata',paint);a.addEventListener('error',()=>{time.textContent='AUDIO NOT UPLOADED';paint()});
+seek.addEventListener('input',()=>{if(Number.isFinite(a.duration))a.currentTime=+seek.value/100*a.duration});vol.addEventListener('input',()=>{saved.volume=+vol.value;sync()});
+mode.addEventListener('click',async()=>{saved.underwater=!saved.underwater;if(saved.underwater){audioGraph();if(ctx&&ctx.state==='suspended')await ctx.resume().catch(()=>{})}sync()});
+document.getElementById('intro').addEventListener('click',()=>{if(a.paused)play()});
+document.getElementById('reset').addEventListener('click',()=>{saved={...defaults};a.pause();if(Number.isFinite(a.duration))a.currentTime=0;sync();paint()});
+sync();paint();
 })();
 </script>
 </body>
