@@ -141,7 +141,7 @@ function navigate(id){
 }
 q('xiiTravel').onclick=()=>navigate(destination);
 function tab(id,focus=false){
- if(!tabs.some(t=>t[0]===id))return;activeTab=id;for(const [k] of tabs){const on=k===id,b=q('xiiTab-'+k);b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;q('xiiPanel-'+k).hidden=!on;if(on&&focus){b.focus();b.scrollIntoView?.({block:'nearest',inline:'nearest'})}}if(id==='map')mapDraw();if(id==='sound'){syncAcoustic();drawImpulse()}if(id==='director'){applyPrefs();printCards()}
+ if(!tabs.some(t=>t[0]===id))return;const changed=activeTab!==id;activeTab=id;if(changed)dialog.querySelector('.xii-body').scrollTop=0;for(const [k] of tabs){const on=k===id,b=q('xiiTab-'+k);b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;q('xiiPanel-'+k).hidden=!on;if(on&&focus){b.focus();b.scrollIntoView?.({block:'nearest',inline:'nearest'})}}if(id==='map')mapDraw();if(id==='sound'){syncAcoustic();drawImpulse()}if(id==='director'){applyPrefs();printCards()}
 }
 const tabbar=dialog.querySelector('.xii-tabs');tabbar.onclick=e=>{const b=e.target.closest('[data-xii-tab]');if(b)tab(b.dataset.xiiTab)};tabbar.onkeydown=e=>{const i=tabs.findIndex(t=>q('xiiTab-'+t[0])===document.activeElement);if(i<0||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tab(tabs[n][0],true)};
 function openAtlas(id='map'){
