@@ -108,3 +108,13 @@ body.immersion .xiii-scene-caption,body.gate-active .xiii-scene-caption{opacity:
 @media(max-height:500px){#xiiiHub{max-height:95svh}.xiii-head{padding:10px 15px}.xiii-head h2{font-size:24px}.xiii-head small{margin-bottom:4px}.xiii-tabs button{min-height:36px}.xiii-body{padding:10px 15px}.xiii-foot{padding:6px 15px}.xiii-entry{padding:4px 7px;margin:0}.xiii-entrance-options{margin:2px auto}.xiii-scene-caption{display:none}}
 @media(max-height:500px) and (min-width:520px){body:not(.xii-wide) .stage{width:min(100%,560px)}}
 @media(prefers-reduced-motion:reduce){#xiiiHub[open],.xiii-dissolve .xiii-film-copy{animation:none!important}.xiii-charge i,.xiii-scene-caption{transition:none!important}}
+
+/* XIII.1: compact entrances and an in-panel cue monitor. */
+.xiii-entrance-options .xii-entry-door{margin:0;padding:7px 10px;min-height:30px}
+.xiii-entrance-options .xiii-entry{min-height:30px}
+.xiii-cut-preview{height:92px;margin-top:12px;border:1px solid rgba(var(--rgb),.24);border-radius:7px;display:grid;place-content:center;text-align:center;gap:7px;overflow:hidden;background:radial-gradient(ellipse at 30% 28%,rgba(var(--rgb),calc(.10 + var(--xiii-cue-light)*.34)),transparent 68%),radial-gradient(ellipse at 70% 70%,rgba(var(--tone2),calc(.12 + var(--xiii-cue-fog)*.36 + var(--xiii-cue-tint)*.15)),transparent 63%),#080e13;box-shadow:inset 0 0 calc(20px + 55px*var(--xiii-cue-vignette)) rgba(0,0,0,calc(.2 + var(--xiii-cue-vignette)*.65))}
+.xiii-cut-preview span{font:8px Arial;letter-spacing:.18em;color:#b1b8b2}.xiii-cut-preview strong{font:normal 25px Georgia;color:#e8e4da;opacity:calc(1 - var(--xiii-cue-vignette)*.45);text-shadow:0 0 calc(3px + 18px*var(--xiii-cue-light)) rgba(var(--rgb),.55)}
+.xiii-rim{filter:brightness(calc(1 + .20*var(--xiii-treble)))}
+@media(max-height:500px){.xiii-entrance-options .xii-entry-door,.xiii-entrance-options .xiii-entry{min-height:23px;padding:3px 7px}}
+@media(max-width:420px){.xiii-entrance-options .xii-entry-door,.xiii-entrance-options .xiii-entry{font-size:9px;padding:5px 7px;min-height:27px}.outsideActions{gap:4px}.xiii-quick,.xii-map-trigger{padding:1px}.outsideActions button{font-size:10px}}
+@media(max-width:350px){.outsideActions button{font-size:9px;gap:2px}.outsideActions{gap:3px}.outsideActions svg{width:11px;height:11px}}
