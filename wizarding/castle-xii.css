@@ -187,3 +187,14 @@ body .xi-arch,body .chamberArchitect{display:none!important}
 .xii-world{background:radial-gradient(ellipse at 29% 27%,rgba(var(--rgb),.085),transparent 58%),radial-gradient(ellipse at 72% 68%,rgba(var(--tone2),.2),transparent 55%);opacity:calc(.68 * var(--xii-lens));filter:brightness(var(--xii-light));}
 body[data-xii-grade=silver] .xii-world{filter:brightness(var(--xii-light)) saturate(.58)}
 body[data-xii-grade=warm] .xii-world{filter:brightness(var(--xii-light)) sepia(.17)}
+
+/* 14.3 — Floo has its own lifecycle, independent of the letter/portal cinematic. */
+#gate.xii-floo-active{opacity:1;mask-image:none;-webkit-mask-image:none;pointer-events:auto;transition:none}
+#gate.xii-floo-active .gateInner,#gate.xii-floo-active #entryCinema,#gate.xii-floo-active .entryFrame,#gate.xii-floo-active .entryHeader,#gate.xii-floo-active .entryFooter,#gate.xii-floo-active .cinemaTitle,#gate.xii-floo-active .xi-gate,#gate.xii-floo-active .xii-film{visibility:hidden!important;pointer-events:none!important}
+#gate.xii-floo-active .xii-floo{isolation:isolate;z-index:20;background:#05090c}
+#gate.xii-floo-active .xii-floo+button{z-index:21!important}
+#gate.xii-floo-active.xii-floo-fading{opacity:0!important;transition:opacity .46s cubic-bezier(.33,.04,.3,1)!important}
+#gate.xii-floo-active .xii-ring,#gate.xii-floo-active .xii-spark{transform-box:view-box;transform-origin:50% 50%}
+@media(prefers-reduced-motion:reduce){#gate.xii-floo-active{transition:none!important}}
+/* The shared interpolated palette is the single source of theme color. */
+.scene,.scene .xii-grade{transition-property:opacity!important}
