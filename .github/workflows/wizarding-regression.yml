@@ -3,13 +3,14 @@ on:
   push:
     branches: [main, eternal-magic]
     paths:
-      - 'wizarding/index.html'
-      - 'wizarding/castle-xii.js'
-      - 'wizarding/castle-xii.css'
-      - 'wizarding/silent-xiii.js'
-      - 'wizarding/silent-xiii.css'
-      - 'wizarding/eternal*'
-      - 'wizarding/tests/**'
+      - 'index.html'
+      - '*.js'
+      - '*.css'
+      - 'portrait.webp'
+      - 'soundtrack.mp3'
+      - 'anime/**'
+      - 'wizarding/**'
+      - '.github/workflows/wizarding-regression.yml'
   workflow_dispatch:
 permissions:
   contents: read

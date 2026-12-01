@@ -13,7 +13,7 @@ const root=path.resolve(__dirname,'../..');
 const artifacts=process.env.WIZARDING_ARTIFACTS||path.join(root,'.wizarding-test-output');
 const types={'.html':'text/html;charset=utf-8','.js':'application/javascript;charset=utf-8','.css':'text/css;charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.mp3':'audio/mpeg'};
 const server=http.createServer(async(req,res)=>{
- try{const u=new URL(req.url,'http://127.0.0.1'),pathname=decodeURIComponent(u.pathname);let p=path.resolve(root,'.'+pathname);if(p!==root&&!p.startsWith(root+path.sep)){res.writeHead(403);return res.end()}if(pathname.endsWith('/'))p=path.join(p,'index.html');const buf=await fs.readFile(p);res.writeHead(200,{'Content-Type':types[path.extname(p)]||'application/octet-stream','Cache-Control':'no-store'});res.end(buf)}
+ try{const u=new URL(req.url,'http://127.0.0.1'),pathname=decodeURIComponent(u.pathname).replace(/^\/xam(?=\/)/,'');let p=path.resolve(root,'.'+pathname);if(p!==root&&!p.startsWith(root+path.sep)){res.writeHead(403);return res.end()}if(pathname.endsWith('/'))p=path.join(p,'index.html');const buf=await fs.readFile(p);res.writeHead(200,{'Content-Type':types[path.extname(p)]||'application/octet-stream','Cache-Control':'no-store'});res.end(buf)}
  catch{res.writeHead(404);res.end('Not found')}
 });
 const wait=(page,id,visible=true)=>page.locator('#'+id).waitFor({state:visible?'visible':'hidden',timeout:12000});
@@ -176,8 +176,27 @@ async function mobile(browser,base,viewport,name,reduce=false){
   assert.deepEqual(errors,[],'No uncaught mobile errors');console.log('PASS '+name+' Floo entrance, mobile navigation, responsive layout and reduced-motion behavior');
  }finally{await context.close()}
 }
+async function routeMigration(browser,base){
+ const context=await browser.newContext();
+ try {
+  const page=await context.newPage();
+  await page.route('https://api.lanyard.rest/**',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({success:true,data:{discord_status:'offline',activities:[],listening_to_spotify:false}})}));
+  await page.goto(base+'wizarding/?style=moon#migration',{waitUntil:'domcontentloaded'});
+  await page.waitForURL(base+'?style=moon#migration');
+  await wait(page,'enter');
+  assert.equal(await page.locator('#xiiAtlas').count(),1,'Legacy wizarding URL loads the root application');
+  for(const file of ['portrait.webp','soundtrack.mp3','castle-xii.css','castle-xii.js','silent-xiii.css','silent-xiii.js','eternal.css','eternal-archive.js','eternal-rules.js','wing-xi.js','anime/assets/marin.webp','anime/assets/floki-underwater.mp3','anime/assets/kawaii-kaiwai.mp3','football/','football/07/']){
+   const response=await context.request.get(base+file);
+   assert.equal(response.status(),200,'Migrated asset or page: '+file);
+  }
+  await page.goto(base+'anime/',{waitUntil:'domcontentloaded'});
+  assert.equal(await page.title(),'xam ♡');
+  assert.equal(await page.evaluate(()=>document.baseURI),base+'anime/');
+  console.log('PASS root, anime, football, assets and legacy redirect');
+ }finally{await context.close()}
+}
 (async()=>{
- await fs.mkdir(artifacts,{recursive:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/wizarding/';
- let browser;try{browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required']});await transitionStress(browser,base,{width:1366,height:768});await transitionStress(browser,base,{width:375,height:812},true);await desktop(browser,base);await silentHour(browser,base);await eternal(browser,base);await mobile(browser,base,{width:375,height:812},'mobile');await mobile(browser,base,{width:667,height:375},'landscape',true)}
+ await fs.mkdir(artifacts,{recursive:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/xam/';
+ let browser;try{browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required']});await routeMigration(browser,base);await transitionStress(browser,base,{width:1366,height:768});await transitionStress(browser,base,{width:375,height:812},true);await desktop(browser,base);await silentHour(browser,base);await eternal(browser,base);await mobile(browser,base,{width:375,height:812},'mobile');await mobile(browser,base,{width:667,height:375},'landscape',true)}
  finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});
