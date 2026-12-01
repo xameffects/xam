@@ -96,6 +96,27 @@ async function silentHour(browser,base){
   assert.deepEqual(errors,[],'No uncaught XIII errors');console.log('PASS XIII original letter, index, optics, cue engine, guardian reward and persistence');
  }finally{await context.close()}
 }
+async function eternal(browser,base){
+ const {context,page,errors}=await fresh(browser,base,{width:1280,height:800});
+ try{
+  assert.equal(await page.locator('#volume').inputValue(),'7.5');
+  await enterQuiet(page);await page.locator('#xiiiQuickTop').click();await page.locator('#emIndex').click();await wait(page,'emArchive');
+  const room=id=>page.locator('[data-room='+id+']').click();
+  const press=name=>page.locator('.em-content').getByRole('button',{name,exact:true}).click();
+  await room('wand');await page.locator('.em-select').selectOption('alohomora');
+  for(const d of ['U','R','D'])await page.getByRole('button',{name:'Direction '+d,exact:true}).click();
+  await press('Cast');assert.match(await page.locator('.em-status').innerText(),/Spell cast/);
+  await room('potions');for(const n of ['Night fern','Phoenix ash','Silver dew'])await press(n);
+  await page.getByRole('slider',{name:'Heat level'}).fill('1');await page.getByLabel('Stir direction').selectOption('right');await press('Brew');
+  assert.match(await page.locator('.em-status').innerText(),/verdant draught/);await room('sanctum');await press('Inspect the inscription');
+  await room('mirror');await page.getByLabel('Horizontal angle').fill('64');await page.getByLabel('Vertical angle').fill('36');await press('Inspect reflection');
+  await room('runes');for(const n of ['Upward','Inward','Outward','Downward'])await press(n);await press('Confirm');
+  await room('memory');for(const n of ['Invitation','Light','Reflection','Return'])await press(n);await press('Confirm');
+  await room('time');for(const n of ['Dawn','Noon','Dusk','Midnight'])await press(n);await press('Confirm');
+  await screenshot(page,'eternal-hour');await page.locator('#emClose').click();await wait(page,'emArchive',false);
+  assert.deepEqual(errors,[]);console.log('PASS Eternal archive progression, spell controls, brewing and original volume');
+ }finally{await context.close()}
+}
 async function mobile(browser,base,viewport,name,reduce=false){
  const {context,page,errors}=await fresh(browser,base,viewport,{isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:reduce?'reduce':'no-preference'});
  try{
@@ -113,6 +134,6 @@ async function mobile(browser,base,viewport,name,reduce=false){
 }
 (async()=>{
  await fs.mkdir(artifacts,{recursive:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/wizarding/';
- let browser;try{browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required']});await desktop(browser,base);await silentHour(browser,base);await mobile(browser,base,{width:375,height:812},'mobile');await mobile(browser,base,{width:667,height:375},'landscape',true)}
+ let browser;try{browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required']});await desktop(browser,base);await silentHour(browser,base);await eternal(browser,base);await mobile(browser,base,{width:375,height:812},'mobile');await mobile(browser,base,{width:667,height:375},'landscape',true)}
  finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,54 @@
+/* Eternal Magic I — preserve the letter choreography, refine its physical materials. */
+#gate:not(.opening) .letterButton .paperFront{background-image:radial-gradient(ellipse at var(--em-x,35%) var(--em-y,25%),#fff0c742,transparent 58%),linear-gradient(145deg,#e1cda4,#c0a376)}
+#gate:not(.opening) .wax{background:radial-gradient(ellipse at var(--em-x,32%) var(--em-y,25%),#c26c58,#8a3333 44%,#501b23 90%);box-shadow:inset 0 2px 3px #f4a47877,inset 0 -4px 8px #260b0c,0 6px 12px #33201585}
+#gate .letter{box-shadow:0 12px 24px #21170d80,inset 0 0 27px #96744726,inset 0 1px 0 #fff6d8}
+#gate .letterButton:focus-visible{outline:2px solid #e8c99a;outline-offset:8px}
+.em-entry{display:block;width:100%;text-align:left;padding:9px 12px;margin:6px 0;border:1px solid #aeb8a92a;border-radius:6px;color:var(--accent);font-size:12px;background:#ffffff04}
+.em-entry:hover{background:#ffffff0b}
+.em-dialog{width:min(700px,calc(100% - 24px));max-height:88svh;padding:0;border:1px solid #a6b8ad45;border-radius:14px;background:radial-gradient(ellipse at 18% 0%,#263d3640,transparent 65%),#0c1317;color:#e5e3d7;box-shadow:0 35px 100px #000c;overflow:hidden}
+.em-dialog[open]{display:flex;flex-direction:column;animation:em-arrive .32s ease-out}
+.em-dialog::backdrop{background:#03070bdb;backdrop-filter:blur(7px)}
+@keyframes em-arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.em-header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px 12px;border-bottom:1px solid #ffffff12;gap:12px}
+.em-header h2{font:normal clamp(25px,4vw,36px) Georgia;letter-spacing:-.04em;margin:4px 0}
+.em-kicker{display:block;color:#9eb8a9;font:10px Arial;letter-spacing:.18em;text-transform:uppercase}
+.em-nav{display:flex;overflow:auto;gap:5px;padding:8px 18px;flex:none;border-bottom:1px solid #ffffff12}
+.em-button{padding:9px 13px;border:1px solid #9eb8a93a;border-radius:6px;background:#ffffff06;color:#e5e3d7;font:12px Arial;min-height:42px;cursor:pointer}
+.em-button:hover,.em-button[aria-current=true]{border-color:#a1c9b4;background:#b1e4c315}
+.em-button:focus-visible,.em-select:focus-visible{outline:2px solid #c5dcd0;outline-offset:2px}
+.em-nav .em-button{white-space:nowrap;min-height:36px}
+.em-header>.em-button{font-size:23px;min-width:42px}
+.em-content{min-height:0;overflow:auto;padding:20px 24px;overscroll-behavior:contain}
+.em-heading{font:normal 28px Georgia;letter-spacing:-.035em;margin:7px 0}
+.em-copy{font:13px/1.65 Arial;color:#bdc7be;margin:9px 0}
+.em-status{padding:12px 24px;margin:0;border-top:1px solid #ffffff12;min-height:45px;color:#c3dfca;font:12px/1.5 Arial;flex:none}
+.em-controls{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.em-select{width:100%;padding:10px;color:#e6e3d8;background:#111b20;border:1px solid #9eb8a944;border-radius:5px;font-size:13px}
+.em-ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px}
+.em-found{padding:10px;border-left:1px solid #8eac9a;background:#b0d0b708;font:14px Georgia}
+.em-pad{position:relative;height:155px;margin:12px 0;border:1px solid #8da49c40;border-radius:8px;touch-action:none;background:radial-gradient(ellipse,#263a3c,#0b1318 75%);overflow:hidden}
+.em-pad svg{width:100%;height:100%;pointer-events:none}
+.em-relic{padding:18px;text-align:center;border:1px solid #a4c1b42b;border-radius:7px;color:#becdc4;font:18px Georgia;transition:transform .45s,background .45s}
+.em-relic[data-fragment="2"]{background:radial-gradient(ellipse,#6a77644d,transparent)}
+.em-relic[data-fragment="3"]{transform:translateY(-5px);box-shadow:0 12px 25px #0008}
+.em-dark .em-pad{background:#080b0f}
+.em-notes{padding:10px 12px;border:1px solid #9eb8a92e;border-radius:6px;color:#d4d7c7}
+.em-notes summary{cursor:pointer;font:15px Georgia}
+.em-vessel{position:relative;margin:20px auto 10px;width:135px;height:110px;border:2px solid #8fa9a16e;border-top:0;border-radius:10px 10px 45% 45%;overflow:hidden;background:#080e12;box-shadow:inset 8px 0 18px #ffffff08,0 10px 20px #0006}
+.em-liquid{position:absolute;bottom:0;left:0;right:0;height:12%;background:linear-gradient(180deg,#b2c8bc,#426e65 12%,#18383a);transition:height .3s,filter .3s;box-shadow:0 -4px 12px #b5c5b62a}
+.em-vessel[data-success=true] .em-liquid{background:linear-gradient(#d0dacd,#506d62)}
+.em-vessel[data-success=false] .em-liquid{background:linear-gradient(#8d6868,#38292b)}
+.em-copy input[type=range]{display:block;width:100%;accent-color:#98b8a6;min-height:30px}
+.em-mirror,.em-memory,.em-sanctum,.em-dial,.em-finale{position:relative;height:150px;overflow:hidden;border:1px solid #9eb8a938;border-radius:8px;background:radial-gradient(ellipse,#354b4966,#0b1218 70%);display:grid;place-items:center;margin:10px 0}
+.em-reflection,.em-shadow{position:absolute;width:100px;height:100px;border-radius:50%;border:1px solid #d5e0dc;box-shadow:inset 0 0 24px #afc8c42b,0 0 24px #b9d1c42a}
+.em-shadow{transform:translate(11.2px,-6.3px) rotate(7deg);border-color:#b1c8b7}
+.em-memory i{position:absolute;width:110px;height:70px;border-radius:50%;border:1px solid #c2d7d243;transform:rotate(-25deg);box-shadow:0 0 18px #a4c8c32b}
+.em-memory i:nth-child(2){transform:rotate(25deg);width:140px}.em-memory i:nth-child(3){transform:rotate(90deg);height:45px}
+.em-sanctum{background:radial-gradient(ellipse,#244335,#08140f 75%);font:20px Georgia;color:#b8cdbb;letter-spacing:.18em}
+.em-unlit{background:#060d09;color:#c2eed2;text-shadow:0 0 12px #b2e8c4}
+.em-dial i{width:95px;height:95px;border:1px solid #b1c1b6;border-radius:50%;background:conic-gradient(from 25deg,#afc3b64a,transparent 25%,#afc3b64a 50%,transparent 75%,#afc3b64a)}
+.em-finale{font:64px Georgia;color:#b7c9bd;transition:color .6s,box-shadow .6s}
+.em-finale.em-awake{color:#f4e3b2;box-shadow:inset 0 0 60px #d4b77c40}
+@media(max-width:600px){.em-header{padding:14px}.em-content{padding:15px}.em-status{padding:10px 15px}.em-nav{padding:7px 12px}.em-heading{font-size:25px}}
+@media(max-height:500px){.em-dialog{max-height:95svh}.em-header{padding:8px 14px}.em-content{padding:12px}.em-pad{height:110px}.em-status{min-height:33px;padding:7px 12px}}
+@media(prefers-reduced-motion:reduce){.em-dialog[open]{animation:none}.em-dialog *{transition:none!important}}
