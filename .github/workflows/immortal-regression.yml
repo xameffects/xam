@@ -1,7 +1,7 @@
 name: Immortal football regression
 on:
   push:
-    branches: [project-immortal]
+    branches: [project-immortal, 'immortal-*']
     paths:
       - 'football/**'
       - '.github/workflows/immortal-regression.yml'
