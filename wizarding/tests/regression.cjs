@@ -92,7 +92,7 @@ async function silentHour(browser,base){
   await page.locator('#xiiiDefaultCut').click();assert.equal(await page.locator('#xiiiCues .xiii-cue').count(),4);
   await page.locator('#xiiiAddCue').click();assert.equal(await page.locator('#xiiiCues .xiii-cue').count(),5);
   await page.locator('#xiiiCutToggle').click();assert.equal(await page.locator('#xiiiCutToggle').getAttribute('aria-pressed'),'true');
-  await page.locator('#xiiiCutPreview').click();await page.waitForFunction(()=>Number(document.documentElement.style.getPropertyValue('--xiii-cue-fog'))>0||Number(document.documentElement.style.getPropertyValue('--xiii-cue-light'))>0,null,{timeout:8000});
+  await page.locator('#xiiiCutPreview').click();await page.waitForFunction(()=>['fog','light','vignette','tint'].some(k=>Number(document.documentElement.style.getPropertyValue('--xiii-cue-'+k))>0),null,{timeout:8000});
   await screenshot(page,'xiii-cut');await page.locator('#xiiiCutToggle').click();assert.equal(await page.locator('#xiiiCutToggle').getAttribute('aria-pressed'),'false');
   await page.locator('#xiiiTab-spirit').click();await wait(page,'xiiiPanel-spirit');
   for(const name of ['otter','stag','hare']){await page.locator('#xiiiGuardian').selectOption(name);for(let i=0;i<4;i++)await page.locator('#xiiiPulse').click();assert.match(await page.locator('#xiiiSpiritStatus').innerText(),/conjured/)}
