@@ -32,6 +32,45 @@ async function fresh(browser,base,viewport,extra={}){
  await page.goto(base,{waitUntil:'domcontentloaded'});await wait(page,'enter');assert.equal(await page.locator('#xiiAtlas').count(),1,'XII module initializes');
  return {context,page,errors}
 }
+async function transitionStress(browser,base,viewport,touch=false){
+ const {context,page,errors}=await fresh(browser,base,viewport,touch?{isMobile:true,hasTouch:true,deviceScaleFactor:1}:{});
+ const warnings=[];page.on('console',m=>{if(m.type()==='warning'&&/Visual effect skipped|Entrance effects unavailable/.test(m.text()))warnings.push(m.text())});
+ const replay=async()=>{await page.locator('#settingsButton').click();await wait(page,'settings');await page.locator('#replay').click();await wait(page,'gate');assert.equal(await page.locator('.xii-floo').count(),0)};
+ const clean=async()=>{await wait(page,'gate',false);assert.equal(await page.evaluate(()=>!entryBusy&&!document.body.classList.contains('gate-active')&&!document.body.classList.contains('gate-reveal')&&!document.getElementById('layout').inert&&!document.getElementById('top').inert&&!document.getElementById('dock').inert&&!document.getElementById('gate').classList.contains('xii-floo-active')&&!document.getElementById('gate').classList.contains('xii-floo-fading')&&entryTimers.length===0),true,'Entrance state fully cleaned');assert.equal(await page.locator('.xii-floo').count(),0)};
+ try{
+  // Exercise the real UI, normal Floo completion, immediate skip, Escape, resize, and replay.
+  await page.locator('#xiiFloo').click();await page.locator('.xii-floo').waitFor({state:'visible'});
+  assert.equal(await page.locator('#gate .gateInner').isVisible(),false,'Legacy letter is hidden during Floo');
+  await screenshot(page,touch?'floo-mobile-active':'floo-desktop-active');
+  await clean();
+  await replay();await page.locator('#xiiFloo').click();await page.locator('.xii-floo+button').click();await clean();
+  await replay();await page.locator('#xiiFloo').click();await page.keyboard.press('Escape');await clean();
+  await replay();await page.locator('#xiiFloo').click();await page.setViewportSize({width:viewport.width+17,height:viewport.height-17});await clean();await page.setViewportSize(viewport);
+  await replay();await page.locator('#xiiFloo').click();await page.locator('#gate.xii-floo-fading').waitFor({state:'attached'});await clean();
+  await replay();await enterQuiet(page);await clean();
+  // Four actual style-chooser interactions.
+  for(const world of ['moon','patina','ember','gold']){
+   await page.locator('#houseButton').click();await wait(page,'styleChooser');await page.locator('#styleChooser .preset[data-world='+world+']').click();await page.waitForFunction(()=>worldBlend===null);
+   assert.equal(await page.locator('body').getAttribute('data-world'),world);
+   assert.equal(await page.evaluate(()=>JSON.stringify(displayPalette)===JSON.stringify(palettes[state.world])),true,'Settled palette equals selected theme');
+  }
+  // 48 rapid switches, all four palettes, no frozen full-screen snapshot or lost particle positions.
+  const stress=await page.evaluate(async()=>{
+   let checks=0;const worlds=['gold','moon','patina','ember'],pool=motes;
+   for(let i=0;i<48;i++){
+    const before=displayPalette.rgb.slice();state.world=worlds[i%4];apply();
+    if(worldBlend?.snapshot)throw Error('Unexpected snapshot allocation');
+    if(motes!==pool)throw Error('Particle population reinitialized during theme switch');
+    if(displayPalette.rgb.some((v,j)=>Math.abs(v-before[j])>25))throw Error('Palette jumped on retarget');
+    await new Promise(r=>setTimeout(r,19+(i%3)*7));checks++;
+   }return checks
+  });
+  assert.equal(stress,48);await page.waitForFunction(()=>worldBlend===null);assert.equal(await page.evaluate(()=>JSON.stringify(displayPalette)===JSON.stringify(palettes[state.world])),true);
+  await screenshot(page,touch?'transition-mobile-final':'transition-desktop-final');
+  assert.deepEqual(errors,[]);assert.deepEqual(warnings,[]);
+  console.log('PASS '+(touch?'touch':'desktop')+' transition stress: 48 rapid theme changes, 4 actual style selections, 6 entrance cycles and cleanup');
+ }finally{await context.close()}
+}
 async function desktop(browser,base){
  const {context,page,errors}=await fresh(browser,base,{width:1440,height:900});
  try{
@@ -139,6 +178,6 @@ async function mobile(browser,base,viewport,name,reduce=false){
 }
 (async()=>{
  await fs.mkdir(artifacts,{recursive:true});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/wizarding/';
- let browser;try{browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required']});await desktop(browser,base);await silentHour(browser,base);await eternal(browser,base);await mobile(browser,base,{width:375,height:812},'mobile');await mobile(browser,base,{width:667,height:375},'landscape',true)}
+ let browser;try{browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required']});await transitionStress(browser,base,{width:1366,height:768});await transitionStress(browser,base,{width:375,height:812},true);await desktop(browser,base);await silentHour(browser,base);await eternal(browser,base);await mobile(browser,base,{width:375,height:812},'mobile');await mobile(browser,base,{width:667,height:375},'landscape',true)}
  finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});
