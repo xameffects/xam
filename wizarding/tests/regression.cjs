@@ -18,7 +18,7 @@ const server=http.createServer(async(req,res)=>{
 });
 const wait=(page,id,visible=true)=>page.locator('#'+id).waitFor({state:visible?'visible':'hidden',timeout:12000});
 async function enterQuiet(page){await page.locator('.xi-fast').click();await wait(page,'gate',false)}
-async function openAtlas(page,mobile=false){await page.locator(mobile?'#xiiMapSmall':'#xiiMapTop').click();await wait(page,'xiiAtlas')}
+async function openAtlas(page,mobile=false){await page.locator(mobile?'#xiiiQuick':'#xiiiQuickTop').click();await wait(page,'xiiiHub');await page.locator('#xiiiSearch').fill('Marauder');await page.locator('#xiiiSearch').press('Enter');await wait(page,'xiiAtlas')}
 async function tab(page,id){await page.locator('#xiiTab-'+id).click();await wait(page,'xiiPanel-'+id)}
 async function spell(page,name){await page.locator('#xiiSpell').fill(name);await page.locator('#xiiCommand button[type=submit]').click()}
 async function route(page,id){await tab(page,'map');await page.locator('#xiiList-'+id).click();await page.locator('#xiiTravel').click()}
@@ -36,6 +36,11 @@ async function desktop(browser,base){
  const {context,page,errors}=await fresh(browser,base,{width:1440,height:900});
  try{
   await screenshot(page,'desktop-entrance');await enterQuiet(page);await screenshot(page,'desktop-profile');
+  const density=await page.evaluate(()=>{const original=g.fillRect.bind(g),image=g.drawImage.bind(g),clear=g.clearRect.bind(g);let count=0;g.fillRect=(...a)=>{count++;return original(...a)};g.drawImage=(...a)=>{count++;return image(...a)};g.clearRect=(...a)=>clear(...a);const prev=adaptiveLevel;try{const results=[];for(const level of [0,1,2]){count=0;adaptiveLevel=level;paintField(1000,1);results.push(count)}return results}finally{adaptiveLevel=prev;g.fillRect=original;g.drawImage=image;g.clearRect=clear}});
+  assert.equal(density[0],density[1],'Stable particle count at adaptive level 1');assert.equal(density[1],density[2],'Stable particle count at adaptive level 2');assert.ok(density[0]>300,'Desktop retains dense atmosphere');
+  assert.ok(await page.evaluate(()=>document.getElementById('field').width*document.getElementById('field').height<=2005000),'Canvas pixel budget capped');
+  assert.equal(await page.locator('#xiiMapTop').isVisible(),false);assert.equal(await page.locator('#xiOpen').isVisible(),false);assert.equal(await page.locator('#xiiiQuickTop').isVisible(),true);console.log('PASS stable particle density '+density.join('/')+' and consolidated shortcuts');
+
   assert.equal(await page.locator('.xii-world svg').count(),0,'Illustrated background scenes removed');
   assert.equal(await page.locator('.xi-arch').isVisible(),false,'Legacy arch art hidden');
   assert.equal(await page.locator('.chamberArchitect').isVisible(),false,'Legacy geometric overlay hidden');
