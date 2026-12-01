@@ -116,7 +116,7 @@ body[data-world=ember] .chamberArchitect{background:repeating-linear-gradient(11
 .surfaceLens{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;background:radial-gradient(ellipse at var(--sx,50%) var(--sy,50%),rgba(255,244,218,.12),rgba(var(--rgb),.06) 28%,transparent 72%);transition:opacity .32s;box-shadow:inset 0 0 0 1px rgba(var(--rgb),.12)}.surfaceLens.lit{opacity:1}.surfaceAnchor{position:absolute;width:0;height:0;visibility:hidden;pointer-events:none}.surfaceAnchor.tl{left:0;top:0}.surfaceAnchor.tr{right:0;top:0}.surfaceAnchor.br{right:0;bottom:0}.surfaceAnchor.bl{left:0;bottom:0}.noCaustic .surfaceLens,.lite .surfaceLens,.off .surfaceLens{display:none}
 @media(prefers-reduced-motion:reduce){.surfaceLens{display:none!important}}
 /* X.4 enchanted portrait voice */.portraitQuote{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:11px 12px;border:1px solid rgba(var(--rgb),.18);border-radius:10px;background:rgba(var(--rgb),.045);transition:box-shadow .3s,border-color .3s}.portraitQuote p{font:italic 15px Georgia;margin:0 0 4px;color:#e8dfce}.portraitQuote small{font:10px Arial;color:#a6aeaa}.portraitQuote button{width:32px;height:32px;flex:none;border:1px solid rgba(var(--rgb),.25);border-radius:8px;color:var(--accent);font-size:16px}.portraitQuote button:hover{background:rgba(var(--rgb),.12)}.quoteSpeaking .portraitQuote{border-color:rgba(var(--rgb),.5);box-shadow:0 0 20px rgba(var(--rgb),.12)}.portraitQuoteSource{display:block;font:10px Arial;color:#8f9b94;text-align:right;margin-top:8px}.portraitQuoteSource:hover{color:var(--accent)}.portraitDialog #largeAvatar{max-height:58svh;object-fit:contain}
-</style><link rel="stylesheet" href="castle-xii.css?v=12.4"><link rel="stylesheet" href="silent-xiii.css?v=13.1"><link rel="stylesheet" href="eternal.css?v=1"><style id="static-profile-light">
+</style><link rel="stylesheet" href="castle-xii.css?v=14.3"><link rel="stylesheet" href="silent-xiii.css?v=13.1"><link rel="stylesheet" href="eternal.css?v=1"><style id="static-profile-light">
 /* Profile lighting is static: no cursor-tracking spotlight or prism streaks. */
 #card .optics{background:none!important;opacity:0!important}
 #card .glassCaustic,#card .sweep,#card .surfaceLens{display:none!important}
@@ -361,7 +361,7 @@ function stopEntryRender(){if(eFrame)cancelAnimationFrame(eFrame);eFrame=0}
 entryResize();createEntrySeeds();setupSmoke();setupAnatomy();addEventListener('resize',entryResize);
 function lockGate(on){for(const id of ['top','layout','dock'])$(id).inert=on||(id==='layout'&&immersive);body.classList.toggle('gate-active',on)}
 function clearEntrance(){cancelIntroSound();resetSkullFrames();entryTimers.forEach(clearTimeout);entryTimers=[];stopEntryRender();eStart=0;$('gate').style.removeProperty('--portalHole');$('gate').style.removeProperty('--portalFade')}
-function finishEntrance(){const g=$('gate');clearEntrance();g.hidden=true;g.classList.remove('opening','release','fade','portalOpen');g.dataset.phase='idle';ePhase='idle';body.classList.remove('gate-reveal');entryBusy=false;$('enter').disabled=false;$('silentEnter').disabled=false;$('skipCinema').hidden=true;lockGate(false);$('settingsButton').focus({preventScroll:true});$('settingsButton').blur()}
+function finishEntrance(){const g=$('gate');if(g.hidden)return;clearEntrance();g.hidden=true;g.classList.remove('opening','release','fade','portalOpen');g.dataset.phase='idle';ePhase='idle';body.classList.remove('gate-reveal');entryBusy=false;fieldLast=0;last=0;$('enter').disabled=false;$('silentEnter').disabled=false;$('skipCinema').hidden=true;lockGate(false);$('settingsButton').focus({preventScroll:true});$('settingsButton').blur()}
 function revealEntrance(){if(!entryBusy||$('gate').hidden||body.classList.contains('gate-reveal'))return;body.classList.add('gate-reveal');setEntryPhase('reveal');$('gate').classList.add('portalOpen');}
 function enter(sound){if(entryBusy||$('gate').hidden)return;entryBusy=true;$('enter').disabled=true;$('silentEnter').disabled=true;if(sound)setPlaying(true);else setPlaying(false);if(reduced.matches||quality==='off'||!eg){finishEntrance();return}const gate=$('gate');gate.style.setProperty('--portalHole','0px');gate.style.setProperty('--portalFade','1');const r=document.querySelector('.wax').getBoundingClientRect(),p=document.querySelector('.letter').getBoundingClientRect();eOrigin={x:(r.left+r.width/2)/eW,y:(r.top+r.height/2)/eH};ePaper={x:(p.left+p.width/2)/eW,y:(p.top+p.height/2)/eH,w:p.width/eW,h:p.height/eH};const env=gate.querySelector('.envelope');if(env&&typeof DOMMatrixReadOnly!=='undefined'){try{const m=new DOMMatrixReadOnly(getComputedStyle(env).transform);gate.style.setProperty('--entryFloatY',m.m42+'px');gate.style.setProperty('--entryFloatX',Math.atan2(m.m23,m.m22)*180/Math.PI+'deg')}catch{}}gate.classList.add('opening');$('skipCinema').hidden=false;eStart=performance.now();startIntroSound(sound);setEntryPhase('opening');startEntryRender();entryTimers.push(setTimeout(()=>{if(document.hidden)revealEntrance()},revealAt),setTimeout(finishEntrance,entryDuration+350))}
 $('enter').onclick=()=>enter(true);$('silentEnter').onclick=()=>enter(false);$('skipCinema').onclick=()=>{if(entryBusy)finishEntrance()};$('replay').onclick=()=>{$('settings').close();setImmersion(false);clearEntrance();entryBusy=false;body.classList.remove('arrived','gate-reveal');$('gate').hidden=false;$('gate').classList.remove('fade','opening','release','portalOpen');ePhase='';setEntryPhase('idle');$('enter').disabled=false;$('silentEnter').disabled=false;$('skipCinema').hidden=true;lockGate(true);startEntryRender();$('enter').focus({preventScroll:true})};
@@ -378,6 +378,9 @@ addEventListener('pointerout',e=>{if(!e.relatedTarget){mouse.active=false;lastPo
 const field=$('field'),trail=$('trail'),listenCanvas=$('listenCanvas'),g=field.getContext('2d'),tg=trail.getContext('2d'),lg=listenCanvas.getContext('2d'),freq=new Uint8Array(64);let W=1,H=1,dpr=1,motes=[],weather=[],sprites={},listenSize=320;let fieldLast=0,trailWasDrawn=false,lastMeters=0,renderCost=0;
 const bars=Array.from({length:14},()=>{const b=document.createElement('i');$('wave').append(b);return b});
 function makeSprite(rgb){const c=document.createElement('canvas');c.width=c.height=64;const k=c.getContext('2d');if(!k)return c;const v=k.createRadialGradient(32,32,0,32,32,32),s=rgb.join(',');v.addColorStop(0,'rgba(255,255,255,1)');v.addColorStop(.10,'rgba('+s+',.95)');v.addColorStop(.30,'rgba('+s+',.32)');v.addColorStop(1,'rgba('+s+',0)');k.fillStyle=v;k.fillRect(0,0,64,64);return c}
+// Only one reusable 64px texture is recolored, never a full-screen snapshot.
+let blendSprite=null,blendInk='';
+function fieldSprite(){if(!worldBlend)return sprites[state.world];const rgb=displayPalette.rgb,key=rgb.join(',');if(!blendSprite){blendSprite=document.createElement('canvas');blendSprite.width=blendSprite.height=64}if(blendInk!==key){const k=blendSprite.getContext('2d');if(!k)return sprites[state.world];k.clearRect(0,0,64,64);const v=k.createRadialGradient(32,32,0,32,32,32);v.addColorStop(0,'rgba(255,255,255,1)');v.addColorStop(.10,'rgba('+key+',.95)');v.addColorStop(.30,'rgba('+key+',.32)');v.addColorStop(1,'rgba('+key+',0)');k.fillStyle=v;k.fillRect(0,0,64,64);blendInk=key}return blendSprite}
 function resize(){W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);dpr=Math.min(devicePixelRatio||1,coarse.matches?1:1.15,Math.sqrt(2000000/(W*H)));for(const [c,k] of [[field,g],[trail,tg]]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);k?.setTransform(dpr,0,0,dpr,0,0)}listenSize=Math.max(160,Math.min(440,W*.83,H*.57));listenCanvas.width=listenCanvas.height=Math.round(listenSize*dpr);lg?.setTransform(dpr,0,0,dpr,0,0);fieldLast=0;trailWasDrawn=false;motes=Array.from({length:400},(_,i)=>({x:Math.random()*W,y:Math.random()*H,z:.2+Math.random()*.8,r:.55+Math.random()*1.8,p:Math.random()*6.28,kind:i%13===0?2:i%5===0?1:0,vx:0,vy:0}));weather=Array.from({length:125},()=>({x:Math.random()*W,y:Math.random()*H,v:2+Math.random()*7,r:.7+Math.random()*1.3}));trailPoints=[];bursts=[]}
 for(const [k,c] of Object.entries(colors))sprites[k]=makeSprite(c);resize();addEventListener('resize',resize);
 
@@ -391,7 +394,7 @@ function paintField(t,dt){
  const power=state.intensity/100;
  g.clearRect(0,0,W,H);
  if(quality==='off'||power===0)return;
- const world=state.world,rgb=colors[world],sprite=sprites[world],clock=t*.00009,drift=world==='moon'?.5:world==='ember'?1.45:1;
+ const world=state.world,rgb=displayPalette.rgb,sprite=fieldSprite(),clock=t*.00009,drift=world==='moon'?.5:world==='ember'?1.45:1;
  // Density is independent of adaptive quality and frame rate. A stable population wraps at the viewport edges.
  const n=Math.round((coarse.matches?280:400)*power);
  g.globalCompositeOperation='source-over';g.fillStyle='rgb('+rgb.join(',')+')';
@@ -472,7 +475,7 @@ function render(t){
    if(mirrorActive)paintMirror(t,dt);
    else{
     const fieldInterval=modal?125:immersive?66:adaptiveLevel===2?1000/20:adaptiveLevel===1?1000/24:1000/30;
-    if(!fieldLast||t-fieldLast>=fieldInterval-2||worldBlend){const fdt=fieldLast?clamp((t-fieldLast)/16.67,.2,8):1;fieldLast=t;paintField(t,fdt);paintWorldBlend(t);if(worldBlend&&!modal&&adaptiveLevel===0)paintThemeTransit(t)}
+    if(!fieldLast||t-fieldLast>=fieldInterval-2){const fdt=fieldLast?clamp((t-fieldLast)/16.67,.2,8):1;fieldLast=t;paintField(t,fdt)}
     if(trailPoints.length||bursts.length||trailWasDrawn){paintTrail(t,dt);trailWasDrawn=!!(trailPoints.length||bursts.length)}
     if(immersive)paintListen(t);
     if(secret){try{paintSecret(t);paintSecretAura(t)}catch(e){finishSecret();console.warn('Hidden effect skipped',e)}}
@@ -493,7 +496,13 @@ try{const sharedStyle=new URL(location.href).searchParams.get('style');if(allowe
 let displayPalette=palettes[state.world],displayWorld=state.world,worldBlend=null;
 function paletteAt(a,b,t){return Object.fromEntries(Object.keys(a).map(k=>[k,a[k].map((v,i)=>Math.round(eMix(v,b[k][i],t)))]))}
 function writePalette(p){for(const k of Object.keys(p))body.style.setProperty('--'+k,k==='accent'?'rgb('+p[k].join(',')+')':p[k].join(','))}
-function beginWorldBlend(world){if(world===displayWorld){if(quality==='off'&&worldBlend){worldBlend=null;displayPalette=palettes[world];writePalette(displayPalette)}return;}const prior=displayPalette;displayWorld=world;if(quality==='off'||reduced.matches||!$('gate').hidden){worldBlend=null;displayPalette=palettes[world];writePalette(displayPalette);return}let snapshot=null;if(g&&field.width&&field.height){try{snapshot=document.createElement('canvas');snapshot.width=field.width;snapshot.height=field.height;snapshot.getContext('2d').drawImage(field,0,0)}catch{snapshot=null}}worldBlend={from:prior,to:palettes[world],start:performance.now(),snapshot}}
+function beginWorldBlend(world){
+ const now=performance.now(),instant=quality==='off'||reduced.matches||!$('gate').hidden;
+ if(instant){worldBlend=null;displayWorld=world;displayPalette=palettes[world];writePalette(displayPalette);fieldLast=0;return}
+ if(world===displayWorld)return;
+ // Sample the currently visible color before retargeting. No frozen canvas, no double exposure.
+ tickWorldBlend(now);displayWorld=world;worldBlend={from:displayPalette,to:palettes[world],start:now};fieldLast=0;
+}
 function tickWorldBlend(t){if(!worldBlend)return;const v=clamp((t-worldBlend.start)/720,0,1);displayPalette=paletteAt(worldBlend.from,worldBlend.to,secretEase(v));writePalette(displayPalette);if(v>=1)worldBlend=null}
 function paintWorldBlend(t){if(!worldBlend?.snapshot||!g||quality==='off')return;const a=1-secretEase((t-worldBlend.start)/720);if(a<=0)return;g.globalCompositeOperation='destination-in';g.globalAlpha=1-a;g.fillStyle='#fff';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';g.globalAlpha=a;g.drawImage(worldBlend.snapshot,0,0,W,H);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
 function syncDockProgress(){const seek=$('seek'),volume=$('volume');seek.style.setProperty('--progress',clamp(Number(seek.value)/10||0,0,100)+'%');volume.style.setProperty('--progress',clamp(state.volume,0,100)+'%')}
@@ -590,4 +599,4 @@ syncMemoryUI();
 updateDiscoveries();writePalette(displayPalette);
 
 wireSecrets();lockGate(true);apply();startEntryRender();syncTime();presence();setInterval(presence,30000);
-</script><script src="wing-xi.js?v=11.1"></script><script src="castle-xii.js?v=12.4"></script><script src="silent-xiii.js?v=14.2"></script><script src="eternal-rules.js?v=1"></script><script src="eternal-archive.js?v=1"></script></body></html>
+</script><script src="wing-xi.js?v=11.1"></script><script src="castle-xii.js?v=14.3"></script><script src="silent-xiii.js?v=14.2"></script><script src="eternal-rules.js?v=1"></script><script src="eternal-archive.js?v=1"></script></body></html>
