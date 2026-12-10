@@ -1287,9 +1287,6 @@ if(mobileLite){
  body[data-world=yotsuba] .card-etch{border:1px dashed #b9e7a64d;background:none}
  /* Zero Two: hair pink, pilot-uniform crimson, ivory and restrained jade accents. */
  body[data-world=zero-two]{--ink:#fff5f1;--muted:#c9a8b0}
- body[data-world=zero-two] .world-back{background:radial-gradient(ellipse at 18% 0%,#6b3544 0%,transparent 55%),radial-gradient(ellipse at 92% 78%,#521b26 0%,transparent 54%),radial-gradient(ellipse at 50% 28%,#40252c 0%,transparent 65%),#160e13}
- body[data-world=zero-two] .lightfield{background:radial-gradient(ellipse at 27% 28%,#f3a5b928,transparent 36%),radial-gradient(ellipse at 75% 55%,#c5344432,transparent 39%);opacity:.28}
- body[data-world=zero-two] .beam{opacity:.22}
  body[data-world=zero-two] .glass,html.mobile-lite body[data-world=zero-two] .glass{background:linear-gradient(145deg,#f5c1ca1b,#351e27b8 48%,#1b1118cf);border-color:#eeb7c44d;box-shadow:0 24px 80px #08050785,0 0 24px #c9344514,inset 0 1px #ffdde35c}
  body[data-world=zero-two] .card-etch{opacity:.54;border:0;background:linear-gradient(90deg,#d95464,#f2b1c0) left top/30px 2px no-repeat,linear-gradient(#d95464,#d95464) left top/2px 14px no-repeat,linear-gradient(90deg,#f2b1c0,#d95464) right bottom/30px 2px no-repeat,linear-gradient(#d95464,#d95464) right bottom/2px 14px no-repeat}
  body[data-world=zero-two] .avatar-wrap::before{inset:-5px;border-radius:50%;border:1px solid #eeadbc9c;box-shadow:0 0 12px #e75a6b45;animation:none}
@@ -1307,24 +1304,16 @@ if(mobileLite){
  body[data-world=zero-two] .widget,body[data-world=zero-two] .social-icon{border-color:#f1b1bf2b;background:linear-gradient(140deg,#f1b1bf12,#1b101729)}
  body[data-world=zero-two] .widget:hover,body[data-world=zero-two] .social-icon:hover{border-color:#e68b9b80;background:linear-gradient(140deg,#f1b1bf26,#b934481a)}
  body[data-world=zero-two] .sound-dock,html.mobile-lite body[data-world=zero-two] .sound-dock{background:linear-gradient(135deg,#301b25ee,#1a1117ed);border-color:#eeb7c438}
- body[data-world=zero-two] .world-float i{color:#f4c5ce;font-size:var(--sz);text-shadow:none;animation-name:zeroPetalDrift}
  @keyframes zeroPetalDrift{0%{opacity:0;transform:translate3d(-12px,-16px,0) rotate(-12deg)}25%{opacity:.26}78%{opacity:.19}100%{opacity:0;transform:translate3d(35px,90px,0) rotate(60deg)}}
- body[data-world=zero-two] .world-mark{display:none}
  body[data-world=zero-two] #trail{opacity:.47}
  body[data-world=zero-two] #prismCursor svg{filter:drop-shadow(0 0 3px #f1b1bf80)}
- html.mobile-lite body[data-world=zero-two] .scene::before{background:radial-gradient(ellipse at 18% 20%,#f1b1bf1e,transparent 52%),radial-gradient(ellipse at 83% 75%,#b9344828,transparent 54%)}
  body[data-world=zero-two].effects-off #name{background:none;-webkit-text-fill-color:currentColor}
  @media(prefers-reduced-motion:reduce){body[data-world=zero-two] #name{background:none;-webkit-text-fill-color:currentColor}}
 
  /* V32 / Zero Two: the klaxosaur side and the quiet bond, not a generic pink world. */
  body[data-world=zero-two]{--ink:#fff5ee;--muted:#c9b0b3}
- body[data-world=zero-two] .scene{background:#0b0a10!important}
- body[data-world=zero-two] .scene-palette,body[data-world=zero-two] .world-atmosphere,
  body[data-world=zero-two] :is(#silk,#waterfield,.lightfield,.lens-lines,.beam,#v20Light,#v20Physics){visibility:hidden!important}
- body[data-world=zero-two] .shade{background:radial-gradient(ellipse at 50% 43%,transparent 35%,#07070c70 100%);opacity:.7}
- body[data-world=zero-two] .world-float{display:none}
  .zero-scene{position:absolute;inset:0;display:none;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#4c2c32 0%,#281b22 27%,transparent 57%),radial-gradient(ellipse at 5% 10%,#511320 0%,transparent 42%),radial-gradient(ellipse at 97% 86%,#32111f 0%,transparent 42%),#0b0a10}
- body[data-world=zero-two] .zero-scene{display:block}
  .zero-scene svg{width:100%;height:100%;position:absolute;inset:0}
  .zero-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#ffe4d510,transparent 37%),linear-gradient(112deg,transparent 26%,#ec33400b 26.1%,transparent 27%,transparent 71%,#eacdc508 71.2%,transparent 72%)}
  .zero-scene .zero-armor{opacity:.94}
@@ -1379,15 +1368,11 @@ if(mobileLite){
  @keyframes zeroEntryJoin{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.12)}}
  @media(min-width:700px){body[data-world=zero-two] .card{padding:39px 39px 24px}body[data-world=zero-two] .avatar-wrap{width:132px;height:132px;flex-basis:132px}}
  @media(max-width:699px){body[data-world=zero-two] .zero-scene svg{width:160%;left:-30%}.zero-horns{height:25px;inset:-10px -8px auto;width:calc(100% + 16px)}}
- html.mobile-lite body[data-world=zero-two] .scene::before{display:none}
  html.mobile-lite .zero-scene *{animation:none!important}
  @media(prefers-reduced-motion:reduce){.zero-scene *,.zero-entry-art{animation:none!important}.zero-bond-pulse{display:none}}
 
 
  /* Sakura / episode 18: a quiet spring clearing with dark foreground branches. */
- body[data-world=zero-two] .zero-scene{background:radial-gradient(ellipse at 50% 32%,#f4c5c455 0%,#b86e8850 23%,transparent 60%),linear-gradient(180deg,#49334b 0%,#654052 44%,#2d2736 74%,#181720 100%)}
- body[data-world=zero-two] .zero-scene>svg{opacity:.9}
- body[data-world=zero-two] .shade{opacity:.64;background:radial-gradient(ellipse at 50% 42%,transparent 22%,#25132620 62%,#120c1a8c 100%)}
  body[data-world=zero-two] .zero-entry-art{display:none}
  body[data-world=zero-two] #entryGate{background:radial-gradient(ellipse at 50% 40%,#4c2b3f65,#171020d9 82%)}
  body[data-world=zero-two] .glass,html.mobile-lite body[data-world=zero-two] .glass{background:radial-gradient(ellipse at 16% 0%,#ffc3cc24,transparent 58%),linear-gradient(145deg,#432c3cdb,#251b2bd9 55%,#281b28eb);border-color:#f8c9ce66;box-shadow:0 24px 80px #160c1e86,0 0 34px #e6a5bd22,inset 0 1px #ffded75a}
@@ -1397,28 +1382,22 @@ if(mobileLite){
  .zero-petals i{position:absolute;left:var(--px);top:var(--py);width:var(--ps);height:calc(var(--ps)*.65);border-radius:72% 25% 63% 35%;background:linear-gradient(140deg,#ffe6df,#df8fa8 80%);box-shadow:0 0 4px #edacbd28;opacity:0;animation:zeroSakuraFall var(--pd) var(--pl) linear infinite;transform:rotate(var(--pr))}
  @keyframes zeroSakuraFall{0%{opacity:0;transform:translate3d(-20px,-90px,0) rotate(var(--pr))}12%{opacity:.75}55%{transform:translate3d(45px,145px,0) rotate(calc(var(--pr) + 145deg))}85%{opacity:.6}100%{opacity:0;transform:translate3d(120px,320px,0) rotate(calc(var(--pr) + 300deg))}}
  body[data-world=zero-two]:is(.effects-off,[data-ambient=off]) .zero-petals{display:none}
- html.mobile-lite body[data-world=zero-two] .zero-petals i{animation:zeroSakuraFall var(--pd) var(--pl) linear infinite!important;box-shadow:none}
  @media(max-width:699px){body[data-world=zero-two] .zero-scene>svg{width:100%;left:0}}
  @media(prefers-reduced-motion:reduce){body[data-world=zero-two] .zero-petals{display:none}}
 
 
  /* Zero Two / quiet dusk. Keep the profile as the only focal point. */
- body[data-world=zero-two] .zero-scene{background:radial-gradient(ellipse at 50% 40%,#4a2734 0%,#241923 29%,transparent 62%),radial-gradient(ellipse at 0% 85%,#36101d 0%,transparent 48%),linear-gradient(145deg,#191019,#0c0a10 66%,#151018)}
  .zero-light{position:absolute;inset:0;pointer-events:none;opacity:.76}
  .zero-light-red{background:radial-gradient(ellipse at 16% 21%,#a32a4238,transparent 42%),radial-gradient(ellipse at 32% 70%,#7e23322b,transparent 40%);animation:zeroQuietLight 14s ease-in-out infinite alternate}
  .zero-light-pearl{background:radial-gradient(ellipse at 78% 20%,#f2b9b126,transparent 40%),radial-gradient(ellipse at 58% 47%,#d99fa218,transparent 36%);animation:zeroQuietLight 18s -8s ease-in-out infinite alternate}
  @keyframes zeroQuietLight{from{transform:translate3d(-1.5%,0,0);opacity:.5}to{transform:translate3d(1.5%,1%,0);opacity:.86}}
  .zero-horizon{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#0b090f60 100%);pointer-events:none}
- body[data-world=zero-two] .shade{opacity:.55;background:radial-gradient(ellipse at center,transparent 32%,#0b080e80 100%)}
  body[data-world=zero-two] .glass,html.mobile-lite body[data-world=zero-two] .glass{background:radial-gradient(ellipse at 20% 5%,#f6bdc01c,transparent 55%),linear-gradient(145deg,#35232be8,#1c151de8 66%,#251821ee);border-color:#e6acb34a;box-shadow:0 24px 80px #08050ab0,0 0 42px #d13a4a17,inset 0 1px #ffdbd64a}
  body[data-world=zero-two] .card-etch{opacity:.48}
  body[data-world=zero-two] #v20Glass{opacity:.24}
  body[data-world=zero-two] .glass-optics::before,body[data-world=zero-two] .glass-optics::after{opacity:.14}
- body[data-world=zero-two] .zero-petals{opacity:.58}
- body[data-world=zero-two] .zero-petals i{box-shadow:none;background:linear-gradient(140deg,#ffe6db,#d67e99)}
  body[data-world=zero-two] #entryGate{background:radial-gradient(ellipse at 50% 38%,#3e213066,#100b13df 80%)}
  body[data-world=zero-two] .sound-dock,html.mobile-lite body[data-world=zero-two] .sound-dock{background:linear-gradient(135deg,#2c1c25f2,#17121af0);border-color:#d5a5ad39}
- body[data-world=zero-two] #ambient{opacity:.4}
  .world-stream{position:fixed;z-index:5;left:50%;bottom:calc(max(19px,env(safe-area-inset-bottom)) + 105px);transform:translateX(-50%);width:min(360px,calc(100% - 32px));padding:8px;background:#17121eef;border:1px solid #f2c8ce35;border-radius:13px;box-shadow:0 12px 35px #0a0710a0}
  .world-stream[hidden]{display:none!important}
  .world-stream iframe{display:block;width:100%;border:0;border-radius:8px;background:#17121e}
@@ -1432,7 +1411,6 @@ if(mobileLite){
 
 
  /* Zero Two: a nocturnal cinematic landscape rather than a flat gradient or graphic collage. */
- body[data-world=zero-two] .zero-scene{background:radial-gradient(ellipse at 68% 28%,#4c283e 0%,transparent 42%),radial-gradient(ellipse at 48% 78%,#a34356 0%,#422235 35%,transparent 66%),linear-gradient(180deg,#100b18 0%,#241323 44%,#4a2638 73%,#18101e 100%)}
  .zero-moon{position:absolute;width:clamp(115px,20vw,300px);aspect-ratio:1;right:13%;top:12%;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff5e0 0%,#ecc4bc 22%,#c47e92 68%,#9a4f6c 100%);box-shadow:0 0 42px #f4abb166,0 0 130px #d864834a;opacity:.72}
  .zero-eclipse{position:absolute;inset:0;background:linear-gradient(177deg,transparent 27%,#25192c80 33%,transparent 39%,transparent 49%,#1712219a 54%,transparent 59%),linear-gradient(184deg,transparent 35%,#6b3b5948 40%,transparent 44%);pointer-events:none}
  .zero-grain{position:absolute;inset:0;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.7'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
@@ -1444,9 +1422,6 @@ if(mobileLite){
  .zero-starlight i{position:absolute;width:var(--ss);height:var(--ss);border-radius:50%;background:#ffe5d9;opacity:var(--so);box-shadow:0 0 7px #f3b4be;animation:zeroTwinkle var(--sd) ease-in-out infinite alternate}
  @keyframes zeroTwinkle{to{opacity:.13}}
  .zero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 25%,#0a07104d 70%,#09060eaa);pointer-events:none}
- body[data-world=zero-two] .zero-light-red{opacity:.62}
- body[data-world=zero-two] .zero-light-pearl{opacity:.72}
- body[data-world=zero-two] .zero-petals{opacity:.82}
  body[data-world=zero-two] .glass,html.mobile-lite body[data-world=zero-two] .glass{background:linear-gradient(145deg,#49313edb,#201421e8 65%,#322133e5);border-color:#f6bac65a;box-shadow:0 26px 90px #09060ec0,0 0 55px #d9688520,inset 0 1px #ffded75a}
  body[data-world=zero-two] .card-etch{opacity:.7}
  body[data-world=zero-two] .avatar-wrap::before{box-shadow:0 0 19px #e351645c}
@@ -1493,17 +1468,6 @@ if(mobileLite){
  `;document.head.append(style);
  const backdrop=document.createElement('div');backdrop.className='world-atmosphere';const scene=document.querySelector('.scene');scene.append(backdrop);
 
- const zeroScene=document.createElement('div');zeroScene.className='zero-scene';zeroScene.setAttribute('aria-hidden','true');
-
-
-
- // V35: a moonlit red horizon, photographic depth cues, and the two stars of the final promise.
- zeroScene.innerHTML='<div class="zero-light zero-light-red"></div><div class="zero-light zero-light-pearl"></div><div class="zero-horizon"></div><div class="zero-grain"></div><div class="zero-moon"></div><div class="zero-eclipse"></div><div class="zero-reflection"></div><div class="zero-starlight"></div><div class="zero-ridge zero-ridge-back"></div><div class="zero-ridge zero-ridge-front"></div><div class="zero-vignette"></div>';
- const stars=zeroScene.querySelector('.zero-starlight');
- for(let i=0;i<42;i++){const star=document.createElement('i');const x=(i*67+11)%100,y=(i*43+5)%76;star.style.cssText='left:'+x+'%;top:'+y+'%;--ss:'+(i%11===0?2.5:1)+'px;--so:'+(0.16+(i%5)*.11)+';--sd:'+(5+i%7)+'s;animation-delay:-'+i+'s';stars.append(star);}
- const petalField=document.createElement('div');petalField.className='zero-petals';
- for(let i=0;i<(mobileLite?8:22);i++){const p=document.createElement('i');const x=(i*37+7)%100,y=(i*23+11)%100;p.style.cssText='--px:'+x+'%;--py:'+y+'%;--ps:'+(3+i%5*1.6)+'px;--pd:'+(18+i%5*4)+'s;--pl:-'+(i*3.1)+'s;--pr:'+(i*47%180)+'deg';petalField.append(p);}
- zeroScene.append(petalField);scene.insertBefore(zeroScene,scene.firstChild);
  const pairSVG='<svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M30 33C16 26 9 15 3 3 5 18 9 28 22 36L29 45 30 33Z" fill="#cf394c" fill-opacity=".5" stroke="#ed5867" stroke-width="1.6" stroke-linejoin="round"/><path d="M34 33C48 26 55 15 61 3 59 18 55 28 42 36L35 45 34 33Z" fill="#f6cdbd" fill-opacity=".2" stroke="#f6cdbd" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 17 26 32M52 17 38 32" stroke="#ffe2ce" stroke-opacity=".6" stroke-width="1.2"/><path d="M27 29 32 35 37 29" stroke="#f9dfcb" stroke-width="1.8" stroke-linecap="round"/><circle cx="32" cy="35" r="1.8" fill="#fce4ce"/></svg>';
  const horn=document.createElement('span');horn.className='zero-horns';horn.setAttribute('aria-hidden','true');horn.innerHTML='<svg viewBox="0 0 150 35" width="100%" height="100%" preserveAspectRatio="none"><path d="M14 31 18 3Q27 8 37 20L30 28Z" fill="#b5243e" stroke="#ec6172" stroke-width=".8"/><path d="M136 31 132 3Q123 8 113 20L120 28Z" fill="#b5243e" stroke="#ec6172" stroke-width=".8"/></svg>';document.querySelector('.avatar-wrap').append(horn);
  const entryBird=document.createElementNS('http://www.w3.org/2000/svg','svg');entryBird.setAttribute('viewBox','0 0 64 48');entryBird.setAttribute('class','zero-entry-bird');entryBird.innerHTML=pairSVG.slice(pairSVG.indexOf('>')+1,-6);document.querySelector('#entryGate .entry-emblem').append(entryBird);
@@ -1511,7 +1475,7 @@ if(mobileLite){
 
  const float=document.createElement('div');float.className='world-float';scene.append(float);
  const mark=document.createElement('span');mark.className='world-mark';mark.setAttribute('aria-hidden','true');scene.append(mark);
- const backgrounds=worlds.map(w=>{const el=document.createElement('div');el.className='world-back';if(w[0]!=='marin'){let motif=w[0]==='hori'?'linear-gradient(152deg,transparent 38%,#ffc99118 39%,transparent 65%),':w[0]==='ichika'?'conic-gradient(from 158deg at 15% -12%,transparent 0deg,#ffe6a32c 20deg,transparent 42deg),conic-gradient(from 158deg at 84% -10%,transparent 0deg,#ffc2e526 20deg,transparent 43deg),':w[0]==='kaoruko'?'radial-gradient(ellipse at 46% 85%,#d2a5dc22,transparent 46%),':'radial-gradient(ellipse at 50% 95%,#9ed58b35,transparent 40%),';el.style.setProperty('--world-bg',motif+'radial-gradient(ellipse at 17% 12%,'+w[7]+',transparent 64%),radial-gradient(ellipse at 86% 16%,'+w[8]+',transparent 66%),'+w[9]);}else el.style.setProperty('--world-bg','transparent');backdrop.append(el);return el;});
+ const backgrounds=worlds.map(w=>{const el=document.createElement('div');el.className='world-back';if(w[0]!=='marin'){let motif=w[0]==='hori'?'linear-gradient(152deg,transparent 38%,#ffc99118 39%,transparent 65%),':w[0]==='ichika'?'conic-gradient(from 158deg at 15% -12%,transparent 0deg,#ffe6a32c 20deg,transparent 42deg),conic-gradient(from 158deg at 84% -10%,transparent 0deg,#ffc2e526 20deg,transparent 43deg),':w[0]==='kaoruko'?'radial-gradient(ellipse at 46% 85%,#d2a5dc22,transparent 46%),':w[0]==='zero-two'?'radial-gradient(ellipse at 50% 85%,#d94c6725,transparent 50%),radial-gradient(ellipse at 62% 35%,#ffd0cc19,transparent 42%),':'radial-gradient(ellipse at 50% 95%,#9ed58b35,transparent 40%),';el.style.setProperty('--world-bg',motif+'radial-gradient(ellipse at 17% 12%,'+w[7]+',transparent 64%),radial-gradient(ellipse at 86% 16%,'+w[8]+',transparent 66%),'+w[9]);}else el.style.setProperty('--world-bg','transparent');backdrop.append(el);return el;});
  const fallback=w=>w[0]==='marin'?marinFallback:w[14]||w[13]||'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><rect width="180" height="180" rx="28" fill="'+w[7]+'"/><circle cx="90" cy="90" r="66" fill="none" stroke="'+w[5]+'" stroke-opacity=".6"/><text x="90" y="106" fill="'+w[5]+'" font-size="52" text-anchor="middle" font-family="serif">'+w[10]+'</text><text x="90" y="145" fill="'+w[6]+'" font-size="13" text-anchor="middle" font-family="sans-serif">'+w[1].split(' ')[0]+'</text></svg>');
  const marinFallback=PROFILE.avatarFallback;
  const label=document.createElement('button');label.type='button';label.className='world-label';label.id='worldPicker';label.setAttribute('aria-haspopup','dialog');label.innerHTML='<span class="world-icon">✦</span><span class="world-words"><strong></strong><small></small></span><span class="world-arrow">›</span>';document.querySelector('.anime-label').replaceWith(label);const pairMark=document.createElement('span');pairMark.className='zero-pair-mark';pairMark.setAttribute('aria-hidden','true');pairMark.innerHTML=pairSVG;label.prepend(pairMark);
@@ -1525,7 +1489,7 @@ if(mobileLite){
  function selectWorld(i){
   current=i;const w=worlds[i];document.body.dataset.world=w[0];document.body.style.setProperty('--wp',w[5]);document.body.style.setProperty('--wg',w[6]);document.body.style.setProperty('--rose',i?w[5]:'');document.body.style.setProperty('--gold',i?w[6]:'');
   backgrounds.forEach((el,n)=>el.classList.toggle('active',n===i));mark.textContent=w[10];float.replaceChildren();
-  if(i&&!reduced){const count=w[0]==='zero-two'?(mobileLite?4:9):(mobileLite?6:17);for(let j=0;j<count;j++){const el=document.createElement('i');el.textContent=w[0]==='zero-two'?'·':w[10];el.style.cssText='--x:'+((j*37+11)%97)+'%;--y:'+((j*29+17)%92)+'%;--sz:'+(10+j%4*4)+'px;--dur:'+(11+j%5*3)+'s;--delay:-'+(j*2.7)+'s';float.append(el);}}
+  if(i&&!reduced){const count=mobileLite?6:17;for(let j=0;j<count;j++){const el=document.createElement('i');el.textContent=w[0]==='zero-two'?'·':w[10];el.style.cssText='--x:'+((j*37+11)%97)+'%;--y:'+((j*29+17)%92)+'%;--sz:'+(10+j%4*4)+'px;--dur:'+(11+j%5*3)+'s;--delay:-'+(j*2.7)+'s';float.append(el);}}
   PROFILE.avatar=w[11];PROFILE.avatarFallback=fallback(w);updateAvatar($('avatar'),w);if(!mobileLite||$('imageDialog').open)updateAvatar($('largeAvatar'),w);if(!mobileLite||listening)updateAvatar($('listenAvatar'),w);
   label.querySelector('strong').textContent=w[0]==='zero-two'?w[1]:w[2]+' · '+w[1];label.querySelector('small').textContent=w[3];label.querySelector('.world-icon').textContent=w[10];label.setAttribute('aria-label','Change anime world: '+w[1]);document.querySelector('.bottom .jp').textContent=w[4];gateWorld.textContent=w[2]+' / '+w[1];
   buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));const credit=$('worldCredit');credit.hidden=!w[12];credit.style.display=w[12]?'inline-block':'none';if(w[12])credit.href=w[12];else credit.removeAttribute('href');
