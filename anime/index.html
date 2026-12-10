@@ -1036,7 +1036,7 @@ function updateMixLabel(){
  const selector=$('trackSelect');selector.value=mixMode;
  const track=trackCatalog[mixMode];if(!track)return;
  $('trackName').textContent=track.title;$('trackName').title=track.mediaTitle;$('trackArtist').textContent=track.detail;
- $('soundCredit').textContent=track.credit;$('soundCredit').hidden=false;
+ $('soundCredit').textContent=track.credit;$('soundCredit').hidden=false;if(typeof worldMusicLink!=='undefined')$('soundCredit').append(worldMusicLink);
  if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:track.mediaTitle,artist:track.artist});}catch{}
 }
 
@@ -1052,7 +1052,7 @@ function updateMixLabel(){
  let mixSwitching=false,worldAudioId='zero-two',mixToken=0,worldUnderwater=true,missingWorldSong=false;
  try{worldUnderwater=localStorage.getItem('xam-world-audio-wet')!=='false';}catch{}
  const ownTracks=new Map(),availableTracks=new Map();
- const worldMusicLink=document.createElement('a');worldMusicLink.target='_blank';worldMusicLink.rel='noopener noreferrer';worldMusicLink.textContent='Song ↗';worldMusicLink.style.cssText='font-size:10px;color:var(--rose);margin-left:7px;white-space:nowrap;';$('soundCredit').after(worldMusicLink);
+ const worldMusicLink=document.createElement('a');worldMusicLink.target='_blank';worldMusicLink.rel='noopener noreferrer';worldMusicLink.textContent='Song ↗';worldMusicLink.style.cssText='font-size:10px;color:var(--rose);margin-left:7px;white-space:nowrap;';$('soundCredit').append(worldMusicLink);
  function worldKey(id,wet){return id==='marin'?(wet?'underwater':'original'):'world-'+id+(wet?'-underwater':'-original');}
  for(const [id,w] of Object.entries(worldSongs)){
   if(id==='marin')continue;
@@ -1066,14 +1066,14 @@ function updateMixLabel(){
  for(const [id,w] of Object.entries(worldSongs)){if(id==='marin')continue;for(const wet of [true,false]){const opt=document.createElement('option');opt.value=worldKey(id,wet);opt.textContent=w.title+' — '+(wet?'Underwater':'Original');group.append(opt);}}
  selector.append(group);
  const dbPromise=new Promise(resolve=>{
-  try{const req=indexedDB.open('xam-anime-world-audio',1);req.onupgradeneeded=()=>req.result.createObjectStore('tracks');req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(null);}catch{resolve(null);}
+  try{const req=indexedDB.open('xam-anime-world-audio',1);req.onupgradeneeded=()=>req.result.createObjectStore('tracks');req.onsuccess=()=>resolve(req.result);req.onerror=()=>resolve(null);req.onblocked=()=>resolve(null);}catch{resolve(null);}
  });
  async function readWorldFile(id){const db=await dbPromise;if(!db)return null;return new Promise(resolve=>{try{const req=db.transaction('tracks','readonly').objectStore('tracks').get(id);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>resolve(null);}catch{resolve(null);}});}
  async function saveWorldFile(id,file){const db=await dbPromise;if(!db)return false;return new Promise(resolve=>{try{const tx=db.transaction('tracks','readwrite');tx.objectStore('tracks').put(file,id);tx.oncomplete=()=>resolve(true);tx.onerror=()=>resolve(false);tx.onabort=()=>resolve(false);}catch{resolve(false);}});}
  function rememberWorldURL(id,file){const old=ownTracks.get(id);if(old)URL.revokeObjectURL(old);ownTracks.set(id,URL.createObjectURL(file));return ownTracks.get(id);}
  async function resolveWorldURL(id){if(ownTracks.has(id))return ownTracks.get(id);const file=await readWorldFile(id);if(file){if(!ownTracks.has(id))rememberWorldURL(id,file);return ownTracks.get(id);}if(id==='marin')return cleanMusicURL;
-  if(!availableTracks.has(id)){const path='assets/'+worldSongs[id].file;availableTracks.set(id,fetch(path,{method:'HEAD',cache:'no-cache'}).then(r=>r.ok&&!((r.headers.get('content-type')||'').includes('text/html'))?path:null).catch(()=>null));}return availableTracks.get(id);}
- function setWorldTrackNote(id,missing){const w=worldSongs[id];worldMusicLink.href=w.link;worldMusicLink.title='Official song source: '+w.title;worldMusicLink.textContent=missing?'Add '+w.title+' ↗':'Song ↗';$('loadMusic').title='Load '+w.title+' for '+id+' on this device';$('loadMusic').setAttribute('aria-label','Load audio for current character');}
+  if(!availableTracks.has(id)){const path='assets/'+worldSongs[id].file;availableTracks.set(id,fetch(path,{method:'HEAD',cache:'no-cache',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(4500):undefined}).then(r=>r.ok&&!((r.headers.get('content-type')||'').includes('text/html'))?path:null).catch(()=>null));}return availableTracks.get(id);}
+ function setWorldTrackNote(id,missing){const w=worldSongs[id];worldMusicLink.href=w.link;worldMusicLink.title='Official song source: '+w.title;worldMusicLink.textContent=missing?'Find song ↗':'Song ↗';$('loadMusic').title='Load '+w.title+' for '+id+' on this device';$('loadMusic').setAttribute('aria-label','Load audio for current character');}
  function updateWaterPreference(next){const t=trackCatalog[next];if(t?.worldId||next==='underwater'||next==='original'||next==='floki'||next==='floki-underwater'){worldUnderwater=t?.worldId?t.wet:next==='underwater'||next==='floki-underwater';try{localStorage.setItem('xam-world-audio-wet',String(worldUnderwater));}catch{}}}
  function applyTrack(next,url,resume,position,wetOverride=null){
   const track=trackCatalog[next];if(!track)return;
@@ -1087,27 +1087,27 @@ function updateMixLabel(){
  }
  async function switchMix(next,options={}){
   if(!trackCatalog[next]){selector.value=mixMode;return;}
-  const token=++mixToken,t=trackCatalog[next],old=trackCatalog[mixMode],resume=options.resume??(!music.paused||autoPending);
+  const token=++mixToken,t=trackCatalog[next],old=trackCatalog[mixMode];
   const position=(old?.worldId&&old.worldId===t.worldId)||(['original','underwater'].includes(next)&&['original','underwater'].includes(mixMode))||(/^floki/.test(next)&&/^floki/.test(mixMode))?music.currentTime:(/^floki/.test(next)?flokiStart:0);
   updateWaterPreference(next);
   let url=t.url,customWet=null;
   if(t.worldId){const id=t.worldId;setWorldTrackNote(id,false);url=await resolveWorldURL(id);if(token!==mixToken)return;missingWorldSong=!url;setWorldTrackNote(id,missingWorldSong);}
   else if(['original','underwater'].includes(next)&&ownTracks.has('marin')){url=ownTracks.get('marin');customWet=next==='underwater';}
   if(token!==mixToken)return;
+  const shouldPlay=options.resume===true?true:!music.paused||autoPending;
   if(t.worldId&&!url&&options.worldChange){
    // Keep the existing playable library as a clearly named temporary fallback, while showing the missing selection.
-   const fallback=worldUnderwater?'floki-underwater':'floki';applyTrack(fallback,trackCatalog[fallback].url,resume,0,false);
-   $('trackArtist').textContent='Temporary soundtrack · '+t.title+' needed';setWorldTrackNote(t.worldId,true);return;
+   const fallback=worldUnderwater?'floki-underwater':'floki';applyTrack(fallback,trackCatalog[fallback].url,shouldPlay,0,false);
+   $('trackArtist').textContent='Temporary mix · '+t.title+' needed';setWorldTrackNote(t.worldId,true);syncPlaying();return;
   }
-  applyTrack(next,url,resume,position,customWet);
+  applyTrack(next,url,shouldPlay,position,customWet);
  }
  async function selectWorldSound(id){
   worldAudioId=id;
-  const resume=!music.paused||autoPending;
   missingWorldSong=false;setWorldTrackNote(id,false);
   if(id==='marin'&&!ownTracks.has(id)){const f=await readWorldFile(id);if(worldAudioId!==id)return;if(f&&!ownTracks.has(id))rememberWorldURL(id,f);}
   if(worldAudioId!==id)return;
-  return switchMix(worldKey(id,worldUnderwater),{resume,worldChange:true});
+  return switchMix(worldKey(id,worldUnderwater),{worldChange:true});
  }
  selector.addEventListener('change',e=>switchMix(e.target.value));
  // The upload button now associates a recording with the active character and remembers it on this device.
