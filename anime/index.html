@@ -896,7 +896,7 @@ function updateMusicUI(){const on=!music.paused&&!music.ended;$('playMusic').tex
 let autoPending=false,autoInFlight=false;
 const gestureEvents=['pointerdown','pointerup','click','keydown'];
 function cancelAuto(){autoPending=false;for(const ev of gestureEvents)document.removeEventListener(ev,firstInteraction,true);}
-async function playMusic(automatic=false){playIntent=true;if(externalSong){showStream(true);setMusicStatus('Use the official player · local audio enables underwater');return;}if(!automatic){cancelAuto();music.muted=false;connectGraph(true);}const req=++soundRequest;try{await music.play();if(req===soundRequest){cancelAuto();connectGraph(!automatic);setMusicStatus('');}}catch(e){if(req!==soundRequest)return;setMusicStatus(e.name==='NotAllowedError'?'Autoplay blocked by browser · click to play':'Audio unavailable · choose an audio file');}updateMusicUI();}
+async function playMusic(automatic=false){playIntent=true;if(worldLoadPending){setMusicStatus('Loading character soundtrack…');return;}if(externalSong){showStream(true);setMusicStatus('Use the official player · local audio enables underwater');return;}if(!automatic){cancelAuto();music.muted=false;connectGraph(true);}const req=++soundRequest;try{await music.play();if(req===soundRequest){cancelAuto();connectGraph(!automatic);setMusicStatus('');}}catch(e){if(req!==soundRequest)return;setMusicStatus(e.name==='NotAllowedError'?'Autoplay blocked by browser · click to play':'Audio unavailable · choose an audio file');}updateMusicUI();}
 function stopMusic(){playIntent=false;closeStream();cancelAuto();soundRequest++;music.autoplay=false;music.pause();setMusicStatus('');updateMusicUI();}
 function firstInteraction(e){if(!e.isTrusted||e.target.closest?.('#soundDock')||(e.type==='keydown'&&(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.key.toLowerCase()==='m')))return;if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;if(!autoPending){if(!music.paused)connectGraph(true);return;}if(autoInFlight)return;autoInFlight=true;connectGraph(true);const req=++soundRequest;music.play().then(()=>{if(req===soundRequest){cancelAuto();setMusicStatus('');}}).catch(err=>{if(req===soundRequest)setMusicStatus(err.name==='NotAllowedError'?'Autoplay blocked by browser · click to play':'Audio unavailable');}).finally(()=>{autoInFlight=false;updateMusicUI();});}
 // Entrance handles initial playback.
@@ -1049,21 +1049,21 @@ function updateMixLabel(){
   ichika:{title:'Kizuiteyo - One Love -',artist:'Kana Hanazawa',file:'ichika-one-love.mp3',link:'https://music.apple.com/us/song/1682819792',embed:'https://embed.music.apple.com/us/album/1682819790?i=1682819792'},
   yotsuba:{title:'Naisho no Koi - Love Four U -',artist:'Ayane Sakura',file:'yotsuba-love-four-u.mp3',link:'https://music.apple.com/us/song/1682819796',embed:'https://embed.music.apple.com/us/album/1682819790?i=1682819796'}
  };
- let mixSwitching=false,worldAudioId='zero-two',mixToken=0,worldUnderwater=true,missingWorldSong=false,externalSong=null,playIntent=false;
+ let mixSwitching=false,worldAudioId='zero-two',mixToken=0,worldUnderwater=true,missingWorldSong=false,externalSong=null,playIntent=false,worldLoadPending=false;
  try{worldUnderwater=localStorage.getItem('xam-world-audio-wet')!=='false';}catch{}
 
  const ownTracks=new Map(),availableTracks=new Map();
  const streamPanel=document.createElement('section');streamPanel.className='world-stream';streamPanel.hidden=true;streamPanel.setAttribute('aria-label','Official soundtrack player');
  const streamHead=document.createElement('div');streamHead.className='world-stream-head';const streamLabel=document.createElement('span');streamLabel.textContent='Official soundtrack';const streamClose=document.createElement('button');streamClose.type='button';streamClose.textContent='×';streamClose.setAttribute('aria-label','Close and stop soundtrack');streamHead.append(streamLabel,streamClose);streamPanel.append(streamHead);document.body.append(streamPanel);
- function closeStream(){streamPanel.querySelector('iframe')?.remove();streamPanel.hidden=true;}
+ function closeStream(){streamPanel.querySelector('iframe')?.remove();streamPanel.hidden=true;if(externalSong){$('playMusic').textContent='▶';$('playMusic').setAttribute('aria-label','Open soundtrack player');}}
  function showStream(autoplay=true){
   if(!externalSong)return;
   const w=worldSongs[externalSong];if(!w?.embed)return;
-  if(streamPanel.querySelector('iframe')){streamPanel.hidden=false;return;}
+  if(streamPanel.querySelector('iframe')){streamPanel.hidden=false;$('playMusic').textContent='×';return;}
   const frame=document.createElement('iframe'),yt=w.embed.includes('youtube-nocookie.com');
   frame.title=w.title+' — official player';frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.height=yt?'203':'150';
   frame.src=yt?w.embed+'?autoplay='+(autoplay?1:0)+'&rel=0&playsinline=1':w.embed;
-  streamLabel.textContent=yt?'Official video · use its controls':'Apple Music · use its controls';streamPanel.append(frame);streamPanel.hidden=false;
+  streamLabel.textContent=yt?'Official video · use its controls':'Apple Music · use its controls';streamPanel.append(frame);streamPanel.hidden=false;$('playMusic').textContent='×';$('playMusic').setAttribute('aria-label','Close soundtrack player');
  }
  streamClose.onclick=()=>stopMusic();
  function streamMode(id){closeStream();externalSong=id;document.body.dataset.streamAudio=String(!!id);$('volume').disabled=!!id;$('muteMusic').disabled=!!id;}
@@ -1088,8 +1088,8 @@ function updateMixLabel(){
  async function saveWorldFile(id,file){const db=await dbPromise;if(!db)return false;return new Promise(resolve=>{try{const tx=db.transaction('tracks','readwrite');tx.objectStore('tracks').put(file,id);tx.oncomplete=()=>resolve(true);tx.onerror=()=>resolve(false);tx.onabort=()=>resolve(false);}catch{resolve(false);}});}
  function rememberWorldURL(id,file){const old=ownTracks.get(id);if(old)URL.revokeObjectURL(old);ownTracks.set(id,URL.createObjectURL(file));return ownTracks.get(id);}
  async function resolveWorldURL(id){if(ownTracks.has(id))return ownTracks.get(id);const file=await readWorldFile(id);if(file){if(!ownTracks.has(id))rememberWorldURL(id,file);return ownTracks.get(id);}if(id==='marin')return cleanMusicURL;
-  if(!availableTracks.has(id)){const path='assets/'+worldSongs[id].file;availableTracks.set(id,fetch(path,{method:'HEAD',cache:'no-cache',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(4500):undefined}).then(r=>r.ok&&!((r.headers.get('content-type')||'').includes('text/html'))?path:null).catch(()=>null));}return availableTracks.get(id);}
- function setWorldTrackNote(id,missing){const w=worldSongs[id];worldMusicLink.href=w.link;worldMusicLink.title='Official song source: '+w.title;worldMusicLink.textContent=missing?'Find song ↗':'Song ↗';$('loadMusic').title='Load '+w.title+' for '+id+' on this device';$('loadMusic').setAttribute('aria-label','Load audio for current character');}
+  if(!availableTracks.has(id)){const path='assets/'+worldSongs[id].file;availableTracks.set(id,fetch(path,{method:'HEAD',cache:'no-cache',signal:typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function'?AbortSignal.timeout(4500):undefined}).then(r=>r.ok&&!((r.headers.get('content-type')||'').includes('text/html'))?path:null).catch(()=>null));}return availableTracks.get(id);}
+ function setWorldTrackNote(id,missing){const w=worldSongs[id];worldMusicLink.href=w.link;worldMusicLink.title='Song source: '+w.title;worldMusicLink.textContent=missing?'Find song ↗':'Song ↗';$('loadMusic').title='Load '+w.title+' for '+id+' on this device';$('loadMusic').setAttribute('aria-label','Load audio for current character');}
  function updateWaterPreference(next){const t=trackCatalog[next];if(t?.worldId||next==='underwater'||next==='original'||next==='floki'||next==='floki-underwater'){worldUnderwater=t?.worldId?t.wet:next==='underwater'||next==='floki-underwater';try{localStorage.setItem('xam-world-audio-wet',String(worldUnderwater));}catch{}}}
  function applyTrack(next,url,resume,position,wetOverride=null){
   const track=trackCatalog[next];if(!track)return;
@@ -1104,7 +1104,7 @@ function updateMixLabel(){
  async function switchMix(next,options={}){
   if(!trackCatalog[next]){selector.value=mixMode;return;}
   const token=++mixToken,t=trackCatalog[next],old=trackCatalog[mixMode];
-  const resume=options.resume===true||playIntent||!music.paused;const sameRecording=old?.worldId&&old.worldId===t.worldId;
+  const resume=options.resume===true||playIntent||!music.paused;if(resume)playIntent=true;worldLoadPending=true;const sameRecording=old?.worldId&&old.worldId===t.worldId;
   if(!sameRecording&&next!==mixMode){music.pause();streamMode(null);}
   const position=(old?.worldId&&old.worldId===t.worldId)||(['original','underwater'].includes(next)&&['original','underwater'].includes(mixMode))||(/^floki/.test(next)&&/^floki/.test(mixMode))?music.currentTime:(/^floki/.test(next)?flokiStart:0);
   updateWaterPreference(next);
@@ -1112,7 +1112,7 @@ function updateMixLabel(){
   if(t.worldId){const id=t.worldId;setWorldTrackNote(id,false);url=await resolveWorldURL(id);if(token!==mixToken)return;missingWorldSong=!url;setWorldTrackNote(id,missingWorldSong);}
   else if(['original','underwater'].includes(next)&&ownTracks.has('marin')){url=ownTracks.get('marin');customWet=next==='underwater';}
   if(token!==mixToken)return;
-  const shouldPlay=options.resume===true||playIntent||resume;
+  worldLoadPending=false;const shouldPlay=playIntent;
   if(t.worldId&&!url){
    // Select the real song; do not keep playing an unrelated track.
    const alreadyStreaming=externalSong===t.worldId&&!streamPanel.hidden;applyTrack(next,null,false,0,false);if(externalSong!==t.worldId)streamMode(t.worldId);
