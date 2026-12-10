@@ -1059,7 +1059,7 @@ function updateMixLabel(){
  for(const [id,w] of Object.entries(worldSongs)){
   for(const wet of [true,false]){
    const key=worldKey(id,wet),file=id+(wet?'-underwater':'-original')+'.mp3';
-   trackCatalog[key]={title:w.title,artist:w.artist,detail:w.artist+' · '+(wet?'underwater':'original'),mediaTitle:w.title+(wet?' (Underwater)':''),credit:w.title+' · '+w.artist,url:'assets/'+file,envelope:null,worldId:id,wet:wet,start:w.start};
+   trackCatalog[key]={title:w.title,artist:w.artist,detail:w.artist+' · '+(wet?'underwater':'original'),mediaTitle:w.title+(wet?' (Underwater)':''),credit:w.title+' · '+w.artist,url:(["zero-two","marin"].includes(id)?'../':'assets/')+file,envelope:null,worldId:id,wet:wet,start:w.start};
    const opt=document.createElement('option');opt.value=key;opt.textContent=w.title+' — '+(wet?'Underwater':'Original');group.append(opt);
   }
  }
