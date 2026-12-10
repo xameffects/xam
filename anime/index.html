@@ -1198,10 +1198,11 @@ if(mobileLite){
 }
 
 
-// V30: five character-inspired worlds; all atmosphere layers are procedural, not anime backgrounds.
+// V31: six character-inspired worlds; all atmosphere layers are procedural, not anime backgrounds.
 (()=>{
  const worlds=[
  ['marin','Marin Kitagawa','Radiant','My Dress-Up Darling','その着せ替え人形は恋をする','#f4a5cc','#ffdbac','#532b49','#9d674a','#18121f','✦',PROFILE.avatar,''],
+ ['zero-two','Zero Two','CODE: 002','Darling in the Franxx','ダーリン・イン・ザ・フランキス','#f6a4bd','#86d9d4','#63263c','#244d51','#140d18','002','assets/zero-two.gif',''],
  ['kaoruko','Kaoruko Waguri','In Bloom','The Fragrant Flower Blooms with Dignity','薫る花は凛と咲く','#dfb9fa','#f9b8d1','#514075','#93688e','#21172e','❀','assets/waguri.webp','','assets/waguri-thumb.webp'],
  ['hori','Kyoko Hori','Afterglow','Horimiya','ホリミヤ','#ffbc87','#ffe5bd','#714134','#a77848','#27191e','◈','assets/hori.webp','','assets/hori-thumb.webp'],
  ['ichika','Ichika Nakano','Limelight','The Quintessential Quintuplets','五等分の花嫁','#ffd98e','#f6add2','#76504a','#775779','#241a2a','✧','assets/ichika.webp','','assets/ichika-thumb.webp'],
@@ -1222,6 +1223,24 @@ if(mobileLite){
  body[data-world=hori] .card-etch{border-top:1px solid #ffd5a255;border-bottom:1px solid #ffd5a255;background:repeating-linear-gradient(90deg,#ffcf9420 0 2px,transparent 2px 20px) bottom/100% 3px no-repeat}
  body[data-world=ichika] .card-etch{border:1px solid #ffda8d50;box-shadow:inset 0 0 24px #ffd98e11;background:none}
  body[data-world=yotsuba] .card-etch{border:1px dashed #b9e7a64d;background:none}
+ body[data-world=zero-two] .world-back.active{background:radial-gradient(ellipse at 18% 18%,#70283e 0%,transparent 62%),radial-gradient(ellipse at 88% 20%,#265256 0%,transparent 52%),radial-gradient(ellipse at 52% 100%,#4a1b32 0%,transparent 58%),#120b16}
+ body[data-world=zero-two] .glass,html.mobile-lite body[data-world=zero-two] .glass{background:linear-gradient(145deg,#f6a4bd23,#301524b8 50%,#101b25a6);border-color:#f6a4bd77;box-shadow:0 24px 80px #08071090,0 0 38px #eb668b18,inset 0 1px #ffd4df59}
+ body[data-world=zero-two] .card-etch{opacity:.65;border:1px solid #f6a4bd26;background:linear-gradient(135deg,#f6a4bd90,#f6a4bd90) left top/28px 1px no-repeat,linear-gradient(#f6a4bd90,#f6a4bd90) left top/1px 18px no-repeat,linear-gradient(#86d9d490,#86d9d490) right bottom/28px 1px no-repeat,linear-gradient(#86d9d490,#86d9d490) right bottom/1px 18px no-repeat}
+ body[data-world=zero-two] .avatar-wrap::before{border-color:#f6a4bd;box-shadow:0 0 13px #f6a4bd95,0 0 25px #e75a8945}
+ body[data-world=zero-two] .avatar-wrap::after{border-top-color:#86d9d495;border-bottom-color:#86d9d495}
+ body[data-world=zero-two] .avatar{border-color:#f8c3d5a0;background:#351827;box-shadow:0 8px 24px #100a18a0,0 0 18px #ee739b46}
+ body[data-world=zero-two] .avatar img{object-position:center}
+ body[data-world=zero-two] #entryGate{background:radial-gradient(ellipse at 50% 40%,#4a1c30a0,#120b18eb 75%)}
+ body[data-world=zero-two] .entry-word{background-image:linear-gradient(105deg,#fff1f4 10%,#f6a4bd 36%,#86d9d4 52%,#fff1f4 74%)}
+ body[data-world=zero-two] .entry-emblem{color:#f6a4bd}
+ body[data-world=zero-two] .entry-emblem::after{border-left-color:#86d9d488;border-right-color:#86d9d488}
+ body[data-world=zero-two] .entry-action{color:#fbd2e0}
+ body[data-world=zero-two] .widget,body[data-world=zero-two] .social-icon{border-color:#f6a4bd34;background:linear-gradient(140deg,#f6a4bd14,#10192535)}
+ body[data-world=zero-two] .widget:hover,body[data-world=zero-two] .social-icon:hover{border-color:#f6a4bd88;background:linear-gradient(140deg,#f6a4bd2a,#86d9d413)}
+ body[data-world=zero-two] .sound-dock,html.mobile-lite body[data-world=zero-two] .sound-dock{background:linear-gradient(135deg,#291521ee,#101b23ed);border-color:#f6a4bd38}
+ body[data-world=zero-two] .world-float i{font-size:var(--sz);letter-spacing:.1em;opacity:.2}
+ body[data-world=zero-two] .world-mark{font-weight:800;letter-spacing:-.08em;transform:rotate(-9deg)}
+ html.mobile-lite body[data-world=zero-two] .scene::before{background:radial-gradient(ellipse at 18% 20%,#f6a4bd28,transparent 52%),radial-gradient(ellipse at 83% 75%,#86d9d425,transparent 54%)}
  .world-mark{position:absolute;bottom:9%;right:7%;font-size:clamp(100px,24vw,320px);color:var(--wp);opacity:.055;line-height:1;pointer-events:none;transform:rotate(-12deg);transition:opacity 2s}
  body[data-world=marin] .world-mark,.effects-off .world-float,.effects-off .world-mark,body[data-ambient=off] .world-float{display:none}
  .world-label{display:flex;align-items:center;gap:7px;min-width:0;background:none;color:inherit;padding:0;text-align:left;max-width:76%}
@@ -1267,23 +1286,24 @@ if(mobileLite){
  const marinFallback=PROFILE.avatarFallback;
  const label=document.createElement('button');label.type='button';label.className='world-label';label.id='worldPicker';label.setAttribute('aria-haspopup','dialog');label.innerHTML='<span class="world-icon">✦</span><span class="world-words"><strong></strong><small></small></span><span class="world-arrow">›</span>';document.querySelector('.anime-label').replaceWith(label);
  const gateWorld=document.createElement('span');gateWorld.className='entry-world';document.querySelector('#entryGate .entry-center').insertBefore(gateWorld,document.querySelector('.entry-action'));
- const dialog=document.createElement('dialog');dialog.className='panel';dialog.id='worldDialog';dialog.setAttribute('aria-labelledby','worldTitle');dialog.innerHTML='<div class="panel-head"><h2 id="worldTitle">Anime worlds</h2><button class="close" type="button" aria-label="Close worlds">×</button></div><p class="world-caption">Five characters. Five atmospheres. One profile.</p><div class="world-list"></div><a id="worldCredit" target="_blank" rel="noopener noreferrer" hidden>Character artwork source ↗</a><p class="world-note">Music stays uninterrupted. Your world is remembered on this device.</p>';document.body.append(dialog);
+ const dialog=document.createElement('dialog');dialog.className='panel';dialog.id='worldDialog';dialog.setAttribute('aria-labelledby','worldTitle');dialog.innerHTML='<div class="panel-head"><h2 id="worldTitle">Anime worlds</h2><button class="close" type="button" aria-label="Close worlds">×</button></div><p class="world-caption">Six characters. Six atmospheres. One profile.</p><div class="world-list"></div><a id="worldCredit" target="_blank" rel="noopener noreferrer" hidden>Character artwork source ↗</a><p class="world-note">Music stays uninterrupted. Your world is remembered on this device.</p>';document.body.append(dialog);
  const list=dialog.querySelector('.world-list');
  const buttons=worlds.map((w,i)=>{const b=document.createElement('button');b.type='button';b.className='world-choice';b.style.setProperty('--tile',w[5]);b.setAttribute('aria-pressed','false');const img=document.createElement('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.onerror=null;img.src=fallback(w);};img.dataset.src=w[0]==='marin'?marinFallback:(w[13]||w[11]);const details=document.createElement('span');const title=document.createElement('strong');title.textContent=w[1];const sub=document.createElement('small');sub.textContent=w[2]+' · '+w[3];details.append(title,sub);const symbol=document.createElement('b');symbol.textContent=w[10];b.append(img,details,symbol);b.onclick=()=>{selectWorld(i);dialog.close();};list.append(b);return b;});
+ list.prepend(buttons[1]);
  let current=0;const oldColors=colors,oldPalette=palette14,oldPrism=prismPalette;const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));colors=()=>current===0?oldColors():[worlds[current][5],worlds[current][6]];palette14=()=>current===0?oldPalette():colors().map(rgb);prismPalette=()=>current===0?oldPrism():[...colors(),'#fff5ed'];
  function updateAvatar(img,w){img.alt=w[1];img.referrerPolicy='no-referrer';img.onerror=()=>{img.onerror=null;img.src=fallback(w);};img.src=w[11];}
  function selectWorld(i){
   current=i;const w=worlds[i];document.body.dataset.world=w[0];document.body.style.setProperty('--wp',w[5]);document.body.style.setProperty('--wg',w[6]);document.body.style.setProperty('--rose',i?w[5]:'');document.body.style.setProperty('--gold',i?w[6]:'');
   backgrounds.forEach((el,n)=>el.classList.toggle('active',n===i));mark.textContent=w[10];float.replaceChildren();
-  if(i&&!reduced){const count=mobileLite?6:17;for(let j=0;j<count;j++){const el=document.createElement('i');el.textContent=w[10];el.style.cssText='--x:'+((j*37+11)%97)+'%;--y:'+((j*29+17)%92)+'%;--sz:'+(10+j%4*4)+'px;--dur:'+(11+j%5*3)+'s;--delay:-'+(j*2.7)+'s';float.append(el);}}
+  if(i&&!reduced){const count=mobileLite?6:17;for(let j=0;j<count;j++){const el=document.createElement('i');el.textContent=w[0]==='zero-two'?(j%3===0?'✦':'·'):w[10];el.style.cssText='--x:'+((j*37+11)%97)+'%;--y:'+((j*29+17)%92)+'%;--sz:'+(10+j%4*4)+'px;--dur:'+(11+j%5*3)+'s;--delay:-'+(j*2.7)+'s';float.append(el);}}
   PROFILE.avatar=w[11];PROFILE.avatarFallback=fallback(w);updateAvatar($('avatar'),w);if(!mobileLite||$('imageDialog').open)updateAvatar($('largeAvatar'),w);if(!mobileLite||listening)updateAvatar($('listenAvatar'),w);
-  label.querySelector('strong').textContent=w[2]+' · '+w[1];label.querySelector('small').textContent=w[3];label.querySelector('.world-icon').textContent=w[10];label.setAttribute('aria-label','Change anime world: '+w[1]);document.querySelector('.bottom .jp').textContent=w[4];gateWorld.textContent=w[2]+' / '+w[1];
+  label.querySelector('strong').textContent=w[2]+' · '+w[1];label.querySelector('small').textContent=w[3];label.querySelector('.world-icon').textContent=w[10];label.setAttribute('aria-label','Change anime world: '+w[1]);document.querySelector('.bottom .jp').textContent=w[4];gateWorld.textContent=w[2]+' / '+w[1];document.querySelector('.entry-action').childNodes.forEach(n=>{if(n.nodeType===3&&n.textContent.trim())n.textContent=w[0]==='zero-two'?'Welcome, darling':'Enter';});
   buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));const credit=$('worldCredit');credit.hidden=!w[12];credit.style.display=w[12]?'inline-block':'none';if(w[12])credit.href=w[12];else credit.removeAttribute('href');
-  try{localStorage.setItem('xam-v30-world',w[0]);}catch{}paintEnvelope(true);
+  try{localStorage.setItem('xam-v31-world',w[0]);}catch{}paintEnvelope(true);
  }
  label.onclick=()=>{for(const b of buttons){const img=b.querySelector('img');if(!img.hasAttribute('src'))img.src=img.dataset.src;}dialog.showModal();};
  dialog.querySelector('.close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>label.focus());dialog.addEventListener('click',e=>{if(e.target===dialog){const q=dialog.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)dialog.close();}});
- let start=0;try{start=Math.max(0,worlds.findIndex(w=>w[0]===localStorage.getItem('xam-v30-world')));}catch{}selectWorld(start);
+ let start=1;try{const saved=worlds.findIndex(w=>w[0]===localStorage.getItem('xam-v31-world'));if(saved>=0)start=saved;}catch{}selectWorld(start);
 })();
 
 </script>
